@@ -39,6 +39,14 @@ const MONO2={
   for(let z=5;z<7.2;z+=.125)for(let a=0;a<6.28;a+=.12)P(3+Math.cos(a)*.95,3+Math.sin(a)*.95,z,z<5.5?WT:BK,.125);cyl(P,3,3,5,5.125,.95,BK,.125);for(let a=0;a<6.28;a+=.08)for(let r=.95;r<1.45;r+=.125)P(3+Math.cos(a)*r,3+Math.sin(a)*r,7.2,BK,.125);
   ellV(P,3,3,7.65,.6,.55,.5,WT,.125);for(const d of[-1,1])P(3+d*.25,2.5,7.75,BK,.125);P(3,2.45,7.55,"#f3b6c4",.125);for(const d of[-.28,.28])for(let z=8;z<9.8;z+=.125){const w=z<9.4?.18:.1;for(let u=-w;u<=w;u+=.125)P(3+d+u+(z-8)*d*.15,3,z,Math.abs(u)<.06&&z<9.4?"#f3d0d8":WT,.125)}
   line(P,[4.4,2,5.1],[5.4,2.9,5.6],BK,.125);P(5.4,2.9,5.6,WT,.125);for(let k=0;k<4;k++)P(1.4+k*.2,1.8,5.1,WT,.125)},
+ globe(P){/* 白黒の地球儀 */cyl(P,3,3,0,.5,1.3,BK,.25);cyl(P,3,3,.5,2.5,.2,BK,.25);for(let a=-1.2;a<=1.9;a+=.08){const y=3+Math.cos(a)*2.4*0+0;P(3,3+Math.cos(a+1.57)*2.3,5.2+Math.sin(a+1.57)*2.3,CR,.25)}
+  ellV(P,3,3,5.2,2,2,2,(x,y,z)=>{const lo=Math.atan2(y,x),la=Math.asin(Math.max(-1,Math.min(1,z/2)));const land=Math.sin(lo*2+la*3)+Math.cos(lo*3-la*2)*.8+Math.sin(la*5)*.4>.7;const grid=Math.abs(Math.sin(lo*6))<.08||Math.abs(Math.sin(la*6))<.07;return grid?G1:land?BK:WT},.25);ellV(P,3,3,7.45,.2,.2,.2,CR,.125)},
+ bookend(P){/* 大理石のチェス駒のブックエンド */const mb=(x,y,z)=>Math.sin(x*3+z*2+y)>.8?G1:WT;for(const x0 of[.6,4.2]){box(P,x0,2,0,x0+1.2,4,3,(x,y,z)=>x0<1?mb(x,y,z):BK,.25)}
+  const bk=[["#111",.5,5.5],["#ddd",.45,5],["#333",.5,5.8],["#eee",.4,4.6],["#222",.5,5.3]];let x=1.85;for(const[c,w,h]of bk){box(P,x,2.2,0,x+w,3.8,h,(xx,yy,zz)=>Math.abs(zz-h+.6)<.13||Math.abs(zz-.6)<.13?"#888":c,.25);x+=w+.05}
+  for(let z=3;z<6.5;z+=.25){const t=(z-3)/3.5,w=.6-t*.25;for(let a=0;a<6.28;a+=.4)P(1.2+Math.cos(a)*w,3+Math.sin(a)*w,z,WT,.25)}for(let k=0;k<4;k++)P(1.15,2.95,6.5+k*.25,WT,.25);P(.95,2.95,7,WT,.25);P(1.35,2.95,7,WT,.25);
+  for(let z=3;z<5.5;z+=.25){const w=.6-(z-3)*.12;for(let a=0;a<6.28;a+=.4)P(4.8+Math.cos(a)*w,3+Math.sin(a)*w,z,BK,.25)}for(let z=5.5;z<7.2;z+=.25)for(let y=-.4;y<=.4;y+=.25)P(4.8,3+y-(z-5.5)*.35,z,BK,.25);P(4.8,2.3,6.6,G1,.25)},
+ fan(P){/* 黒い羽根の扇の壁飾り（壁） */for(let k=0;k<15;k++){const a=Math.PI*(.08+k/14*.84);for(let r=.4;r<4.6;r+=.125){const w=r>1.8?.32*Math.sin((r-1.8)/2.8*Math.PI)+.08:.05;for(let t=-w;t<=w;t+=.125){const y=3+Math.cos(a)*r-Math.sin(a)*t,z=7+Math.sin(a)*r+Math.cos(a)*t;P(.3+k*.012,y,z,r<1.8?"#3a3a3a":(Math.abs(t)<.06?"#555":(r>4.2?"#2c2c2c":BK)),.125)}}}
+  for(let a=0;a<6.28;a+=.3)P(.5,3+Math.cos(a)*.35,7+Math.sin(a)*.35,"#d4af37",.125);for(let z=5.2;z<6.8;z+=.125)P(.45,3,z,WT,.125);ellV(P,.45,3,5,.15,.2,.25,WT,.125)},
  carpet(P){/* ボーナスA：黒いカーペットとスポットライト（1×2） */for(let x=1;x<5;x+=.5)for(let y=0;y<12;y+=.5)P(x,y,0,x<1.5||x>=4.5?G1:BK);
   for(const y of[1,5,9])for(const x of[.4,5.2]){cyl(P,x+.2,y,0,.25,.45,CR,.25);cyl(P,x+.2,y,.25,3.5,.12,CR,.25);ellV(P,x+.2,y,3.6,.22,.22,.22,CR,.125)}
   for(const x of[.6,5.4])for(let i=0;i<2;i++){const y0=1+i*4,y1=5+i*4;for(let k=0;k<=16;k++){const t=k/16;P(x,y0+(y1-y0)*t,3.3-Math.sin(t*Math.PI)*.8,"#3a3a3a",.25)}}
