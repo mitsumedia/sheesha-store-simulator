@@ -11,6 +11,19 @@ function bustV(P,cx,cy,z0,s,glass){const st=.25*Math.min(1,s);const M=(x,y,z)=>(
  for(let x=-1.8*s;x<=1.8*s;x+=st)for(let y=-.9*s;y<=.9*s;y+=st)for(let z=0;z<=1.4*s;z+=st)if((x/(1.8*s))**2+(y/(.9*s))**2+((z-.2*s)/(1.3*s))**2<=1)P(cx+x,cy+y,z0+z,M(x,y,z),st);
  cyl(P,cx,cy,z0+1.3*s,z0+2*s,.45*s,MW,st);ellV(P,cx,cy,z0+2.9*s,.9*s,1*s,1.1*s,(x,y,z)=>z>.5*s?"#e8e4dc":M(x,y,z),st);ellV(P,cx,cy-.95*s,z0+2.8*s,.15*s,.2*s,.25*s,MW,st);
  for(let x=-.9*s;x<=.9*s;x+=st)P(cx+x,cy-1*s,z0+3.15*s,"#111",st);for(const d of[-1,1])for(let x=.1*s;x<=.75*s;x+=st)for(let z=-.25*s;z<=0;z+=st)P(cx+d*x,cy-1.02*s,z0+3.1*s+z,glass,st)}
+
+/* ヤシの木の共通形（細い幹）。o: {x,y,h,lean,tc:[幹色2つ],fc:(u)=>葉の色,lc:(u,q)=>小葉の色,n:葉の数,len,pot} */
+function palmGen(P,o){const T=z=>[o.x+Math.pow(z/o.h,1.5)*o.lean,o.y];for(let z=o.z0;z<o.h;z+=.25){const[x,y]=T(z),ring=(z%1)<.25;for(const[dx,dy]of[[0,0],[.25,0],[0,.25],[.25,.25]])P(x-.125+dx,y-.125+dy,z,ring?o.tc[1]:o.tc[0],.25)}
+ const[tx,ty]=T(o.h);ellV(P,tx,ty,o.h,.35,.35,.3,o.tc[0],.25);for(let k=0;k<o.n;k++){const a=k*6.283/o.n+.3,len=o.len*(.85+((k*37)%10)/40),up=((k*53)%10)/14,ca=Math.cos(a),sa=Math.sin(a);
+  for(let t=0;t<=26;t++){const u=t/26,r=.25+u*len,x=tx+ca*r,y=ty+sa*r,z=o.h+.2+up*1.6*u+Math.sin(u*Math.PI)*.8-u*u*(2.6+up);P(x,y,z,o.fc(u),.25);
+   if(t>2&&t%2===0){const L=1*Math.sin(Math.min(1,u*1.1)*Math.PI*.9)+.1;for(const sd of[-1,1])for(let q=.2;q<=L;q+=.2)P(x-sa*q*sd*.85+ca*q*.25,y+ca*q*sd*.85+sa*q*.25,z-q*.75,o.lc(u,q/L),.2)}}}}
+const PALMS={
+ palmA(P){/* 細い幹・ミントと水色 */cyl(P,3,3,0,1.4,1,VN,.25);for(let a=0;a<6.28;a+=.15)P(3+Math.cos(a)*1,3+Math.sin(a)*1,1.35,VP,.25);palmGen(P,{x:2.6,y:3,z0:1.4,h:11,lean:1.5,tc:["#5ee7ff","#0aa5c9"],n:7,len:3.8,fc:u=>u<.5?VM:VC,lc:(u,q)=>q>.75?VP:(u<.5?"#3dffc0":"#4fdcff")})},
+ palmB(P){/* ピンクのシルエット */cyl(P,3,3,0,1.4,1,"#3b1460",.25);palmGen(P,{x:2.6,y:3,z0:1.4,h:11.5,lean:1.6,tc:["#ff4fbf","#d93aa5"],n:8,len:3.9,fc:u=>"#ff4fbf",lc:(u,q)=>q>.7?"#ff9bdc":"#ff4fbf"})},
+ palmC(P){/* 夕日色の葉 */cyl(P,3,3,0,1.4,1,VN,.25);for(let a=0;a<6.28;a+=.15)P(3+Math.cos(a)*1,3+Math.sin(a)*1,1.35,VY,.25);palmGen(P,{x:2.6,y:3,z0:1.4,h:11,lean:1.5,tc:["#9b5de5","#7b3fc4"],n:7,len:3.8,fc:u=>u<.35?VY:u<.7?"#ff9f6b":VP,lc:(u,q)=>q>.6?VU:(u<.4?"#ffd27f":"#ff7aa8")})},
+ palmD(P){/* 2本のヤシ（ピンクと水色） */box(P,.6,.6,0,5.4,5.4,.75,VN,.25);for(let a=0;a<6.28;a+=.15)P(3+Math.cos(a)*2.2,3+Math.sin(a)*2.2,.75,VC,.25);
+  palmGen(P,{x:2,y:2.6,z0:.75,h:12,lean:-1.3,tc:["#ff4fbf","#d93aa5"],n:7,len:3.3,fc:u=>"#ff4fbf",lc:(u,q)=>q>.7?"#ff9bdc":"#ff4fbf"});palmGen(P,{x:3.8,y:3.4,z0:.75,h:9,lean:1.4,tc:["#5ee7ff","#0aa5c9"],n:6,len:3,fc:u=>VC,lc:(u,q)=>q>.7?VM:"#4fdcff"})},
+};
 const VAPOR={
  bust(P){box(P,1.2,1.2,0,4.8,4.8,4,(x,y,z)=>grad(1-z/4),.25);bustV(P,3,3,4,1,VP)},
  palm(P){/* ネオンのヤシの木：太い幹の節＋長くしなる葉（小葉は下向き・すき間あり） */cyl(P,2.4,3,0,1.8,1.2,VN,.25);for(let a=0;a<6.28;a+=.15)P(2.4+Math.cos(a)*1.2,3+Math.sin(a)*1.2,1.75,VP,.25);
