@@ -13,10 +13,12 @@ function bustV(P,cx,cy,z0,s,glass){const st=.25*Math.min(1,s);const M=(x,y,z)=>(
  for(let x=-.9*s;x<=.9*s;x+=st)P(cx+x,cy-1*s,z0+3.15*s,"#111",st);for(const d of[-1,1])for(let x=.1*s;x<=.75*s;x+=st)for(let z=-.25*s;z<=0;z+=st)P(cx+d*x,cy-1.02*s,z0+3.1*s+z,glass,st)}
 const VAPOR={
  bust(P){box(P,1.2,1.2,0,4.8,4.8,4,(x,y,z)=>grad(1-z/4),.25);bustV(P,3,3,4,1,VP)},
- palm(P){/* ネオンのヤシの木（葉を羽根のように） */cyl(P,3,3,0,1.6,1.1,VN,.25);for(let a=0;a<6.28;a+=.2)P(3+Math.cos(a)*1.1,3+Math.sin(a)*1.1,1.5,VC,.25);const tx=z=>3+Math.sin(z*.22)*.7;
-  for(let z=1.6;z<10;z+=.25)for(const[dx,dy]of[[0,0],[.25,0],[0,.25],[.25,.25]])P(tx(z)-.125+dx,3-.125+dy,z,((z*1.5|0)%2)?VC:"#7fe9ff",.25);ellV(P,tx(10),3,10.1,.45,.45,.35,"#7fe9ff",.25);
-  for(let k=0;k<8;k++){const a=k*.785+.2,ca=Math.cos(a),sa=Math.sin(a);for(let t=0;t<=24;t++){const u=t/24,r=.3+u*3.6,x=tx(10)+ca*r,y=3+sa*r,z=10.3+Math.sin(u*Math.PI)*1.1-u*u*2.6;P(x,y,z,"#ff4fbf",.25);
-   if(t>2){const L=.9*Math.sin(Math.min(1,u*1.2)*Math.PI)+.15;for(let q=.25;q<=L;q+=.25)for(const sd of[-1,1]){P(x-sa*q*sd+ca*q*.3,y+ca*q*sd+sa*q*.3,z-q*.45,q>L-.3?"#ffb3e6":VP,.25)}}}}},
+ palm(P){/* ネオンのヤシの木：太い幹の節＋長くしなる葉（小葉は下向き・すき間あり） */cyl(P,2.4,3,0,1.8,1.2,VN,.25);for(let a=0;a<6.28;a+=.15)P(2.4+Math.cos(a)*1.2,3+Math.sin(a)*1.2,1.75,VP,.25);
+  const T=z=>[2.4+Math.pow(z/11,1.6)*2.2,3];for(let z=1.8;z<11;z+=.25){const[x,y]=T(z),r=.55-z*.015,ring=(z%1.2)<.3;for(let a=0;a<6.28;a+=.35)P(x+Math.cos(a)*r,y+Math.sin(a)*r,z,ring?"#0aa5c9":"#5ee7ff",.25)}
+  const[tx,ty]=T(11);ellV(P,tx,ty,11.1,.6,.6,.45,"#5ee7ff",.25);for(const[dx,dy]of[[.4,-.4],[-.3,.5],[.5,.4]])ellV(P,tx+dx,ty+dy,10.6,.3,.3,.3,"#a0522d",.125);
+  const F=[[0,4.2,.5],[1.05,3.6,.2],[2.1,4,.6],[3.0,3.4,.1],[3.9,4.3,.4],[4.9,3.7,.3],[5.7,3.2,.9]];
+  for(const[a,len,up]of F){const ca=Math.cos(a),sa=Math.sin(a);let pv=null;for(let t=0;t<=28;t++){const u=t/28,r=.3+u*len,x=tx+ca*r,y=ty+sa*r,z=11.2+up*2*u+Math.sin(u*Math.PI)*.9-u*u*(2.8+up);
+    P(x,y,z,u<.5?"#05ffa1":"#01cdfe",.25);if(t>2&&t%2===0){const L=1.1*Math.sin(Math.min(1,u*1.1)*Math.PI*.9)+.1;for(const sd of[-1,1])for(let q=.25;q<=L;q+=.2)P(x-sa*q*sd*.85+ca*q*.25,y+ca*q*sd*.85+sa*q*.25,z-q*.75,q>L-.3?VP:(u<.5?"#3dffc0":"#4fdcff"),.2)}}}},
  tv(P){box(P,1,1.6,0,5,4.4,1.5,(x,y,z)=>z>1.25?"#333":"#222",.25);for(let x=1.4;x<2.6;x+=.25)P(x,1.55,.75,VM,.125);box(P,1,1.6,1.5,5,4.4,5.8,"#c9c4bb",.25);
   for(let x=1.4;x<4.2;x+=.25)for(let z=2;z<5.3;z+=.25){const v=(z-2)/3.3;let c=v>.55?grad(1-(v-.55)/.45):VN;if(v<=.55&&((Math.abs((x-2.8)*(1+.0)/(.55-v+.1))%0.7)<.12||((z*4)|0)%3===0))c=VP;if(Math.hypot(x-2.8,z-4.1)<.7&&v>.55)c=(z*4|0)%2?VY:"#ff9f6b";P(x,1.55,z,c,.25)}for(const z of[4.6,3.6])P(4.6,1.5,z,"#888",.25)},
  gridrug(P){for(let x=0;x<6;x+=.25)for(let y=0;y<6;y+=.25){const g=(Math.abs(x%1.5)<.25)||(Math.abs(y%1.5)<.25);const e=x<.25||x>=5.75||y<.25||y>=5.75;P(x,y,0,e?VC:g?VP:VN,.25)}},
