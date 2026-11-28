@@ -14,11 +14,12 @@ function bustV(P,cx,cy,z0,s,glass){const st=.25*Math.min(1,s);const M=(x,y,z)=>(
 
 /* ヤシの木の共通形（細い幹）。o: {x,y,h,lean,tc:[幹色2つ],fc:(u)=>葉の色,lc:(u,q)=>小葉の色,n:葉の数,len,pot} */
 function palmGen(P,o){const T=z=>[o.x+Math.pow(z/o.h,1.5)*o.lean,o.y];for(let z=o.z0;z<o.h;z+=.25){const[x,y]=T(z),ring=(z%1)<.25;for(const[dx,dy]of[[0,0],[.25,0],[0,.25],[.25,.25]])P(x-.125+dx,y-.125+dy,z,ring?o.tc[1]:o.tc[0],.25)}
- const[tx,ty]=T(o.h);ellV(P,tx,ty,o.h,.35,.35,.3,o.tc[0],.25);for(let k=0;k<o.n;k++){const a=k*6.283/o.n+.3,len=o.len*(.85+((k*37)%10)/40),up=((k*53)%10)/14,ca=Math.cos(a),sa=Math.sin(a);
+ const[tx,ty]=T(o.h);ellV(P,tx,ty,o.h,.35,.35,.3,o.tc[0],.25);if(o.noLeaves)return;for(let k=0;k<o.n;k++){const a=k*6.283/o.n+.3,len=o.len*(.85+((k*37)%10)/40),up=((k*53)%10)/14,ca=Math.cos(a),sa=Math.sin(a);
   for(let t=0;t<=26;t++){const u=t/26,r=.25+u*len,x=tx+ca*r,y=ty+sa*r,z=o.h+.2+up*1.6*u+Math.sin(u*Math.PI)*.8-u*u*(2.6+up);P(x,y,z,o.fc(u),.25);
    if(t>2&&t%2===0){const L=1*Math.sin(Math.min(1,u*1.1)*Math.PI*.9)+.1;for(const sd of[-1,1])for(let q=.2;q<=L;q+=.2)P(x-sa*q*sd*.85+ca*q*.25,y+ca*q*sd*.85+sa*q*.25,z-q*.75,o.lc(u,q/L),.2)}}}}
 const PALMS={
  palmA(P){/* 細い幹・ミントと水色 */cyl(P,3,3,0,1.4,1,VN,.25);for(let a=0;a<6.28;a+=.15)P(3+Math.cos(a)*1,3+Math.sin(a)*1,1.35,VP,.25);palmGen(P,{x:2.6,y:3,z0:1.4,h:11,lean:1.5,tc:["#5ee7ff","#0aa5c9"],n:7,len:3.8,fc:u=>u<.5?VM:VC,lc:(u,q)=>q>.75?VP:(u<.5?"#3dffc0":"#4fdcff")})},
+ palmT(P){/* ゲーム用：ネオンのヤシの木の幹と鉢（葉は palmLeaves の線で描く） */cyl(P,3,3,0,1.4,1,VN,.25);for(let a=0;a<6.28;a+=.15)P(3+Math.cos(a)*1,3+Math.sin(a)*1,1.35,VP,.25);palmGen(P,{x:2.6,y:3,z0:1.4,h:11,lean:1.5,tc:["#5ee7ff","#0aa5c9"],noLeaves:1})},
  palmB(P){/* ピンクのシルエット */cyl(P,3,3,0,1.4,1,"#3b1460",.25);palmGen(P,{x:2.6,y:3,z0:1.4,h:11.5,lean:1.6,tc:["#ff4fbf","#d93aa5"],n:8,len:3.9,fc:u=>"#ff4fbf",lc:(u,q)=>q>.7?"#ff9bdc":"#ff4fbf"})},
  palmC(P){/* 夕日色の葉 */cyl(P,3,3,0,1.4,1,VN,.25);for(let a=0;a<6.28;a+=.15)P(3+Math.cos(a)*1,3+Math.sin(a)*1,1.35,VY,.25);palmGen(P,{x:2.6,y:3,z0:1.4,h:11,lean:1.5,tc:["#9b5de5","#7b3fc4"],n:7,len:3.8,fc:u=>u<.35?VY:u<.7?"#ff9f6b":VP,lc:(u,q)=>q>.6?VU:(u<.4?"#ffd27f":"#ff7aa8")})},
  palmD(P){/* 2本のヤシ（ピンクと水色） */box(P,.6,.6,0,5.4,5.4,.75,VN,.25);for(let a=0;a<6.28;a+=.15)P(3+Math.cos(a)*2.2,3+Math.sin(a)*2.2,.75,VC,.25);
@@ -67,3 +68,9 @@ const VAPOR={
   for(let y=4.6;y<8.6;y+=.25)for(let x=1.3;x<4.7;x+=.25){const zt=y<6?2.6+(y-4.6)*.9:y>7.6?2.6+(8.6-y)*1.2:3.85;for(let z=2.6;z<zt;z+=.25)P(x,y,z,(z>2.9&&(x<1.55||x>=4.45||y<5.9))?"#2a1f4d":VU,.25)}
   for(let x=1.1;x<4.9;x+=.25)P(x,.4,1.3,VP,.25);for(const x of[1.6,4.4])box(P,x-.4,.6,1.4,x+.4,1.2,1.8,VY,.25);for(let x=1;x<5;x+=.25)P(x,11.85,1.6,VP,.25);for(let y=.5;y<11.5;y+=.5){P(.8,y,.3,VC,.25);P(5,y,.3,VC,.25)}},
 };
+
+/* ネオンのヤシの木の葉（線で描く）：[{sp:[[x,y,z,u]...], lf:[[[x,y,z],[x,y,z],u]...]}] */
+function palmLeaves(){const H=11,tx=2.6+1.5,ty=3,out=[];for(let i=0;i<8;i++){const a=i*6.283/8+.3,len=3.8*(.85+((i*37)%10)/40),up=((i*53)%10)/14,ca=Math.cos(a),sa=Math.sin(a),sp=[],lf=[];
+ for(let t=0;t<=30;t++){const u=t/30,r=.25+u*len;sp.push([tx+ca*r,ty+sa*r,H+.2+up*1.6*u+Math.sin(u*Math.PI)*.8-u*u*(2.6+up),u])}
+ for(let t=2;t<sp.length;t+=2)for(const sd of[-1,1]){const[x,y,z,u]=sp[t],L=1.25*Math.sin(Math.min(1,u*1.1)*Math.PI*.9)+.15;lf.push([[x,y,z],[x-sa*L*sd*.85+ca*L*.3,y+ca*L*sd*.85+sa*L*.3,z-L*.8],u])}
+ out.push({sp,lf})}return out}

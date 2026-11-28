@@ -19,6 +19,9 @@ const SNEW=[
  ["s_wakame","ワカメ","aqua.wakame"],["s_upa","ウーパールーパーの水槽","aqua.upa"],["s_kame","カメの水槽","aqua.kame"],["s_kuma","クマノミとイソギンチャク","aqua.kumanomi"],["s_suisou","水草水槽","aqua.suisou"],["s_tatsu","タツノオトシゴの水槽","aqua.tatsu"],["s_nettai","熱帯魚の水槽","aqua.nettai"],["s_kurage","クラゲの水槽","aqua.kurage"],
  ["s_lyre","竪琴","greek.lyre"],["s_pithos","オリーブオイルの大がめ","greek.pithos"],["s_stairs","白い階段と植木鉢","greek.stairs"],["wp_s_santo","サントリーニ風の青い窓","w:santowin"],["s_door","青い扉","greek.door"],["s_helmet","コリント式の兜","greek.helmet"],["wp_s_medusa","メデューサの盾","w:medusa"],["s_bust","大理石の胸像","greek.bust2"],["s_trojan","トロイの木馬の模型","greek.trojan"],
  ["s_cone","カラーコーン","street.cone"],["s_trash","ゴミ箱とポリバケツ","street.trash"],["s_sign","道路標識の柱","street.sign"],["s_hydrant","消火栓","street.hydrant"],["wp_s_skate","スケボーの壁掛け","w:skate"],["wp_s_caps","キャップの壁掛けラック","w:caps"],["s_drum","ドラム缶のテーブル","street.drum"],["s_fence","金網フェンス","street.fence"],["s_bmx","BMX","street.bmx"],
+["s_mcards","トランプのタワー","mono2.cards"],["wp_s_mphoto","モノクロ写真の額","w:mphoto"],["s_mglobe","白黒の地球儀","mono2.globe"],["s_mtype","タイプライターの台","mono2.typewriter"],["s_mheel","ハイヒールのオブジェ","mono2.heel"],["s_mcam","映画カメラ","mono2.camera"],["s_mmagic","マジック台","mono2.magic"],["s_mtv","ブラウン管テレビ","mono2.tv"],["s_mscreen","市松模様のついたて","mono2.screen"],["s_margyle","アーガイル柄の円柱","mono2.argyle"],
+ ["s_pballoon","ピンクの風船の束","pink.balloons"],["s_proses","ピンクのバラの花束","pink.roses"],["s_pcake","いちごのケーキ","pink.cake"],["s_pphone","ピンクのレトロ電話","pink.phone"],["s_pdonut","ピンクのドーナツのスタンド","pink.donuts"],["wp_s_pmirror","電球つきの丸い鏡","w:pmirror"],["s_pboom","ピンクのラジカセ","pink.boombox"],["s_pteddy","ピンクのクマのぬいぐるみ","pink.teddy"],["s_pball","ピンクのミラーボール","pink.discoball"],["s_picecart","アイスクリームカート","pink.icecart"],
+ ["s_vfloppy","フロッピーディスクの山","vapor.floppy"],["s_vrug","紫のグリッドのラグ","vapor.gridrug"],["wp_s_vcass","カセットテープの壁飾り","w:vcass"],["wp_s_vsunset","夕日とグリッドのポスター","w:vsunset"],["s_vpalm","ネオンのヤシの木","vapor.palmT"],["s_vpc","レトロなパソコン","vapor.pc"],["s_vpyramid","ホログラムのピラミッド","vapor.pyramid"],["wp_s_vyume","「夢」のネオン","w:vyume"],["s_vbust","サングラスの胸像","vapor.bust"],["s_vpillar","ピンクのライトの水色の柱","vapor.pillar"],
 ];
 /* シリーズ。it＝並び順（1〜10個目）、bo＝ボーナス[id,名前,モデル]、rel＝関連アイテム（お店の壁アイテム・数には入らない） */
 const SER=[
@@ -38,6 +41,10 @@ const SER=[
  {id:"aqua",n:"アクアリウム",tag:"fantasy",it:["goldfish","s_wakame","s_upa","s_kame","s_kuma","s_suisou","s_tatsu","s_nettai","s_kurage","aqua"],bo:["sb_shark","サメの大水槽","aqua.same"],rel:[]},
  {id:"greek",n:"ギリシャ",tag:"luxury",it:["s_lyre","s_pithos","s_stairs","wp_s_santo","s_door","s_helmet","wp_s_medusa","s_bust","s_trojan","p_marble"],bo:["sb_parthenon","パルテノン神殿の模型","greek.parthenon"],rel:[]},
  {id:"street",n:"ストリート",tag:"subculture",it:["s_cone","s_trash","s_sign","s_hydrant","wp_s_skate","wp_s_caps","s_drum","s_fence","s_bmx","rack"],bo:["sb_phone","公衆電話ボックス","street.phone"],rel:["wp_neon"]},
+
+ {id:"mono",n:"モノクロ",tag:"luxury",it:["s_mcards","wp_s_mphoto","s_mglobe","s_mtype","s_mheel","s_mcam","s_mmagic","s_mtv","s_mscreen","s_margyle"],bo:["sb_mcar","黒いクラシックカー","mono2.car"],rel:[]},
+ {id:"pink",n:"ピンク",tag:"party",it:["s_pballoon","s_proses","s_pcake","s_pphone","s_pdonut","wp_s_pmirror","s_pboom","s_pteddy","s_pball","s_picecart"],bo:["sb_pcar","ピンクのオープンカー","pink.opencar"],rel:[]},
+ {id:"vapor",n:"ヴェイパーウェイブ",tag:"subculture",it:["s_vfloppy","s_vrug","wp_s_vcass","wp_s_vsunset","s_vpalm","s_vpc","s_vpyramid","wp_s_vyume","s_vbust","s_vpillar"],bo:["sb_vgate","ネオンの夕日のゲート","vapor.gate"],rel:[]},
 ];
 /* 虎虎水煙店シリーズ：全部が特殊な条件で手に入る（お店では買えない）。中身はあとから1つずつ足す */
 const STORA={id:"tora",n:"虎虎水煙店",it:["wp_toraneon","wp_torascroll","wp_torarug","wp_figcase"]};

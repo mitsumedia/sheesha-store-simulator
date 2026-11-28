@@ -10,5 +10,9 @@
   if(r(3)<.025)return"#ffffff";return z>19?"#1a0b3d":z>14?"#2b1260":"#3d1a7a"}
  if(o.pt==="vgrad"){const h=(t===1||t===3)?x:y;if((h%6+6)%6===0||z%6===0)return"#ffffff";return z>16?"#8fe9ff":z>12?"#b9b4ff":z>8?"#e9a8ff":"#ff9bdc"}
  return _wc.apply(this,arguments)}}
-FLC.push({n:"ヴェイパーグリッド",pt:"vgrid",c:["#1c0b38","#ff3fb4"],p:15000},{n:"パステル市松",pt:"vchk",c:["#ff9bdc","#8fe9ff"],p:15000});
-WLC.push({n:"夕日とグリッド",pt:"vsun",c:"#2b1260",p:15000},{n:"パステルグラデーション",pt:"vgrad",c:"#e9a8ff",p:15000});
+/* ヴェイパーウェイブシリーズを10個そろえるともらえる（お金はかからない。p:"0" は「0円」の意味） */
+FLC.push({n:"ヴェイパーグリッド",pt:"vgrid",c:["#1c0b38","#ff3fb4"],p:"0",u:["sbon","vapor"]},{n:"パステル市松",pt:"vchk",c:["#ff9bdc","#8fe9ff"],p:"0",u:["sbon","vapor"]});
+WLC.push({n:"夕日とグリッド",pt:"vsun",c:"#2b1260",p:"0",u:["sbon","vapor"]},{n:"パステルグラデーション",pt:"vgrad",c:"#e9a8ff",p:"0",u:["sbon","vapor"]});
+{const _co=clrOpen;clrOpen=function(o){if(o&&o.u&&o.u[0]==="sbon")return(G.sbon||[]).includes(o.u[1]);return _co(o)}}
+{const _cc=clrCond;clrCond=function(o){if(o&&o.u&&o.u[0]==="sbon")return"「"+((SERI[o.u[1]]||{}).n||"")+"」シリーズを10個そろえるともらえる";return _cc(o)}}
+{const _bc=sBonChk;sBonChk=function(){const had=(G.sbon||[]).includes("vapor");_bc.apply(this,arguments);if(!had&&(G.sbon||[]).includes("vapor"))log("🎁 床「ヴェイパーグリッド」「パステル市松」と壁紙「夕日とグリッド」「パステルグラデーション」ももらえました（模様替え → 床・壁紙）")}}

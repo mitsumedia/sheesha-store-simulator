@@ -23,7 +23,7 @@ function sBonChk(){if(!G.sown)return;G.sbon=G.sbon||[];SER.forEach(s=>{if(G.sbon
 {const _wp=wallPlace;wallPlace=function(w){const x=R.tool&&WP.find(q=>q.id===R.tool);if(x&&R.tool!=="rm"&&!ivF()&&x.u&&x.u[0]==="ser"&&!serOpen(x)){log("🔒 "+serCond(x)+"で解放されます");return}
  const n0=(G.wall||[]).length,r=_wp.apply(this,arguments);if((G.wall||[]).length>n0)sOwnAdd(G.wall[G.wall.length-1].id);return r}}
 /* --- 見た目：モデルからボクセルを作る（回転・何マス分か） --- */
-const SMULTI={sb_wheel:1,sb_kare:1,sb_turn:1,sb_mahou:1,sb_hockey:1,sb_lander:1,sb_oasis:1,sb_gate:1,sb_raiko:1,sb_shark:1,sb_parthenon:1};
+const SMULTI={sb_mcar:1,sb_pcar:1,sb_vgate:1,sb_wheel:1,sb_kare:1,sb_turn:1,sb_mahou:1,sb_hockey:1,sb_lander:1,sb_oasis:1,sb_gate:1,sb_raiko:1,sb_shark:1,sb_parthenon:1};
 /* 見本は正面が-y側。お店のカメラは-x側から見るので、正面が-xを向くように回しておく（x=0側が正面の見本は回さない・扉は壁に付ける向き） */
 const SROT0={s_medal:0,s_punch:0,s_rhythm:0,sb_lion:0,s_door:1};const sRb=id=>SROT0[id]!==undefined?SROT0[id]:3;
 const SANIM={sb_shark:"tail",s_wakame:"sway"};
@@ -35,7 +35,9 @@ function serRot(v,r,W,H){const[x0,y0,z,c,s]=v;return r===1?[H-y0-s,x0,z,c,s]:r==
 function sDim(x,r){sRaw(x);return(r||0)&1?[x.fh,x.fw]:[x.fw,x.fh]}
 function sSlices(x,r){r=(r||0)&3;const W=x.fw*6,H=x.fh*6,[fw,fh]=sDim(x,r),mp=new Map();
  sRaw(x).forEach(v=>{const q=serRot(v,r,W,H),si=Math.floor(q[2]+1e-6),a=Math.max(0,Math.min(fw-1,Math.floor((q[0]+q[4]/2)/6))),b=Math.max(0,Math.min(fh-1,Math.floor((q[1]+q[4]/2)/6))),key=si+"_"+a+"_"+b;if(!mp.has(key))mp.set(key,{si,tk:a+"_"+b,v:[]});mp.get(key).v.push([q[0],q[1],q[2],q[3],undefined,q[4]])});
- return[...mp.values()].sort((p,q)=>p.si-q.si).map(o=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,z1=o.si+1;o.v.forEach(v=>{x0=Math.min(x0,v[0]);x1=Math.max(x1,v[0]+v[5]);y0=Math.min(y0,v[1]);y1=Math.max(y1,v[1]+v[5]);z1=Math.max(z1,v[2]+v[5])});return{si:o.si,tk:o.tk,v:o.v,bb:[x0,x1,y0,y1,o.si,z1],cx:(x0+x1)/2,cy:(y0+y1)/2}})}
+ const out=[...mp.values()].sort((p,q)=>p.si-q.si).map(o=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,z1=o.si+1;o.v.forEach(v=>{x0=Math.min(x0,v[0]);x1=Math.max(x1,v[0]+v[5]);y0=Math.min(y0,v[1]);y1=Math.max(y1,v[1]+v[5]);z1=Math.max(z1,v[2]+v[5])});return{si:o.si,tk:o.tk,v:o.v,bb:[x0,x1,y0,y1,o.si,z1],cx:(x0+x1)/2,cy:(y0+y1)/2}});
+ if(SVEC[x.id]){const L=sVecPts(x,r);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,z0=1e9,z1=-1e9;L.forEach(f=>f.sp.concat(f.lf.flatMap(l=>[l[0],l[1]])).forEach(q=>{x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1]);z0=Math.min(z0,q[2]);z1=Math.max(z1,q[2])}));const si=Math.floor(z0);out.push({si,tk:"vec",vec:1,v:[],bb:[x0-.5,x1+.5,y0-.5,y1+.5,z0-.5,z1+.5],cx:(x0+x1)/2,cy:(y0+y1)/2})}
+ return out}
 {const _dv=decVox;decVox=function(id,r){const x=typeof id==="string"&&id.length>1?DEC.find(q=>q.id===id):null;if(!x||!x.m)return _dv.apply(this,arguments);r=(r||0)&3;const ck=id+"|"+r;if(DVX[ck])return DVX[ck];return DVX[ck]=sSlices(x,r)}}
 /* 板の絵（キャンバス）を作りすぎるとスマホでメモリが足りず、大きさ0のキャンバスになって止まることがある。
    作れなかった時は捨ててその場で描く。たまりすぎたら古い物から捨てる */
@@ -43,14 +45,24 @@ function sSlices(x,r){r=(r||0)&3;const W=x.fw*6,H=x.fh*6,[fw,fh]=sDim(x,r),mp=ne
  const sp=_ds.call(this,s&&s.tk?id+"#"+s.tk:id,s,k,r);if(sp&&(!sp.c||!(sp.c.width>0)||!(sp.c.height>0)||!isFinite(sp.w)||!isFinite(sp.h))){DSC.clear();return null}return sp}}
 /* 念のため：大きさ0のキャンバスは描かない（エラーで止まらないように） */
 if(typeof CanvasRenderingContext2D!=="undefined"){const _di2=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(im){if(im&&(im.width===0||im.height===0)&&(im instanceof HTMLCanvasElement))return;try{return _di2.apply(this,arguments)}catch(e){if(e&&e.name==="InvalidStateError")return;throw e}}}
+
+/* --- 線で描く部分（ネオンのヤシの木の葉） --- */
+const SVEC={s_vpalm:1};const SVP={};
+function sVecPts(x,r){const key=x.id+"|"+r;if(SVP[key])return SVP[key];sRaw(x);const rb=sRb(x.id),W0=(rb&1?x.fh:x.fw)*6,H0=(rb&1?x.fw:x.fh)*6,W1=x.fw*6,H1=x.fh*6;
+ const T=q=>{let v=[q[0],q[1],q[2],"",0];if(rb)v=serRot(v,rb,W0,H0);v=serRot(v,r,W1,H1);return[v[0],v[1],v[2]]};
+ return SVP[key]=SDZ.vapor.leaves().map(f=>({sp:f.sp.map(q=>T(q).concat([q[3]])),lf:f.lf.map(l=>[T(l[0]),T(l[1]),l[2]])}))}
+function sVecDraw(g,L,pj,S,cam){g.save();g.lineCap="round";g.lineJoin="round";const F=L.map(f=>({f,d:f.sp[f.sp.length-1][0]*cam.cx+f.sp[f.sp.length-1][1]*cam.cy})).sort((a,b)=>b.d-a.d);
+ for(const{f}of F){g.shadowColor="#05ffa1";g.shadowBlur=Math.max(2,S*.45);for(const[a0,b0,u]of f.lf){const a=pj(a0),b=pj(b0),gr=g.createLinearGradient(a[0],a[1],b[0],b[1]);gr.addColorStop(0,u<.5?"#3dffc0":"#4fdcff");gr.addColorStop(1,"#ff71ce");g.strokeStyle=gr;g.lineWidth=Math.max(.8,S*.12);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}
+  g.shadowColor="#01cdfe";g.shadowBlur=Math.max(3,S*.6);g.lineWidth=Math.max(1.5,S*.23);const p0=pj(f.sp[0]),p1=pj(f.sp[f.sp.length-1]),gr=g.createLinearGradient(p0[0],p0[1],p1[0],p1[1]);gr.addColorStop(0,"#05ffa1");gr.addColorStop(1,"#01cdfe");g.strokeStyle=gr;g.beginPath();f.sp.forEach((q,i)=>{const p=pj(q);i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])});g.stroke()}g.restore()}
+{const _ds2=decSprite;decSprite=function(id,s,k,r){const sp=_ds2.apply(this,arguments);if(sp&&s&&s.vec&&!sp._vd){sp._vd=1;try{const x=DEC.find(q=>q.id===id),g=sp.c.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);const S=k.s;sVecDraw(g,sVecPts(x,(r||0)&3),q=>[sp.ax+S*(q[0]*k.rx+q[1]*k.ry),sp.ay-S*(q[0]*k.ux+q[1]*k.uy+q[2]*k.uz)],S,k)}catch(e){}}return sp}}
 /* 一覧用の小さな絵（大きい物も枠に収める） */
 {const _di=decIcon;decIcon=function(id){const x=DEC.find(q=>q.id===id);if(!x||!x.m)return _di(id);if(DIC[id])return DIC[id];if(typeof document==="undefined"||!document.createElement)return"";
- const all=[];sSlices(x,0).forEach(s=>s.v.forEach(v=>all.push(v)));if(SANIM[id])sAnimVox(x,0,0).forEach(v=>all.push(v));if(!all.length)return"";
+ const all=[];sSlices(x,0).forEach(s=>s.v.forEach(v=>all.push(v)));const VL=SVEC[id]?sVecPts(x,0):null;if(VL)VL.forEach(f=>f.sp.forEach(q=>all.push([q[0],q[1],q[2],"#4fdcff",undefined,.05])));if(SANIM[id])sAnimVox(x,0,0).forEach(v=>all.push(v));if(!all.length)return"";
  const yaw=-.6,pit=.6,cp=Math.cos(pit),sp=Math.sin(pit),sa=Math.sin(yaw),ca=Math.cos(yaw),k={cx:-cp*sa,cy:cp*ca,cz:sp,rx:ca,ry:sa,ux:sa*sp,uy:-ca*sp,uz:cp,s:1};
  let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;all.forEach(v=>{const s2=v[5];for(const dx of[0,s2])for(const dy of[0,s2])for(const dz of[0,s2]){const X=(v[0]+dx)*k.rx+(v[1]+dy)*k.ry,Y=-((v[0]+dx)*k.ux+(v[1]+dy)*k.uy+(v[2]+dz)*k.uz);a0=Math.min(a0,X);a1=Math.max(a1,X);b0=Math.min(b0,Y);b1=Math.max(b1,Y)}});
  const Wd=56,Hd=56,S=Math.min(5.6,(Wd-4)/(a1-a0),(Hd-4)/(b1-b0)),c2=document.createElement("canvas");c2.width=Wd*2;c2.height=Hd*2;const g=c2.getContext&&c2.getContext("2d");if(!g)return"";g.setTransform(2,0,0,2,0,0);
  const k2=Object.assign({},k,{s:S,exx:S*ca,exy:-S*sa*sp,eyx:S*sa,eyy:S*ca*sp,ezy:-S*cp});k2.ox=Wd/2-S*(a0+a1)/2+S*(TX*k2.rx+TY*k2.ry);k2.oy=Hd/2-S*(b0+b1)/2-S*(TX*k2.ux+TY*k2.uy+TZ*k2.uz);
- const oc=cx;cx=g;try{all.map(v=>({v,d:dep(v,k2)})).sort((p,q)=>p.d-q.d).forEach(o=>dv(o.v,k2))}finally{cx=oc}try{return DIC[id]=c2.toDataURL()}catch(e){return""}}}
+ const oc=cx;cx=g;try{all.map(v=>({v,d:dep(v,k2)})).sort((p,q)=>p.d-q.d).forEach(o=>dv(o.v,k2))}finally{cx=oc}if(VL)sVecDraw(g,VL,q=>[k2.ox+S*((q[0]-TX)*k2.rx+(q[1]-TY)*k2.ry),k2.oy-S*((q[0]-TX)*k2.ux+(q[1]-TY)*k2.uy+(q[2]-TZ)*k2.uz)],S,k2);try{return DIC[id]=c2.toDataURL()}catch(e){return""}}}
 /* --- 動く置物：サメの尾びれ・ワカメ（毎フレーム動く物として描く） --- */
 function sTail(v){return v[3]==="#78909c"&&v[1]>=8.15&&v[4]<=.25}
 function sFrond(v){return v[2]>=.5&&v[4]<=.25&&/^#(5d7a1f|7a9a2e|4b6618)$/i.test(v[3])}
@@ -104,4 +116,4 @@ if(typeof document!=="undefined"&&document.head){const st=document.createElement
 /* 前の仕組みで付いた「NEW」のうち、今はまだ買えない物の印は消す */
 try{sOwnInit();sBonChk();if(G.dnew)G.dnew=G.dnew.filter(id=>{const x=DEC.find(q=>q.id===id);return x&&decOpen(x)});if(G.dun)G.dun=G.dun.filter(id=>{const x=DEC.find(q=>q.id===id);return x&&decOpen(x)});if(typeof decBadge==="function")decBadge()}catch(e){}
 /* 全画面メニューの見本にも、動く部分（尾びれ・ワカメの葉）を入れる */
-{const _fv=fmsVox;fmsVox=function(kind,x){const a=_fv.apply(this,arguments);try{if(kind==="d"&&SANIM[x]){const d=DEC.find(q=>q.id===x);sRaw(d);sAnimVox(d,0,0).forEach(v=>a.push(v))}}catch(e){}return a}}
+{const _fv=fmsVox;fmsVox=function(kind,x){const a=_fv.apply(this,arguments);try{if(kind==="d"&&x==="s_vpalm"){const d=DEC.find(q=>q.id===x);sRaw(d);const rb=sRb(x),W=(rb&1?d.fh:d.fw)*6,H=(rb&1?d.fw:d.fh)*6;SDZ.vapor.palmA((X,Y,Z,c,s2)=>{if(c&&Z>10.6){let v=[X,Y,Z,c,s2||.25];if(rb)v=serRot(v,rb,W,H);a.push([v[0],v[1],v[2],v[3],undefined,v[4]])}})}if(kind==="d"&&SANIM[x]){const d=DEC.find(q=>q.id===x);sRaw(d);sAnimVox(d,0,0).forEach(v=>a.push(v))}}catch(e){}return a}}

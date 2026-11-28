@@ -35,6 +35,10 @@ MODS = [
     ('greek', 'greek_series.js', 'Object.assign({},GREEK,GREEK2)'),
     ('street', 'street_series.js', 'STREET'),
     ('gift', 'gift_swap.js', 'GIFTX'),
+    ('mono', 'mono_series.js', 'MONO'),
+    ('mono2', 'mono2_series.js', 'MONO2'),
+    ('pink', 'pink_series.js', 'PINK'),
+    ('vapor', 'vapor_series.js', 'Object.assign({leaves:palmLeaves},VAPOR,PALMS)'),
 ]
 
 # 壁アイテム（画像にするもの）: キー -> (モジュール, 関数)
@@ -44,6 +48,7 @@ WALLS = {
     'roundwin': ('china', 'roundwin'), 'santowin': ('greek', 'santowin'), 'medusa': ('greek', 'medusa'),
     'caps': ('street', 'caps'), 'skate': ('street', 'skate'),
     'modart': ('gift', 'modart'), 'shojin': ('gift', 'kake'),
+    'mphoto': ('mono', 'photo'), 'pmirror': ('pink', 'bulbmirror'), 'vcass': ('vapor', 'cassette'), 'vsunset': ('vapor', 'sunset'), 'vyume': ('vapor', 'yume'),
 }
 
 
@@ -58,7 +63,11 @@ def module_src():
 
 def dump_walls(msrc):
     js = msrc + '\nconst W=%s,o={};for(const k in W){const[m,f]=W[k],a=[];SDZ[m][f]((x,y,z,c,s)=>{if(c)a.push([x,y,z,c,s||.5])});o[k]=a}console.log(JSON.stringify(o))' % json.dumps(WALLS)
-    r = subprocess.run(['node', '-e', js], capture_output=True, text=True)
+    import tempfile
+    with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False, encoding='utf-8') as f:
+        f.write(js); tmp = f.name
+    r = subprocess.run(['node', tmp], capture_output=True, text=True)
+    os.unlink(tmp)
     if r.returncode:
         print(r.stderr); sys.exit(1)
     return json.loads(r.stdout)
