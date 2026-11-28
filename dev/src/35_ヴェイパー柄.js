@@ -16,3 +16,8 @@ WLC.push({n:"夕日とグリッド",pt:"vsun",c:"#2b1260",p:"0",u:["sbon","vapor
 {const _co=clrOpen;clrOpen=function(o){if(o&&o.u&&o.u[0]==="sbon")return(G.sbon||[]).includes(o.u[1]);return _co(o)}}
 {const _cc=clrCond;clrCond=function(o){if(o&&o.u&&o.u[0]==="sbon")return"「"+((SERI[o.u[1]]||{}).n||"")+"」シリーズを10個そろえるともらえる";return _cc(o)}}
 {const _bc=sBonChk;sBonChk=function(){const had=(G.sbon||[]).includes("vapor");_bc.apply(this,arguments);if(!had&&(G.sbon||[]).includes("vapor"))log("🎁 床「ヴェイパーグリッド」「パステル市松」と壁紙「夕日とグリッド」「パステルグラデーション」ももらえました（模様替え → 床・壁紙）")}}
+
+/* ガラス窓：シリーズを10個そろえると買えるようになる物（u:["sbon",シリーズ]） */
+function glsOpen(f){return!f||!f.u||f.u[0]!=="sbon"||(G.sbon||[]).includes(f.u[1])}
+{const _rd3=rdeco;rdeco=function(){const r=_rd3.apply(this,arguments);try{document.querySelectorAll("[data-gls]").forEach(b=>{const f=GSTY[+b.dataset.gls];if(!f||glsOpen(f))return;b.disabled=true;b.classList.add("lock");const sm=b.querySelector("small");if(sm)sm.textContent="🔒「"+((SERI[f.u[1]]||{}).n||"")+"」シリーズを10個そろえると買える"})}catch(e){}return r}}
+{const _bc2=sBonChk;sBonChk=function(){const before=(G.sbon||[]).slice();_bc2.apply(this,arguments);(G.sbon||[]).filter(x=>!before.includes(x)).forEach(sid=>{GSTY.forEach(f=>{if(f.u&&f.u[0]==="sbon"&&f.u[1]===sid)log("🪟 ガラス窓「"+f.n+"」が買えるようになりました（模様替え → ガラス）")})})}}
