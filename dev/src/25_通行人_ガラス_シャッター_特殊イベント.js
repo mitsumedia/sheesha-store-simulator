@@ -59,7 +59,12 @@ function glassDraw(k){if(!glassOn()||(!R.ext&&!wallVis(2,k)))return;const segs=[
  segs.forEach(([X0,y0],si)=>{const Q=(u,v)=>P3(X0,y0+1+u*5,1+v*21,k),poly=(pts,fill,stroke,lw)=>{cx.beginPath();pts.forEach(([u,v],i)=>{const p=Q(u,v);i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])});cx.closePath();if(fill){cx.fillStyle=fill;cx.fill()}if(stroke){cx.strokeStyle=stroke;cx.lineWidth=lw||1;cx.stroke()}},rect=(u0,v0,u1,v1,f,s2,lw)=>poly([[u0,v0],[u1,v0],[u1,v1],[u0,v1]],f,s2,lw),line=(u0,v0,u1,v1,c,lw)=>{const a=Q(u0,v0),b=Q(u1,v1);cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.strokeStyle=c;cx.lineWidth=lw||1;cx.stroke()};
   const plane=fn=>{const o=R.ext?Q(0,1):Q(1,1),ex=R.ext?Q(1,1):Q(0,1),ey=R.ext?Q(0,0):Q(1,0);cx.save();cx.transform(ex[0]-o[0],ex[1]-o[1],ey[0]-o[0],ey[1]-o[1],o[0],o[1]);fn();cx.restore()};
   const base=()=>rect(0,0,1,1,night?"rgba(255,226,170,.16)":"rgba(170,215,240,.22)"),streak=()=>{for(const[f0,f1]of[[.15,.45],[.3,.55]])line(f0,.9,f1,.15,"rgba(255,255,255,.35)",1.2)};
-  if(st===0){base();streak()}
+  if(GSTY[st]&&GSTY[st].dr){const W2=(x,z)=>[x/5,z/21],api={si,n:segs.length,night,fc,base,streak,
+    rect:(x0,z0,x1,z1,c,s2,lw)=>rect(x0/5,z0/21,x1/5,z1/21,c,s2,lw),line:(x0,z0,x1,z1,c,lw)=>line(x0/5,z0/21,x1/5,z1/21,c,lw),poly:(pts,c,s2,lw)=>poly(pts.map(([x,z])=>W2(x,z)),c,s2,lw),
+    circ:(x,z,r,c,s2,lw,rz)=>{const pts=[];for(let i=0;i<24;i++){const a=i/24*6.283;pts.push(W2(x+Math.cos(a)*r,z+Math.sin(a)*(rz||r)))}poly(pts,c,s2,lw)},
+    clip:()=>{cx.save();cx.beginPath();[[0,0],[1,0],[1,1],[0,1]].forEach(([u,v],i)=>{const p=Q(u,v);i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])});cx.closePath();cx.clip()},unclip:()=>cx.restore(),glow:(c,b)=>{cx.shadowColor=c;cx.shadowBlur=b},noglow:()=>{cx.shadowBlur=0},
+    mx:x=>R.ext?5-x:x,gx:x=>si*5+(R.ext?5-x:x)};cx.save();try{GSTY[st].dr(api)}catch(e){}cx.restore()}
+  else if(st===0){base();streak()}
   else if(st===1){rect(0,0,1,1,night?"rgba(255,240,215,.62)":"rgba(240,244,246,.68)");streak()}
   else if(st===2){rect(0,0,1,1,"rgba(25,25,35,.55)");streak()}
   else if(st===11){/* ヴェイパーウェイブ：透明なガラスに、だんだんギザギザに盛り上がる水色のワイヤーグリッド */const n=segs.length,W=5*n,fl=R.ext?-1:1,GQ=(gx,gz)=>[(fl>0?gx:W-gx)/5-si,gz/21];
