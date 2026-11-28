@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🛠 開発用：最初からやり直す</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 不思議な贈り物</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.194</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 不思議な贈り物</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.195</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -3676,7 +3676,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="1.0.194";
+const GVER="1.0.195";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -7064,7 +7064,12 @@ function sSlices(x,r){r=(r||0)&3;const W=x.fw*6,H=x.fh*6,[fw,fh]=sDim(x,r),mp=ne
  sRaw(x).forEach(v=>{const q=serRot(v,r,W,H),si=Math.floor(q[2]+1e-6),a=Math.max(0,Math.min(fw-1,Math.floor((q[0]+q[4]/2)/6))),b=Math.max(0,Math.min(fh-1,Math.floor((q[1]+q[4]/2)/6))),key=si+"_"+a+"_"+b;if(!mp.has(key))mp.set(key,{si,tk:a+"_"+b,v:[]});mp.get(key).v.push([q[0],q[1],q[2],q[3],undefined,q[4]])});
  return[...mp.values()].sort((p,q)=>p.si-q.si).map(o=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,z1=o.si+1;o.v.forEach(v=>{x0=Math.min(x0,v[0]);x1=Math.max(x1,v[0]+v[5]);y0=Math.min(y0,v[1]);y1=Math.max(y1,v[1]+v[5]);z1=Math.max(z1,v[2]+v[5])});return{si:o.si,tk:o.tk,v:o.v,bb:[x0,x1,y0,y1,o.si,z1],cx:(x0+x1)/2,cy:(y0+y1)/2}})}
 {const _dv=decVox;decVox=function(id,r){const x=typeof id==="string"&&id.length>1?DEC.find(q=>q.id===id):null;if(!x||!x.m)return _dv.apply(this,arguments);r=(r||0)&3;const ck=id+"|"+r;if(DVX[ck])return DVX[ck];return DVX[ck]=sSlices(x,r)}}
-{const _ds=decSprite;decSprite=function(id,s,k,r){return _ds.call(this,s&&s.tk?id+"#"+s.tk:id,s,k,r)}}
+/* 板の絵（キャンバス）を作りすぎるとスマホでメモリが足りず、大きさ0のキャンバスになって止まることがある。
+   作れなかった時は捨ててその場で描く。たまりすぎたら古い物から捨てる */
+{const _ds=decSprite;decSprite=function(id,s,k,r){if(DSC.size>360){let n=0;for(const key of DSC.keys()){DSC.delete(key);if(++n>120)break}}
+ const sp=_ds.call(this,s&&s.tk?id+"#"+s.tk:id,s,k,r);if(sp&&(!sp.c||!(sp.c.width>0)||!(sp.c.height>0)||!isFinite(sp.w)||!isFinite(sp.h))){DSC.clear();return null}return sp}}
+/* 念のため：大きさ0のキャンバスは描かない（エラーで止まらないように） */
+if(typeof CanvasRenderingContext2D!=="undefined"){const _di2=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(im){if(im&&(im.width===0||im.height===0)&&(im instanceof HTMLCanvasElement))return;try{return _di2.apply(this,arguments)}catch(e){if(e&&e.name==="InvalidStateError")return;throw e}}}
 /* 一覧用の小さな絵（大きい物も枠に収める） */
 {const _di=decIcon;decIcon=function(id){const x=DEC.find(q=>q.id===id);if(!x||!x.m)return _di(id);if(DIC[id])return DIC[id];if(typeof document==="undefined"||!document.createElement)return"";
  const all=[];sSlices(x,0).forEach(s=>s.v.forEach(v=>all.push(v)));if(SANIM[id])sAnimVox(x,0,0).forEach(v=>all.push(v));if(!all.length)return"";

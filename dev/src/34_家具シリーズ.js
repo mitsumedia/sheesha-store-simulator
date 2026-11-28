@@ -37,7 +37,12 @@ function sSlices(x,r){r=(r||0)&3;const W=x.fw*6,H=x.fh*6,[fw,fh]=sDim(x,r),mp=ne
  sRaw(x).forEach(v=>{const q=serRot(v,r,W,H),si=Math.floor(q[2]+1e-6),a=Math.max(0,Math.min(fw-1,Math.floor((q[0]+q[4]/2)/6))),b=Math.max(0,Math.min(fh-1,Math.floor((q[1]+q[4]/2)/6))),key=si+"_"+a+"_"+b;if(!mp.has(key))mp.set(key,{si,tk:a+"_"+b,v:[]});mp.get(key).v.push([q[0],q[1],q[2],q[3],undefined,q[4]])});
  return[...mp.values()].sort((p,q)=>p.si-q.si).map(o=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,z1=o.si+1;o.v.forEach(v=>{x0=Math.min(x0,v[0]);x1=Math.max(x1,v[0]+v[5]);y0=Math.min(y0,v[1]);y1=Math.max(y1,v[1]+v[5]);z1=Math.max(z1,v[2]+v[5])});return{si:o.si,tk:o.tk,v:o.v,bb:[x0,x1,y0,y1,o.si,z1],cx:(x0+x1)/2,cy:(y0+y1)/2}})}
 {const _dv=decVox;decVox=function(id,r){const x=typeof id==="string"&&id.length>1?DEC.find(q=>q.id===id):null;if(!x||!x.m)return _dv.apply(this,arguments);r=(r||0)&3;const ck=id+"|"+r;if(DVX[ck])return DVX[ck];return DVX[ck]=sSlices(x,r)}}
-{const _ds=decSprite;decSprite=function(id,s,k,r){return _ds.call(this,s&&s.tk?id+"#"+s.tk:id,s,k,r)}}
+/* 板の絵（キャンバス）を作りすぎるとスマホでメモリが足りず、大きさ0のキャンバスになって止まることがある。
+   作れなかった時は捨ててその場で描く。たまりすぎたら古い物から捨てる */
+{const _ds=decSprite;decSprite=function(id,s,k,r){if(DSC.size>360){let n=0;for(const key of DSC.keys()){DSC.delete(key);if(++n>120)break}}
+ const sp=_ds.call(this,s&&s.tk?id+"#"+s.tk:id,s,k,r);if(sp&&(!sp.c||!(sp.c.width>0)||!(sp.c.height>0)||!isFinite(sp.w)||!isFinite(sp.h))){DSC.clear();return null}return sp}}
+/* 念のため：大きさ0のキャンバスは描かない（エラーで止まらないように） */
+if(typeof CanvasRenderingContext2D!=="undefined"){const _di2=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(im){if(im&&(im.width===0||im.height===0)&&(im instanceof HTMLCanvasElement))return;try{return _di2.apply(this,arguments)}catch(e){if(e&&e.name==="InvalidStateError")return;throw e}}}
 /* 一覧用の小さな絵（大きい物も枠に収める） */
 {const _di=decIcon;decIcon=function(id){const x=DEC.find(q=>q.id===id);if(!x||!x.m)return _di(id);if(DIC[id])return DIC[id];if(typeof document==="undefined"||!document.createElement)return"";
  const all=[];sSlices(x,0).forEach(s=>s.v.forEach(v=>all.push(v)));if(SANIM[id])sAnimVox(x,0,0).forEach(v=>all.push(v));if(!all.length)return"";
