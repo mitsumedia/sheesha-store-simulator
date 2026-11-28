@@ -372,7 +372,7 @@ showMorning=function(){if(!canAct())return;if(typeof evMorning==="function"&&evM
 const L=[["sns","無料・知名度とフォロワーが上がる。たまにバズる",snsL?"スマホが壊れていて更新できない（あと"+((evx().sns)-G.day)+"日）":"",!snsL],
 ["prac","¥500・技術アップ（"+tierTxt(o.skill)+"）","",G.money>=500],
 
-["visit","¥3,500・今日は休業・月1回。技術と知名度が少し上がる",G.vm===G.month?"今月はもう視察しました":"",G.money>=3500&&!ty&&G.vm!==G.month],
+["visit","¥3,500・今日は休業・月1回。技術と知名度が上がる（この日はフォロワーが減らない）",G.vm===G.month?"今月はもう視察しました":"",G.money>=3500&&!ty&&G.vm!==G.month],
 ["focus","無料・話しかけの親密度1.5倍（SNSは更新しない）","",true]];
 ov(`<div class="card mnc"><div class="mh"><div class="t">TODAY<small>開店前：今日の行動を選ぼう</small></div><div class="w"><span>${MN[G.month%12]}月 ${WD[G.wd]}曜　${w[0]} ${w[1]}${e?"／"+esc(e.n):""}</span><span class="pu">${G.money===Infinity?"∞":Math.round(G.money).toLocaleString()}</span></div></div>
 <div class="ms"><div><small>👀 知名度</small><b>${Math.round(o.fame)}</b></div><div><small>⭐ スター性</small><b>${o.star}</b></div><div><small>💨 技術</small><b>${sk1(o.skill)}</b></div><div><small>📱 フォロワー</small><b>${o.fol.toLocaleString()}</b></div></div>

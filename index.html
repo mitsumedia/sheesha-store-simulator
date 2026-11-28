@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🛠 開発用：最初からやり直す</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 不思議な贈り物</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.196</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 不思議な贈り物</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.197</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -2393,7 +2393,7 @@ function rown(){const o=G.ow,c=$("#own");if(!c)return;if(!o){c.hidden=true;retur
 const can=R.phase==="prep"&&!o.acted&&G.setup&&!G.over&&!(G.last&&!G.last.seen),ty=G.wx[G.wd]==="typhoon";
 c.innerHTML=`<b>店主 ${esc(o.name)}</b> <span class="m">${o.age}歳・${o.sex}</span><div class="f"><span>知名度（客足に影響）</span><span>${Math.round(o.fame)}</span></div><div class="f"><span>スター性（SNSフォロワーで上昇）</span><span>${o.star}</span></div><div class="f"><span>技術</span><span>${sk1(o.skill)}</span></div><div class="m" style="font-size:12px;text-align:right">${tierTxt(o.skill)}</div><div class="f"><span>SNSフォロワー</span><span>${o.fol.toLocaleString()}人</span></div>
 <div class="m" style="font-size:12px;margin:6px 0 4px">1日に1回、開店前に行動できます${o.acted?"（今日は実行済み）":""}。SNSを更新しない日と、まずい提供があった日はフォロワーが減ります（更新した日は減りません）。</div>
-<div class="row"><button data-o="sns" ${can?"":"disabled"}>📱 SNS更新</button><button data-o="prac" ${can&&G.money>=500?"":"disabled"}>🔥 練習 ¥500</button><button data-o="visit" ${can&&G.money>=3500&&!ty&&G.vm!==G.month?"":"disabled"}>🚶 他店舗へ ¥3,500${G.vm===G.month?"（今月済）":""}</button><button data-o="focus" ${can?"":"disabled"}>🤝 お店に集中</button></div><div class="row"><button data-owedit="1">✎ 店主の見た目を変える</button></div><div class="m" style="font-size:12px">他店舗へ行くと今日は休業（台風と同じ扱い）。技術と知名度が少し上がります。</div>`}
+<div class="row"><button data-o="sns" ${can?"":"disabled"}>📱 SNS更新</button><button data-o="prac" ${can&&G.money>=500?"":"disabled"}>🔥 練習 ¥500</button><button data-o="visit" ${can&&G.money>=3500&&!ty&&G.vm!==G.month?"":"disabled"}>🚶 他店舗へ ¥3,500${G.vm===G.month?"（今月済）":""}</button><button data-o="focus" ${can?"":"disabled"}>🤝 お店に集中</button></div><div class="row"><button data-owedit="1">✎ 店主の見た目を変える</button></div><div class="m" style="font-size:12px">他店舗へ行くと今日は休業（台風と同じ扱い）。技術と知名度が上がります（この日はフォロワー・知名度が減りません）。</div>`}
 function act(k){const o=G.ow;if(!o||R.phase!=="prep"||o.acted||G.over||!G.setup||(G.last&&!G.last.seen))return;const b0={fol:o.fol,fame:o.fame,star:o.star,skill:o.skill},rs=(md,ic,t,msg)=>{R.actRes={md,ic,t,msg,b0,k}};
 if(k==="sns"){if((evx().sns||0)>G.day)return;o.acted=1;o.sns=1;let g=Math.round((4+o.fame*.4+o.star*.25+Math.random()*6+o.fol*FOLK*folSat())*haeM()),md="good",ic="📱",t="SNSを更新した！",msg="いいねがついた。お店のことが少し広まった";
 if(Math.random()<(o.star>=20&&o.star<30?.03:.05)){const b=Math.round(60+Math.random()*120+o.fol*(.25+Math.random()*.35)*folSat());g+=b;o.fame=Math.min(100,o.fame+FMK*2*(1-o.fame/100));md="great";ic="🎉";G.buzzN=(G.buzzN||0)+1;t="投稿がバズった！！";msg="通知が鳴りやまない…！フォロワーが一気に増えた";log("🔥 投稿がバズった！フォロワー+"+b)}
@@ -2557,7 +2557,7 @@ ov(`<div class="card"><b>🌅 開店前：今日の行動を選ぼう</b><div cl
 ${bt("sns","📱","SNS更新（無料）",snsL?"スマホが壊れていて更新できない（あと"+((evx().sns)-G.day)+"日）":"知名度とフォロワーが上がる。たまにバズる。更新しない日はフォロワーが減ります",!snsL)}
 ${bt("prac","🔥","シーシャの練習（¥500）","技術が上がって、美味しい一本が出やすくなる（"+tierTxt(o.skill)+"）",G.money>=500)}
 
-${bt("visit","🚶","他店舗へ視察（¥3,500・今日は休業・月1回）",G.vm===G.month?"今月はもう視察しました（来月また行けます）":"技術と知名度が少し上がる",G.money>=3500&&!ty&&G.vm!==G.month)}
+${bt("visit","🚶","他店舗へ視察（¥3,500・今日は休業・月1回）",G.vm===G.month?"今月はもう視察しました（来月また行けます）":"技術と知名度が上がる（この日はフォロワーが減らない）",G.money>=3500&&!ty&&G.vm!==G.month)}
 ${bt("focus","🤝","お店に集中（無料）","今日は接客に集中。話しかけで上がる親密度が1.5倍。SNSは更新しないので、フォロワーと知名度は少し減ります",true)}
 <div class="m" style="font-size:12px;margin:8px 0 4px">行動は1日1回だけ。知名度やスター性が低いままだと、お客さんがほとんど来ません。</div>
 </div>`);R.mOpen=1}
@@ -3676,7 +3676,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="1.0.196";
+const GVER="1.0.197";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -4614,7 +4614,7 @@ showMorning=function(){if(!canAct())return;if(typeof evMorning==="function"&&evM
 const L=[["sns","無料・知名度とフォロワーが上がる。たまにバズる",snsL?"スマホが壊れていて更新できない（あと"+((evx().sns)-G.day)+"日）":"",!snsL],
 ["prac","¥500・技術アップ（"+tierTxt(o.skill)+"）","",G.money>=500],
 
-["visit","¥3,500・今日は休業・月1回。技術と知名度が少し上がる",G.vm===G.month?"今月はもう視察しました":"",G.money>=3500&&!ty&&G.vm!==G.month],
+["visit","¥3,500・今日は休業・月1回。技術と知名度が上がる（この日はフォロワーが減らない）",G.vm===G.month?"今月はもう視察しました":"",G.money>=3500&&!ty&&G.vm!==G.month],
 ["focus","無料・話しかけの親密度1.5倍（SNSは更新しない）","",true]];
 ov(`<div class="card mnc"><div class="mh"><div class="t">TODAY<small>開店前：今日の行動を選ぼう</small></div><div class="w"><span>${MN[G.month%12]}月 ${WD[G.wd]}曜　${w[0]} ${w[1]}${e?"／"+esc(e.n):""}</span><span class="pu">${G.money===Infinity?"∞":Math.round(G.money).toLocaleString()}</span></div></div>
 <div class="ms"><div><small>👀 知名度</small><b>${Math.round(o.fame)}</b></div><div><small>⭐ スター性</small><b>${o.star}</b></div><div><small>💨 技術</small><b>${sk1(o.skill)}</b></div><div><small>📱 フォロワー</small><b>${o.fol.toLocaleString()}</b></div></div>
@@ -6288,10 +6288,10 @@ function celebVisit(c){const o=G.ow;if(!o||!c||(c.job!=="芸能人"&&c.job!=="�
 function folDayEnd(o,en){const f0=G.fol0??o.fol,fA=o.fol,D={gain:fA-f0};
 const cut=(k,r)=>{const b=o.fol;o.fol=Math.floor(o.fol*(1-r));D[k]=(D[k]||0)+(b-o.fol)};
 const st=!en.closed&&R.st;if(st&&st.q&&st.q[2]>=5){D.kc=folAdd(o,.01,5);log("🗣 「とても美味しい」が口コミで広がった：フォロワー+"+D.kc)}
-if(o.sns){G.snsSt=(G.snsSt||0)+1;if(G.snsSt%3===0){D.st=folAdd(o,.03,10);log("🔥 SNS "+G.snsSt+"日連続更新ボーナス：フォロワー+"+D.st)}}else G.snsSt=0;
-if(!o.sns)cut("ns",.01);
+if(o.sns){G.snsSt=(G.snsSt||0)+1;if(G.snsSt%3===0){D.st=folAdd(o,.03,10);log("🔥 SNS "+G.snsSt+"日連続更新ボーナス：フォロワー+"+D.st)}}else if(G.visD!==G.day)G.snsSt=0;
+if(!o.sns&&G.visD!==G.day)cut("ns",.01);
 if(o.bad)cut("bad",.03*Math.min(3,o.bad));
-if(o.star>20&&!o.sns)cut("calm",(5+Math.random()*5)/1000);
+if(o.star>20&&!o.sns&&G.visD!==G.day)cut("calm",(5+Math.random()*5)/1000);
 D.f0=f0;D.f1=o.fol;G.folD=D;G.fol0=o.fol;G.folX=0}
 /* 今日の営業おつかれさまにフォロワーの内訳を出す */
 {const _sdl=showDayLog;showDayLog=function(dl,s){const r=_sdl.apply(this,arguments);try{const D=G.folD,cd=$("#ov")&&$("#ov").querySelector(".card");if(D&&cd&&!cd.querySelector(".folbx")){
