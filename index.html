@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🛠 開発用：最初からやり直す</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 不思議な贈り物</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.201</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 不思議な贈り物</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.202</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -499,7 +499,7 @@ function wpThumb(x){if(x._th!==undefined)return x._th;x._th="";try{if(!x.pt||typ
 function wpImg(x){let im=WIMG[x.id];if(!im){if(typeof Image==="undefined")return null;im=WIMG[x.id]=new Image();im.onload=()=>{BGK=""};im.src=x.img}return im.complete&&im.naturalWidth?im:null}
 function wpOpen(x){if(!x.u)return true;const[k,n]=x.u;if(k==="flv")return(G.flu||[]).length>=(n>=50?FL.length:n);if(k==="talk")return(G.talkN||0)>=n;if(k==="fol")return!!G.ow&&G.ow.fol>=n;if(k==="buzz")return(G.buzzN||0)>=n;if(k==="year")return Math.max(G.month||0,Math.floor(((G.day||1)-1)/7))>=n*12;if(k==="gift")return false;return true}
 function wpCond(x){const[k,n]=x.u;if(k==="flv")return n>=50?"フレーバー図鑑コンプで解禁":"フレーバー図鑑"+n+"種で解禁";if(k==="talk")return"話しかけ"+n+"回で解禁（今"+(G.talkN||0)+"回）";if(k==="fol")return"フォロワー"+n.toLocaleString()+"人で解禁";return"バズ"+n+"回で解禁（今"+(G.buzzN||0)+"回）"}
-function wpChk(){const L=WP.filter(x=>x.u);if(!G.wpu){G.wpu=L.filter(wpOpen).map(x=>x.id);return}const nw=L.filter(x=>wpOpen(x)&&!G.wpu.includes(x.id));if(!nw.length)return;nw.forEach(x=>G.wpu.push(x.id));G.wnew=(G.wnew||[]).concat(nw.map(x=>x.id));const bz=nw.filter(x=>x.u[0]==="buzz"),yr=nw.filter(x=>x.u[0]==="year"),ot=nw.filter(x=>x.u[0]!=="buzz"&&x.u[0]!=="year");if(yr.length){log("🐯 3年間の営業おつかれさま！ご褒美に「虎虎水煙店 再現セット」4点が届きました");if(typeof tutCard==="function"&&typeof setTimeout!=="undefined")setTimeout(()=>tutCard("🐯 <b>3年間の営業おつかれさま！</b><br>ご褒美に『虎虎水煙店 再現セット』4点が届きました。<br>（虎ネオンロゴ・虎の掛け軸・虎の敷物・フィギュアケース）<br>装飾タブの「壁アイテム」から飾れます"),400)}if(ot.length)log("🖼 新しい壁アイテム"+ot.map(x=>"「"+x.n+"」").join("")+"が解禁！");if(bz.length)log("🎉 バズのご褒美！ 壁アイテム"+bz.map(x=>"「"+x.n+"」").join("")+"が届きました！")}
+function wpChk(){const L=WP.filter(x=>x.u);if(!G.wpu){G.wpu=L.filter(wpOpen).map(x=>x.id);return}const nw=L.filter(x=>wpOpen(x)&&!G.wpu.includes(x.id));if(!nw.length)return;nw.forEach(x=>G.wpu.push(x.id));G.wnew=(G.wnew||[]).concat(nw.map(x=>x.id));const bz=nw.filter(x=>x.u[0]==="buzz"),yr=nw.filter(x=>x.u[0]==="year"),ot=nw.filter(x=>x.u[0]!=="buzz"&&x.u[0]!=="year");if(yr.length){log("🐯 3年間の営業おつかれさま！ご褒美に「虎虎水煙店 再現セット」4点が届きました");if(typeof tutCard==="function"&&typeof setTimeout!=="undefined")setTimeout(()=>tutCard("🐯 <b>3年間の営業おつかれさま！</b><br>ご褒美に『虎虎水煙店 再現セット』4点が届きました。<br>（虎ネオンロゴ・虎の掛け軸・虎の敷物・フィギュアケース）<br>装飾タブの「壁アイテム」から飾れます","わかった",null,null,{tt:"🐯 3年間ありがとう"}),400)}if(ot.length)log("🖼 新しい壁アイテム"+ot.map(x=>"「"+x.n+"」").join("")+"が解禁！");if(bz.length)log("🎉 バズのご褒美！ 壁アイテム"+bz.map(x=>"「"+x.n+"」").join("")+"が届きました！")}
 const wpIt=x=>{const op=wpOpen(x);if(!op&&x.u&&(x.u[0]==="buzz"||x.u[0]==="year"))return"";const nw=(G.wnew||[]).includes(x.id);return`<button class="it ${R.tool===x.id?"on":""} ${op?"":"lock"}" ${op?`data-d="${x.id}"`:"disabled"}>${(x.img||wpThumb(x))?`<img src="${x.img||wpThumb(x)}" alt="" style="width:30px;height:30px;object-fit:contain;image-rendering:pixelated;float:left;margin-right:6px">`:""}${op?"":"🔒 "}${nw?"<b style=\"color:#ff5a5a\">NEW </b>":""}${x.n}<small>${op?"¥"+x.p.toLocaleString()+"　"+Object.keys(x.t).map(k=>TL[k]+"+"+x.t[k]).join(" "):wpCond(x)}</small></button>`};
 if(typeof document!=="undefined"&&document.addEventListener)document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-d]");if(!b||!b.dataset||!b.dataset.d||!String(b.dataset.d).startsWith("wp_"))return;if(G.wnew)G.wnew=G.wnew.filter(x=>x!==b.dataset.d)});
 /* 画像の壁アイテムを壁の面に貼る（背景と一緒に描く） */
@@ -3683,7 +3683,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="1.0.201";
+const GVER="1.0.202";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -7329,7 +7329,7 @@ function serCond(x){const s=SERI[x.u[1]],i=x.u[2];if(!s||i===0)return"最初か�
 /* --- ボーナス：10個そろったら持ち物へ --- */
 function sBonChk(){if(!G.sown)return;G.sbon=G.sbon||[];SER.forEach(s=>{if(G.sbon.includes(s.id))return;if(!s.it.every(id=>G.sown.includes(id)))return;G.sbon.push(s.id);const b=DEC.find(q=>q.id===s.bo[0]);if(!b)return;
  let ok=false;try{ok=ivAdd({t:"d",id:b.id})}catch(e){}G.sown.push(b.id);log("🎁 「"+s.n+"」シリーズを10個そろえた！ボーナス「"+b.n+"」が届きました"+(ok?"（📦 持ち物へ）":"（持ち物がいっぱい：受け取り待ちへ）"));
- try{if(typeof tutCard==="function")setTimeout(()=>tutCard("🎁 <b>「"+esc(s.n)+"」シリーズ コンプリート！</b><br>ボーナスの「"+esc(b.n)+"」が届きました。<br>装飾 → 持ち物 から飾れます"),300)}catch(e){}})}
+ try{if(typeof tutCard==="function")setTimeout(()=>tutCard("ボーナスの「"+esc(b.n)+"」が届きました。<br>装飾 → 持ち物 から飾れます","わかった",null,null,{tt:"🎁 「"+s.n+"」シリーズ コンプリート！"}),300)}catch(e){}})}
 /* 置いた・貼った物を「持っている」に入れる */
 {const _pl=place;place=function(tx,ty){const n0=G.decor.length,r=_pl.apply(this,arguments);if(G.decor.length>n0)sOwnAdd(G.decor[G.decor.length-1].id);return r}}
 {const _wp=wallPlace;wallPlace=function(w){const x=R.tool&&WP.find(q=>q.id===R.tool);if(x&&R.tool!=="rm"&&!ivF()&&x.u&&x.u[0]==="ser"&&!serOpen(x)){log("🔒 "+serCond(x)+"で解放されます");return}
@@ -7446,7 +7446,7 @@ FLC.push({n:"ヴェイパーグリッド",pt:"vgrid",c:["#1c0b38","#ff3fb4"],p:"
 WLC.push({n:"夕日とグリッド",pt:"vsun",c:"#2b1260",p:"0",u:["sbon","vapor"]},{n:"パステルグラデーション",pt:"vgrad",c:"#e9a8ff",p:"0",u:["sbon","vapor"]});
 {const _co=clrOpen;clrOpen=function(o){if(o&&o.u&&o.u[0]==="sbon")return(G.sbon||[]).includes(o.u[1]);return _co(o)}}
 {const _cc=clrCond;clrCond=function(o){if(o&&o.u&&o.u[0]==="sbon")return"「"+((SERI[o.u[1]]||{}).n||"")+"」シリーズを10個そろえるともらえる";return _cc(o)}}
-{const _bc=sBonChk;sBonChk=function(){const had=(G.sbon||[]).includes("vapor");_bc.apply(this,arguments);if(!had&&(G.sbon||[]).includes("vapor"))log("🎁 床「ヴェイパーグリッド」「パステル市松」と壁紙「夕日とグリッド」「パステルグラデーション」ももらえました（模様替え → 床・壁紙）")}}
+if(0){const _bc=sBonChk;sBonChk=function(){const had=(G.sbon||[]).includes("vapor");_bc.apply(this,arguments);if(!had&&(G.sbon||[]).includes("vapor"))log("🎁 床「ヴェイパーグリッド」「パステル市松」と壁紙「夕日とグリッド」「パステルグラデーション」ももらえました（模様替え → 床・壁紙）")}}
 
 /* ガラス窓：シリーズを10個そろえると買えるようになる物（u:["sbon",シリーズ]） */
 function glsOpen(f){return!f||!f.u||f.u[0]!=="sbon"||(G.sbon||[]).includes(f.u[1])}
@@ -7545,8 +7545,17 @@ const SFL=[
  }return o}}
 SFL.forEach(([sid,n,pt,c])=>FLC.push({n,pt,c,p:20000,u:["s5",sid]}));
 {const _co=clrOpen;clrOpen=function(o){if(o&&o.u&&o.u[0]==="s5"){const S=SERI[o.u[1]];return!!S&&sProg(S)>=5}return _co(o)}}
-{const _cc=clrCond;clrCond=function(o){if(o&&o.u&&o.u[0]==="s5"){const S=SERI[o.u[1]];return"「"+(S?S.n:"")+"」シリーズの置物を5個手に入れると買える（今"+(S?sProg(S):0)+"個）"}return _cc(o)}}
-{const _oa=sOwnAdd;sOwnAdd=function(id){const S=SER.find(q=>q.it.includes(id)),n0=S?sProg(S):0;_oa.apply(this,arguments);if(S&&n0<5&&sProg(S)>=5){const f=SFL.find(q=>q[0]===S.id);if(f)log("🎁 「"+S.n+"」シリーズを5個集めた！床「"+f[1]+"」が買えるようになりました（模様替え → 床）")}}}
+{const _cc=clrCond;clrCond=function(o){if(o&&o.u&&o.u[0]==="s5"){const S=SERI[o.u[1]];return"「"+(S?S.n:"")+"」シリーズの置物を5個手に入れると買える"}return _cc(o)}}
+/* ===== お知らせの整理：解禁などのカードが重なって消えたり、同じお知らせが2回出たりしないようにする =====
+   ・カードが表示中に次のカードが来たら、順番待ちにして、閉じたあとに出す
+   ・同じ内容のカードは1回だけ
+   ・同じ文のログが続けて出たら1回にまとめる */
+const NTQ=[];
+{const _tc=tutCard;tutCard=function(txt,btn,hl,cb,op){const key=(op&&op.tt||"")+"|"+txt;
+  if(document.getElementById("tut")||document.getElementById("lotto")||(typeof R!=="undefined"&&(R.cine||R.vis))){if(!NTQ.some(q=>q.key===key)&&!(typeof TUT!=="undefined"&&TUT&&TUT.key===key))NTQ.push({key,a:[txt,btn,hl,cb,op]});return}
+  _tc.apply(this,arguments);if(typeof TUT!=="undefined"&&TUT)TUT.key=key}}
+setInterval(()=>{try{if(!NTQ.length||document.getElementById("tut")||document.getElementById("lotto")||R.cine||R.vis)return;const q=NTQ.shift();tutCard.apply(null,q.a)}catch(e){}},700);
+{const _lg=log;let last="",lt=0;log=function(t){const now=Date.now();if(t===last&&now-lt<4000)return;last=t;lt=now;return _lg.apply(this,arguments)}}
 </script></body></html>
 
 </body></html>

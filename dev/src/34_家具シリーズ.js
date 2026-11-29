@@ -17,7 +17,7 @@ function serCond(x){const s=SERI[x.u[1]],i=x.u[2];if(!s||i===0)return"最初か�
 /* --- ボーナス：10個そろったら持ち物へ --- */
 function sBonChk(){if(!G.sown)return;G.sbon=G.sbon||[];SER.forEach(s=>{if(G.sbon.includes(s.id))return;if(!s.it.every(id=>G.sown.includes(id)))return;G.sbon.push(s.id);const b=DEC.find(q=>q.id===s.bo[0]);if(!b)return;
  let ok=false;try{ok=ivAdd({t:"d",id:b.id})}catch(e){}G.sown.push(b.id);log("🎁 「"+s.n+"」シリーズを10個そろえた！ボーナス「"+b.n+"」が届きました"+(ok?"（📦 持ち物へ）":"（持ち物がいっぱい：受け取り待ちへ）"));
- try{if(typeof tutCard==="function")setTimeout(()=>tutCard("🎁 <b>「"+esc(s.n)+"」シリーズ コンプリート！</b><br>ボーナスの「"+esc(b.n)+"」が届きました。<br>装飾 → 持ち物 から飾れます"),300)}catch(e){}})}
+ try{if(typeof tutCard==="function")setTimeout(()=>tutCard("ボーナスの「"+esc(b.n)+"」が届きました。<br>装飾 → 持ち物 から飾れます","わかった",null,null,{tt:"🎁 「"+s.n+"」シリーズ コンプリート！"}),300)}catch(e){}})}
 /* 置いた・貼った物を「持っている」に入れる */
 {const _pl=place;place=function(tx,ty){const n0=G.decor.length,r=_pl.apply(this,arguments);if(G.decor.length>n0)sOwnAdd(G.decor[G.decor.length-1].id);return r}}
 {const _wp=wallPlace;wallPlace=function(w){const x=R.tool&&WP.find(q=>q.id===R.tool);if(x&&R.tool!=="rm"&&!ivF()&&x.u&&x.u[0]==="ser"&&!serOpen(x)){log("🔒 "+serCond(x)+"で解放されます");return}

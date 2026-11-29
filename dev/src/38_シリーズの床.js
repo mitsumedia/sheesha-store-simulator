@@ -32,5 +32,4 @@ const SFL=[
  }return o}}
 SFL.forEach(([sid,n,pt,c])=>FLC.push({n,pt,c,p:20000,u:["s5",sid]}));
 {const _co=clrOpen;clrOpen=function(o){if(o&&o.u&&o.u[0]==="s5"){const S=SERI[o.u[1]];return!!S&&sProg(S)>=5}return _co(o)}}
-{const _cc=clrCond;clrCond=function(o){if(o&&o.u&&o.u[0]==="s5"){const S=SERI[o.u[1]];return"「"+(S?S.n:"")+"」シリーズの置物を5個手に入れると買える（今"+(S?sProg(S):0)+"個）"}return _cc(o)}}
-{const _oa=sOwnAdd;sOwnAdd=function(id){const S=SER.find(q=>q.it.includes(id)),n0=S?sProg(S):0;_oa.apply(this,arguments);if(S&&n0<5&&sProg(S)>=5){const f=SFL.find(q=>q[0]===S.id);if(f)log("🎁 「"+S.n+"」シリーズを5個集めた！床「"+f[1]+"」が買えるようになりました（模様替え → 床）")}}}
+{const _cc=clrCond;clrCond=function(o){if(o&&o.u&&o.u[0]==="s5"){const S=SERI[o.u[1]];return"「"+(S?S.n:"")+"」シリーズの置物を5個手に入れると買える"}return _cc(o)}}

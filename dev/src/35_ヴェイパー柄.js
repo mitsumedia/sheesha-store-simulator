@@ -15,7 +15,7 @@ FLC.push({n:"ヴェイパーグリッド",pt:"vgrid",c:["#1c0b38","#ff3fb4"],p:"
 WLC.push({n:"夕日とグリッド",pt:"vsun",c:"#2b1260",p:"0",u:["sbon","vapor"]},{n:"パステルグラデーション",pt:"vgrad",c:"#e9a8ff",p:"0",u:["sbon","vapor"]});
 {const _co=clrOpen;clrOpen=function(o){if(o&&o.u&&o.u[0]==="sbon")return(G.sbon||[]).includes(o.u[1]);return _co(o)}}
 {const _cc=clrCond;clrCond=function(o){if(o&&o.u&&o.u[0]==="sbon")return"「"+((SERI[o.u[1]]||{}).n||"")+"」シリーズを10個そろえるともらえる";return _cc(o)}}
-{const _bc=sBonChk;sBonChk=function(){const had=(G.sbon||[]).includes("vapor");_bc.apply(this,arguments);if(!had&&(G.sbon||[]).includes("vapor"))log("🎁 床「ヴェイパーグリッド」「パステル市松」と壁紙「夕日とグリッド」「パステルグラデーション」ももらえました（模様替え → 床・壁紙）")}}
+if(0){const _bc=sBonChk;sBonChk=function(){const had=(G.sbon||[]).includes("vapor");_bc.apply(this,arguments);if(!had&&(G.sbon||[]).includes("vapor"))log("🎁 床「ヴェイパーグリッド」「パステル市松」と壁紙「夕日とグリッド」「パステルグラデーション」ももらえました（模様替え → 床・壁紙）")}}
 
 /* ガラス窓：シリーズを10個そろえると買えるようになる物（u:["sbon",シリーズ]） */
 function glsOpen(f){return!f||!f.u||f.u[0]!=="sbon"||(G.sbon||[]).includes(f.u[1])}
