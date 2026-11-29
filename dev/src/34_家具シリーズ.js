@@ -7,8 +7,9 @@ function sOwnAdd(id){sOwnInit();if(!id||G.sown.includes(id))return;G.sown.push(i
 const SCNM={fame:"知名度",star:"スター性",skill:"技術"};
 function sItem(id){return id.startsWith("wp_")?WP.find(q=>q.id===id):DEC.find(q=>q.id===id)}
 function sCondOk(i){const c=SCOND[i];if(!c)return true;const o=G.ow||{};return(o[c[0]]||0)>=c[1]}
-function serOpen(x){const s=SERI[x.u[1]],i=x.u[2];if(!s)return false;if(i===0)return true;return sOwn(s.it[i-1])&&sCondOk(i)}
-function serCond(x){const s=SERI[x.u[1]],i=x.u[2];if(!s||i===0)return"最初から";const pv=sItem(s.it[i-1]),c=SCOND[i],o=G.ow||{},L=[];
+/* 一度解禁した物は、あとで知名度などが下がっても解禁のまま（G.sopn に記録） */
+function serOpen(x){const s=SERI[x.u[1]],i=x.u[2];if(!s)return false;if(i===0)return true;if(G.sopn&&G.sopn.includes(x.id))return true;if(sOwn(x.id)||(sOwn(s.it[i-1])&&sCondOk(i))){(G.sopn=G.sopn||[]).push(x.id);return true}return false}
+function serCond(x){const s=SERI[x.u[1]],i=x.u[2];if(!s||i===0)return"最初から";if(G.sopn&&G.sopn.includes(x.id))return"解放ずみ";const pv=sItem(s.it[i-1]),c=SCOND[i],o=G.ow||{},L=[];
  if(!sOwn(s.it[i-1]))L.push("「"+(pv?pv.n:"前の置物")+"」を買う");if(c&&!sCondOk(i))L.push(SCNM[c[0]]+c[1]+"（今"+Math.floor(o[c[0]]||0)+"）");return L.length?L.join("＋"):"解放ずみ"}
 {const _do=decOpen;decOpen=function(x){if(!x||!x.u)return false;if(x.hide)return false;if(x.u[0]==="ser")return serOpen(x);if(x.u[0]==="sbon")return false;return _do(x)}}
 {const _dc=decCond;decCond=function(x){if(x&&x.u&&x.u[0]==="ser")return serCond(x);if(x&&x.u&&x.u[0]==="sbon")return"シリーズを10個そろえるともらえる";return _dc(x)}}
