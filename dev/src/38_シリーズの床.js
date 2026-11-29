@@ -1,4 +1,4 @@
-/* ===== シリーズごとの床（そのシリーズを10個そろえるともらえる・お金はかからない） ===== */
+/* ===== シリーズごとの床（そのシリーズの置物を5個手に入れると買えるようになる・2万円） ===== */
 const CIR=(cx,cy,r,n)=>{const o=[];n=n||12;for(let i=0;i<n;i++){const a=i/n*6.283;o.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r])}return o};
 const SFL=[
  ["wa","石畳と玉砂利","s_wa",["#8d8a82","#d9d4c8"]],["music","ピアノの鍵盤","s_music",["#f5f5f0","#111"]],["plant","苔と飛び石","s_plant",["#5f8f3a","#9c9a92"]],
@@ -30,5 +30,7 @@ const SFL=[
  case"s_mono":A(RC(0,0,6,6),"#f4f4f4");for(let i=-6;i<6;i+=2)A(clip6([[i,0],[i+1,0],[i+7,6],[i+6,6]]),"#161616");break;
  case"s_pink":A(RC(0,0,6,6),"#ffb6d5");for(const[x,y]of[[1.5,1.5],[4.5,4.5]])A(CIR(x,y,.6,10),"#ffffff");for(const[x,y]of[[4.5,1.5],[1.5,4.5]])A(CIR(x,y,.3,8),"#ff8fc0");break;
  }return o}}
-SFL.forEach(([sid,n,pt,c])=>FLC.push({n,pt,c,p:"0",u:["sbon",sid]}));
-{const _bc3=sBonChk;sBonChk=function(){const before=(G.sbon||[]).slice();_bc3.apply(this,arguments);(G.sbon||[]).filter(x=>!before.includes(x)).forEach(sid=>{const f=SFL.find(q=>q[0]===sid);if(f)log("🎁 床「"+f[1]+"」ももらえました（模様替え → 床）")})}}
+SFL.forEach(([sid,n,pt,c])=>FLC.push({n,pt,c,p:20000,u:["s5",sid]}));
+{const _co=clrOpen;clrOpen=function(o){if(o&&o.u&&o.u[0]==="s5"){const S=SERI[o.u[1]];return!!S&&sProg(S)>=5}return _co(o)}}
+{const _cc=clrCond;clrCond=function(o){if(o&&o.u&&o.u[0]==="s5"){const S=SERI[o.u[1]];return"「"+(S?S.n:"")+"」シリーズの置物を5個手に入れると買える（今"+(S?sProg(S):0)+"個）"}return _cc(o)}}
+{const _oa=sOwnAdd;sOwnAdd=function(id){const S=SER.find(q=>q.it.includes(id)),n0=S?sProg(S):0;_oa.apply(this,arguments);if(S&&n0<5&&sProg(S)>=5){const f=SFL.find(q=>q[0]===S.id);if(f)log("🎁 「"+S.n+"」シリーズを5個集めた！床「"+f[1]+"」が買えるようになりました（模様替え → 床）")}}}
