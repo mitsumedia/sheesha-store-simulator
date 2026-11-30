@@ -42,7 +42,7 @@ function sSlices(x,r){r=(r||0)&3;const W=x.fw*6,H=x.fh*6,[fw,fh]=sDim(x,r),mp=ne
 {const _dv=decVox;decVox=function(id,r){const x=typeof id==="string"&&id.length>1?DEC.find(q=>q.id===id):null;if(!x||!x.m)return _dv.apply(this,arguments);r=(r||0)&3;const ck=id+"|"+r;if(DVX[ck])return DVX[ck];return DVX[ck]=sSlices(x,r)}}
 /* 板の絵（キャンバス）を作りすぎるとスマホでメモリが足りず、大きさ0のキャンバスになって止まることがある。
    作れなかった時は捨ててその場で描く。たまりすぎたら古い物から捨てる */
-{const _ds=decSprite;decSprite=function(id,s,k,r){if(DSC.size>360){let n=0;for(const key of DSC.keys()){DSC.delete(key);if(++n>120)break}}
+{const _ds=decSprite;decSprite=function(id,s,k,r){if(typeof dscTrim==="function")dscTrim();else if(DSC.size>360){let n=0;for(const key of DSC.keys()){DSC.delete(key);if(++n>120)break}}
  const sp=_ds.call(this,s&&s.tk?id+"#"+s.tk:id,s,k,r);if(sp&&(!sp.c||!(sp.c.width>0)||!(sp.c.height>0)||!isFinite(sp.w)||!isFinite(sp.h))){DSC.clear();return null}return sp}}
 /* 念のため：大きさ0のキャンバスは描かない（エラーで止まらないように） */
 if(typeof CanvasRenderingContext2D!=="undefined"){const _di2=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(im){if(im&&(im.width===0||im.height===0)&&(im instanceof HTMLCanvasElement))return;try{return _di2.apply(this,arguments)}catch(e){if(e&&e.name==="InvalidStateError")return;throw e}}}

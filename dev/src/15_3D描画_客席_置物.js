@@ -373,7 +373,7 @@ const L=[...sl.entries()].sort((p,q)=>p[0]-q[0]).map(([si,v])=>{let x0=1e9,x1=-1
 return DVX[ck]=L}
 const DSC=new Map();
 function decSprite(id,s,k,r){if(typeof document==="undefined"||!document.createElement)return null;const ck=[k.s.toFixed(3),k.rx.toFixed(4),k.ry.toFixed(4),k.ux.toFixed(4),k.uy.toFixed(4),k.uz.toFixed(4),dpr].join(),key=id+"|"+(r||0)+"|"+s.si+"|"+ck;let sp=DSC.get(key);if(sp)return sp;
-const c2=document.createElement("canvas");if(!c2.getContext)return null;const g=c2.getContext("2d");if(!g)return null;if(DSC.size>900)DSC.clear();
+const c2=document.createElement("canvas");if(!c2.getContext)return null;const g=c2.getContext("2d");if(!g)return null;if(DSC.size>2000)DSC.clear();
 const d=(x,y,z)=>[k.s*(x*k.rx+y*k.ry),-k.s*(x*k.ux+y*k.uy+z*k.uz)],b=s.bb;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const x of[b[0],b[1]])for(const y of[b[2],b[3]])for(const z of[b[4],b[5]]){const p=d(x,y,z);x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}
 const w=x1-x0+4,h=y1-y0+4,ax=-x0+2,ay=-y0+2;c2.width=Math.max(1,Math.ceil(w*dpr));c2.height=Math.max(1,Math.ceil(h*dpr));g.setTransform(dpr,0,0,dpr,0,0);
 const k2=Object.assign({},k,{ox:ax+k.s*(TX*k.rx+TY*k.ry),oy:ay-k.s*(TX*k.ux+TY*k.uy+TZ*k.uz)}),oc=cx;cx=g;try{s.v.map(v=>({v,d:dep(v,k)})).sort((p,q)=>p.d-q.d).forEach(o=>dv(o.v,k2))}finally{cx=oc}
