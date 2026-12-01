@@ -1,0 +1,3 @@
+/* ===== 「その他」画面の一番下に、プライバシーポリシーとお問い合わせへのリンク（AdSense審査用） ===== */
+{const _mc4=mvCard;mvCard=function(){_mc4.apply(this,arguments);try{const c=$("#mvcard");if(!c||$("#lglinks"))return;
+ c.parentNode.insertAdjacentHTML("beforeend",`<div id="lglinks" style="text-align:center;font-size:12px;margin:14px 0 6px;color:var(--mut)"><a href="https://toratorasuienten.info/privacy-policy/" target="_blank" rel="noopener" style="color:inherit">プライバシーポリシー</a>　|　<a href="https://toratorasuienten.info/contact/" target="_blank" rel="noopener" style="color:inherit">お問い合わせ</a>　|　<a href="https://toratorasuienten.info/" target="_blank" rel="noopener" style="color:inherit">虎虎水煙店</a></div>`)}catch(e){}}}
