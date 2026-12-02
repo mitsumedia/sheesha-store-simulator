@@ -68,7 +68,7 @@ d.innerHTML=`<div class="xin"><div class="xh">💬 ${esc(shopNm())} の口コミ
 <div class="xb"><button data-rv="x" style="flex:1">閉じる</button></div></div>`;document.body.appendChild(d);d.onclick=e=>{if(e.target.closest("[data-rv]"))d.remove()}}
 /* 店名の行（天気・店名・★・口コミ） */
 function shopLine(){let e=$("#shopln");if(!e){e=document.createElement("div");e.id="shopln";document.body.appendChild(e);e.onclick=ev=>{ev.stopPropagation();revPanel()}}
-const w=(typeof WXI!=="undefined"&&G.wx)?(WXI[G.wx[G.wd]]||[""])[0]:"",av=revAvg(),h=`${w} 🏪 ${esc(shopNm())}<b>${av?"★"+av.a.toFixed(1):"★ —"}</b><u>口コミ${av?"("+av.n+")":""}</u>`;if(e._h!==h){e._h=h;e.innerHTML=h}e.hidden=!G.setup||!!G.over}
+const w=(typeof WXI!=="undefined"&&G.wx)?(WXI[G.wx[G.wd]]||[""])[0]:"",av=revAvg(),h=`${w} ${G.at2&&G.s2?"🏪<small style=\"font-size:.75em\">2</small> "+esc(s2Name()):"🏪 "+esc(shopNm())}<b>${av?"★"+av.a.toFixed(1):"★ —"}</b><u>口コミ${av?"("+av.n+")":""}</u>`;if(e._h!==h){e._h=h;e.innerHTML=h}e.hidden=!G.setup||!!G.over}
 /* 営業中は「営業開始」の場所に時刻と残り時間のバー */
 const hm=t=>{t=Math.max(0,Math.round(t));return(Math.floor(t/60)%24)+":"+String(t%60).padStart(2,"0")};
 function goRun(){const g=$("#go");if(!g)return;if(R.phase==="run"){const o=G.open*60,c=G.close*60,t=Math.min(R.t,c),p=Math.max(0,Math.min(100,(t-o)/Math.max(1,c-o)*100)),rm=Math.max(0,c-t),h=`🕓 ${hm(t)} 営業中<br><small>閉店 ${hm(c)} まで あと${Math.floor(rm/60)}時間${Math.round(rm%60)}分</small>`;

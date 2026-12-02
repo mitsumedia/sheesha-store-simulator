@@ -20,5 +20,4 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
  c.insertAdjacentHTML("beforeend",`<div id="s2drow" style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px"><div style="flex:1">🏪 2号店<span style="color:var(--mut)">（${G.s2deco?"いま模様替え中":"営業前に模様替えしに行けます"}）</span></div><button id="s2dgo" style="flex:none" ${R.phase==="prep"||G.s2deco?"":"disabled"}>${G.s2deco?"1号店にもどる":"行く"}</button></div>`)}catch(e){}}}
 /* 念のため：模様替えモードのまま営業開始されないように */
 {const _st=start;start=function(){if(G.s2deco){s2DecoBack();return}return _st.apply(this,arguments)}}
-/* 2号店にいる時の表示：日付の行ではなく、下の小さい行に「🏪2号店」（折り返して上の帯の高さが変わり、画面がガタつくのを防ぐ） */
-{const _h=hud;hud=function(){const r=_h.apply(this,arguments);try{const d=$("#day");if(d){const sm=d.querySelector("small");if(G.at2&&sm&&!sm.querySelector(".s2tag"))sm.insertAdjacentHTML("beforeend",`<span class="s2tag" style="margin-left:6px;white-space:nowrap">🏪2号店${G.s2deco?"（模様替え）":""}</span>`)}}catch(e){}return r}}
+/* 2号店にいる時は、上の帯には何も足さない（折り返して帯が伸び、店名の段に重なるため）。2号店の名前は店名の段に出す */

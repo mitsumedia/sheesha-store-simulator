@@ -54,7 +54,7 @@ try{furnRebuild()}catch(e){}
 
 /* ===== 2号店 ===== */
 function s1v(k){return(G.at2&&G.s1st?G.s1st[k]:G[k])||0}
-const S2K=["fl","furn","decor","wall","fcl","wcl","extra","exN","plm","pln","spm","spn","loc","dirt"],S2COST=10000000,S2ASK=15000000,S2DEX=100;
+const S2K=["fl","furn","decor","wall","fcl","wcl","extra","exN","plm","pln","spm","spn","loc","dirt","rev"],S2COST=10000000,S2ASK=15000000,S2DEX=100;
 const s2Pick=()=>{const o={};S2K.forEach(k=>{if(G[k]!==undefined)o[k]=G[k]});return o};
 function s2Swap(to2,nob){if(!G.s2||!!G.at2===!!to2)return;if(to2){G.s1st=s2Pick();S2K.forEach(k=>delete G[k]);Object.assign(G,G.s2.st||{});delete G.s2.st;G.at2=1}else{G.s2.st=s2Pick();S2K.forEach(k=>delete G[k]);Object.assign(G,G.s1st||{});delete G.s1st;G.at2=0}
 if(!G.fl)G.fl=DEFFL();G.furn=G.furn||[];G.decor=G.decor||[];G.wall=G.wall||[];G.extra=G.extra||0;syncFl();if(!nob){furnRebuild();build();R.camVer++;try{rdeco()}catch(e){}hud()}}
