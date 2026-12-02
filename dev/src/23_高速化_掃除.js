@@ -462,3 +462,7 @@ function kgStamp(g,PW){const k=+((G.ow||{}).kg)||0,A=k&&KGL[k];if(!A)return;g.sa
 .kgbt{padding:12px 26px;border-radius:999px;border:0;background:#f5d34a;color:#3a2a00;font-weight:900;font-size:16px;box-shadow:0 4px 0 #b8941a}
 .kgbt.sub{background:#fff;color:#444;box-shadow:0 4px 0 #bbb}`;document.head.appendChild(st)})();
 
+/* 1号店と2号店で汚れを別々に持つ（S2Kにdirt）。店を行き来したら汚れの絵を描き直す */
+{const _sw=s2Swap;s2Swap=function(){const r=_sw.apply(this,arguments);G.dv=(G.dv||0)+1;try{R.camVer++}catch(e){}return r}}
+/* 直す前のデータで2号店にいる人：1号店の汚れを1号店に返し、2号店はきれいな状態から */
+try{if(G.at2&&G.s1st&&G.s1st.dirt===undefined){G.s1st.dirt=G.dirt||{};G.dirt={};G.dv=(G.dv||0)+1}}catch(e){}
