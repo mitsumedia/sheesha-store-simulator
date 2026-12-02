@@ -113,7 +113,7 @@ G.loan.bal+=G.lotto?0:x.cost;G.loan.pay=Math.ceil(x.cost/6.3/10000)*10000;G.s2.e
 if(pre&&G.s2p&&!G.at2){s2Card();return}if(pre&&!G.at2&&s2Ok()&&!G.s2no&&G.money>=S2ASK&&!G.ow.acted){s2Ask();return}
 _sm();if(s2Ok()&&G.s2no){const cd=$("#ov .card");if(cd&&!$("#s2open"))cd.insertAdjacentHTML("beforeend",`<button id="s2open" style="width:100%;margin-top:6px" ${G.money>=S2COST?"":"disabled"}><b>🏪 2号店を開業する（${yen(S2COST)}）</b></button>`)}}}
 {const _s=start;start=function(){if(R.phase==="prep"&&G.setup&&!G.over&&(G.furn||[]).length===0){ov(`<div class="card"><b>⚠️ 客席を置かないと営業できません</b><div class="m" style="font-size:12px;margin:6px 0">「模様替え」から客席を置いてください</div><button id="s2ok" class="on" style="width:100%">OK</button></div>`);return}_s()};$("#go").onclick=start}
-{const _h=hud;hud=function(){_h();if(G.at2){const d=$("#day");if(d&&!/2号店/.test(d.textContent))d.textContent+=" 🏪2号店"}}}
+/* 2号店の表示は 44_2号店の場所と模様替え.js で「プレイ○日目」の行に出す（日付の行に足すと折り返して画面がガタつくため） */
 {const _pl=plLeft;plLeft=function(){if(G.at2&&G.s2&&G.s2.free)return 99;if(G.resc&&G.loan.bal<=0)G.resc=0;const v=_pl();return G.resc&&!G.at2?Math.min(v,3-(G.plm===G.month?G.pln||0:0)):v}}
 {const _sl=splLeft;splLeft=function(){if(G.at2&&G.s2&&G.s2.free)return 99;return _sl()}}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const id=b.id;
