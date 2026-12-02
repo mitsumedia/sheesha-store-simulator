@@ -63,7 +63,7 @@ const smk=(R.smoke||0)>=60&&sc<=3;sc=Math.max(1,Math.min(5,sc));const t=smk&&Mat
 function revAvg(){const L=Object.values(G.rev||{});if(!L.length)return null;return{a:L.reduce((x,o)=>x+o.s,0)/L.length,n:L.length}}
 const revStars=n=>"★★★★★".slice(0,n)+"☆☆☆☆☆".slice(0,5-n);
 function revPanel(){const o=$("#visp");if(o)o.remove();const L=Object.values(G.rev||{}).sort((a,b)=>b.d-a.d),av=revAvg(),d=document.createElement("div");d.id="visp";d.className="xpan";
-d.innerHTML=`<div class="xin"><div class="xh">💬 ${esc(shopNm())} の口コミ</div>${av?`<div style="text-align:center;margin:6px 0 4px"><span style="font-size:26px;font-weight:800;color:#f0a21b">★ ${av.a.toFixed(1)}</span><br><small style="color:var(--mut)">${av.n}件の口コミ（すべて匿名）</small></div>`:""}
+d.innerHTML=`<div class="xin"><div class="xh">💬 ${esc(G.at2&&G.s2&&typeof s2Name==="function"?s2Name():shopNm())} の口コミ</div>${av?`<div style="text-align:center;margin:6px 0 4px"><span style="font-size:26px;font-weight:800;color:#f0a21b">★ ${av.a.toFixed(1)}</span><br><small style="color:var(--mut)">${av.n}件の口コミ（すべて匿名）</small></div>`:""}
 <div style="max-height:56vh;overflow:auto">${L.length?L.map(r=>`<div class="rvl"><div style="flex:1"><span class="st">${revStars(r.s)}</span>${r.u?`<span class="rvup">更新</span>`:""}<br>${esc(r.t)}</div><small>匿名さん<br>${ydOf(r.d).replace("プレイ","")}</small></div>`).join(""):`<div class="xs" style="text-align:center;margin:16px 0">まだ口コミはありません。<br>お客さんが帰る時に書いてくれます</div>`}</div>
 <div class="xb"><button data-rv="x" style="flex:1">閉じる</button></div></div>`;document.body.appendChild(d);d.onclick=e=>{if(e.target.closest("[data-rv]"))d.remove()}}
 /* 店名の行（天気・店名・★・口コミ） */
