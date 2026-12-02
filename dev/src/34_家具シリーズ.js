@@ -118,3 +118,6 @@ if(typeof document!=="undefined"&&document.head){const st=document.createElement
 try{sOwnInit();sBonChk();if(G.dnew)G.dnew=G.dnew.filter(id=>{const x=DEC.find(q=>q.id===id);return x&&decOpen(x)});if(G.dun)G.dun=G.dun.filter(id=>{const x=DEC.find(q=>q.id===id);return x&&decOpen(x)});if(typeof decBadge==="function")decBadge()}catch(e){}
 /* 全画面メニューの見本にも、動く部分（尾びれ・ワカメの葉）を入れる */
 {const _fv=fmsVox;fmsVox=function(kind,x){const a=_fv.apply(this,arguments);try{if(kind==="d"&&x==="s_vpalm"){const d=DEC.find(q=>q.id===x);sRaw(d);const rb=sRb(x),W=(rb&1?d.fh:d.fw)*6,H=(rb&1?d.fw:d.fh)*6;SDZ.vapor.palmA((X,Y,Z,c,s2)=>{if(c&&Z>10.6){let v=[X,Y,Z,c,s2||.25];if(rb)v=serRot(v,rb,W,H);a.push([v[0],v[1],v[2],v[3],undefined,v[4]])}})}if(kind==="d"&&SANIM[x]){const d=DEC.find(q=>q.id===x);sRaw(d);sAnimVox(d,0,0).forEach(v=>a.push(v))}}catch(e){}return a}}
+
+/* 持ち物にしまってある物も「持っている」に数える（以前のデータの救済も兼ねる） */
+try{sOwnInit();(G.inv||[]).forEach(it=>{if(it&&it.id)sOwnAdd(it.id)})}catch(e){}

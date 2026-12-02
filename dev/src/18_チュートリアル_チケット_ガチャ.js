@@ -336,7 +336,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 if(b.id==="ivbuy"){const by=ivBuyInfo(R.tool);if(!by)return;if(ivFull()){log("📦 持ち物がいっぱいです（"+IVMAX+"個まで）");return}
  if(by.t==="f"){if(!seatOpen(by.k,by.sr)){log("🔒 "+seatCond(by.sr));return}if(splLeft()<=0){log("🔒 今月はもう客席を"+SPLMAX+"個買いました。来月まで待ちましょう");return}}
  else{if(by.t==="d"&&!decOpen(DEC.find(q=>q.id===by.id))){log("🔒 まだ解放されていません");return}if(plLeft()<=0){log("🔒 今月はもう"+PLMAX+"個設置しました。来月まで待ちましょう");return}}
- if(G.money<by.p){(log("お金が足りません"),toast("💸 お金が足りません"));return}G.money-=by.p;if(by.t==="f")splUse();else plUse();G.inv.push(by.t==="f"?{t:"f",k:by.k,sr:by.sr}:{t:by.t,id:by.id});log("📦 "+by.n+" を買って持ち物にしまいました");R.tool=null;save();hud();rdeco();return}
+ if(G.money<by.p){(log("お金が足りません"),toast("💸 お金が足りません"));return}G.money-=by.p;if(by.t==="f")splUse();else plUse();G.inv.push(by.t==="f"?{t:"f",k:by.k,sr:by.sr}:{t:by.t,id:by.id});if(by.t!=="f"&&typeof sOwnAdd==="function")sOwnAdd(by.id);log("📦 "+by.n+" を買って持ち物にしまいました");R.tool=null;save();hud();rdeco();return}
 if(d.ivc){R.ivc=d.ivc;rinv();return}
 if(d.ivo!==undefined){const i=+d.ivo,it=G.inv[i];if(!it)return;if(it.t==="f"&&R.phase!=="prep"){log("🛋 客席は開店前に設置できます");return}const t=ivTool(it);if(ivF()&&R.ivp.tool===t){R.tool=null;R.ivp=null}else{if(R.tool==="mv"){try{mvOff()}catch(e){}}R.tool=t;R.ivp={i,tool:t};const sh=$("#sheet");if(sh)sh.classList.remove("open")}rdeco();return}
 if(d.ivs!==undefined){const i=+d.ivs,it=G.inv[i];if(!it)return;const pr=ivPrice(it),n=ivName(it);G.inv.splice(i,1);if(R.ivp)R.ivp=null;G.money+=pr;log("💰 "+n+" を売却 +¥"+pr.toLocaleString());save();hud();rdeco();return}
