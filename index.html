@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🛠 開発用：最初からやり直す</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 不思議な贈り物</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.212</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 不思議な贈り物</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.213</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -3340,7 +3340,7 @@ function s2Finish(mode,en){const s2=G.s2;G.s2r={mode,sales:en?en.sales:0,vis:en?
 function s2Acc(){const s2=G.s2,r=G.s2r||{mode:"off"},days=MDAYS[G.month%12],st=s2.st||{},mg=s2Mg();if(s2.rest&&r.mode!=="visit")return{rest:1,net:0,mode:"rest"};
 const m=mgMul(mg);let sales=0,auto=0;if(r.mode==="visit"){sales=r.sales;auto=Math.round(sales*m*(days-1))}else if(r.mode==="auto")auto=Math.round((s2.lsv||0)*.8*m*days);
 const e2=st.extra||0,seats=(st.furn||[]).reduce((a,F)=>a+((SDEF[F.k]||{n:0}).n),0),tot=sales+auto,
-rent=G.month===s2.m0?0:Math.round((RENT0+RENT_BLK*e2)*locM().r/1000)*1000,util=Math.round((UTIL0+UTIL_BLK*e2)*Math.max(.4,1+.1*(hrsNow()-10)))+SEATU*seats,flv=Math.round(tot*FLV),coal=Math.round(tot*.03),
+rent=G.month===s2.m0?0:Math.round((RENT0+RENT_BLK*e2)*(st.loc&&typeof areaZ==="function"&&typeof AREA!=="undefined"?AREA[areaZ(st.loc)].r:locM().r)/1000)*1000,util=Math.round((UTIL0+UTIL_BLK*e2)*Math.max(.4,1+.1*(hrsNow()-10)))+SEATU*seats,flv=Math.round(tot*FLV),coal=Math.round(tot*.03),
 net=auto-rent-util-flv-coal,pf=tot-rent-util-flv-coal;
 if(mg){s2.red=pf<0?(s2.red||0)+1:0;if(s2.red>=3)s2.ask=1}else s2.red=0;
 return{mode:r.mode,mg:mg?nm(mg):"",ty:mg?MGT[mgType(mg)][0]:"アルバイト",m:Math.round(m*100)/100,sales,auto,rent,util,flv,coal,net,pf,vis:r.vis||0}}
@@ -3683,7 +3683,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="1.0.212";
+const GVER="1.0.213";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -7606,6 +7606,28 @@ function bubDt(p){const n=performance.now();let d=p._btL?(n-p._btL)/1000:1/60;p.
 /* ===== 「その他」画面の一番下に、プライバシーポリシーとお問い合わせへのリンク（AdSense審査用） ===== */
 {const _mc4=mvCard;mvCard=function(){_mc4.apply(this,arguments);try{const c=$("#mvcard");if(!c||$("#lglinks"))return;
  c.parentNode.insertAdjacentHTML("beforeend",`<div id="lglinks" style="text-align:center;font-size:12px;margin:14px 0 6px;color:var(--mut)"><a href="https://toratorasuienten.info/privacy-policy/" target="_blank" rel="noopener" style="color:inherit">プライバシーポリシー</a>　|　<a href="https://toratorasuienten.info/contact/" target="_blank" rel="noopener" style="color:inherit">お問い合わせ</a>　|　<a href="https://toratorasuienten.info/" target="_blank" rel="noopener" style="color:inherit">虎虎水煙店</a></div>`)}catch(e){}}}
+/* ===== 2号店：開業時に場所を選ぶ／開業直後・営業前ならいつでも2号店を模様替えしに行ける ===== */
+/* ① 開業の確認画面に「出店地域」 */
+{const _ask=s2Ask;s2Ask=function(){_ask.apply(this,arguments);try{const c=$("#ov .card"),y=$("#s2y");if(!c||!y||$("#s2z"))return;const z=areaZ();
+ y.insertAdjacentHTML("beforebegin",`<div style="font-size:13px;margin:4px 0 8px"><b>📍 2号店の場所</b><select id="s2z" style="width:100%;margin-top:4px">${AREA.map((A,i)=>`<option value="${i}" ${i===z?"selected":""}>${A.e} ${A.n}（家賃×${A.r}）</option>`).join("")}</select><div class="m" style="font-size:11.5px;margin-top:3px">場所で家賃とお客さんの来かたが変わります。あとから2号店で「移転」もできます</div></div>`)}catch(e){}}}
+{const _op=s2Open;s2Open=function(){const sel=$("#s2z"),z=sel?+sel.value:null;const had=!!G.s2;_op.apply(this,arguments);
+ try{if(!had&&G.s2&&G.s2.st&&z!=null&&AREA[z]){const v=(((G.loc&&G.loc.v)|0)+7)%NVAR;G.s2.st.loc={z,a:AREA[z].b,t:1,v};save()}}catch(e){}}}
+/* ② 開業した直後のお知らせ：いつ行けるか＋今すぐ模様替え */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#s2y");if(!b||!G.s2)return;setTimeout(()=>{const c=$("#ov .card");if(!c||!$("#s2ok2"))return;const z=areaZ(G.s2.st&&G.s2.st.loc);
+ c.innerHTML=`<b>🏪 2号店を開業しました！</b><div style="font-size:13px;margin:8px 0;line-height:1.7">場所：<b>${AREA[z].e} ${AREA[z].n}</b><br>毎月、<b>月末精算の前</b>に「🏪 2号店の日」が来て、2号店で1日営業します。<br>それまでに内装を整えておきましょう。営業前なら「☰ → その他」からいつでも2号店を模様替えしに行けます。<br>新しい壁紙と床材も解禁されました。</div><button id="s2deco" class="on" style="width:100%">🔧 今すぐ2号店を模様替えする</button><button id="s2ok2" style="width:100%;margin-top:6px">あとで</button>`},0)});
+/* 模様替えだけしに行くモード */
+function s2DecoGo(){if(!G.s2||G.at2||R.phase!=="prep"||G.over)return;G.s2deco=1;s2Swap(true);ovOff();save();hud();try{rdeco()}catch(e){}log("🔧 2号店に模様替えをしに来た。終わったら「1号店にもどる」");toast("🏪 2号店に来ました（模様替えだけ）")}
+function s2DecoBack(){if(!G.s2deco)return;G.s2deco=0;s2Swap(false);try{const g=$("#go");if(g&&R.phase==="prep")g.textContent="▶ 営業開始"}catch(e){}save();hud();try{rdeco()}catch(e){}log("🏠 1号店にもどってきた");toast("🏠 1号店にもどりました")}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#s2deco,#s2dgo,#go");if(!t)return;
+ if(t.id==="s2deco"){e.stopPropagation();s2DecoGo();return}
+ if(t.id==="s2dgo"){e.stopPropagation();if(G.s2deco)s2DecoBack();else s2DecoGo();try{const r=$("#s2drow");if(r)r.remove();mvCard()}catch(_){}return}
+ if(t.id==="go"&&G.s2deco){e.stopPropagation();e.preventDefault();s2DecoBack()}},true);
+{const _h=hud;hud=function(){const r=_h.apply(this,arguments);try{const g=$("#go");if(g&&G.s2deco&&R.phase==="prep"){g.textContent="🏠 1号店にもどる";g.disabled=false}}catch(e){}return r}}
+/* ③「その他」画面に、営業前ならいつでも行けるボタン */
+{const _mc5=mvCard;mvCard=function(){_mc5.apply(this,arguments);try{const c=$("#mvcard");if(!c||$("#s2drow")||!G.s2)return;if(G.at2&&!G.s2deco)return;
+ c.insertAdjacentHTML("beforeend",`<div id="s2drow" style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px"><div style="flex:1">🏪 2号店<span style="color:var(--mut)">（${G.s2deco?"いま模様替え中":"営業前に模様替えしに行けます"}）</span></div><button id="s2dgo" style="flex:none" ${R.phase==="prep"||G.s2deco?"":"disabled"}>${G.s2deco?"1号店にもどる":"行く"}</button></div>`)}catch(e){}}}
+/* 念のため：模様替えモードのまま営業開始されないように */
+{const _st=start;start=function(){if(G.s2deco){s2DecoBack();return}return _st.apply(this,arguments)}}
 </script></body></html>
 
 </body></html>

@@ -90,7 +90,7 @@ function s2Finish(mode,en){const s2=G.s2;G.s2r={mode,sales:en?en.sales:0,vis:en?
 function s2Acc(){const s2=G.s2,r=G.s2r||{mode:"off"},days=MDAYS[G.month%12],st=s2.st||{},mg=s2Mg();if(s2.rest&&r.mode!=="visit")return{rest:1,net:0,mode:"rest"};
 const m=mgMul(mg);let sales=0,auto=0;if(r.mode==="visit"){sales=r.sales;auto=Math.round(sales*m*(days-1))}else if(r.mode==="auto")auto=Math.round((s2.lsv||0)*.8*m*days);
 const e2=st.extra||0,seats=(st.furn||[]).reduce((a,F)=>a+((SDEF[F.k]||{n:0}).n),0),tot=sales+auto,
-rent=G.month===s2.m0?0:Math.round((RENT0+RENT_BLK*e2)*locM().r/1000)*1000,util=Math.round((UTIL0+UTIL_BLK*e2)*Math.max(.4,1+.1*(hrsNow()-10)))+SEATU*seats,flv=Math.round(tot*FLV),coal=Math.round(tot*.03),
+rent=G.month===s2.m0?0:Math.round((RENT0+RENT_BLK*e2)*(st.loc&&typeof areaZ==="function"&&typeof AREA!=="undefined"?AREA[areaZ(st.loc)].r:locM().r)/1000)*1000,util=Math.round((UTIL0+UTIL_BLK*e2)*Math.max(.4,1+.1*(hrsNow()-10)))+SEATU*seats,flv=Math.round(tot*FLV),coal=Math.round(tot*.03),
 net=auto-rent-util-flv-coal,pf=tot-rent-util-flv-coal;
 if(mg){s2.red=pf<0?(s2.red||0)+1:0;if(s2.red>=3)s2.ask=1}else s2.red=0;
 return{mode:r.mode,mg:mg?nm(mg):"",ty:mg?MGT[mgType(mg)][0]:"アルバイト",m:Math.round(m*100)/100,sales,auto,rent,util,flv,coal,net,pf,vis:r.vis||0}}
