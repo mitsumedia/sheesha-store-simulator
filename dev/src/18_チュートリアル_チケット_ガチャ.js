@@ -194,7 +194,7 @@ const CLL=["今日もおつかれ、自分","よし、炭の火を落とすか",
 {const _ed=endDay;endDay=function(){if(R.clA)return;R.clA=1;R.clT=R.t;R.clL=rnd(CLL);try{say(OW,R.clL)}catch(e){}cineClose(()=>{R.clA=0;_ed()})}}
 {const _sdl=showDayLog;showDayLog=function(dl,s){_sdl(dl,s);const o=$("#ov"),cd=o&&o.querySelector(".card");if(!cd)return;const k=[...cd.children],li=k.findIndex(x=>/^今日のログ/.test(x.textContent||"")),bt=cd.querySelector("#dlok");if(li<0||!bt)return;const lt=k[li],lb=k[li+1],before=k.slice(0,li);
 lt.hidden=true;lb.hidden=true;bt.hidden=true;const nb=document.createElement("button");nb.className="on";nb.style.cssText="width:100%;margin-top:10px";nb.textContent="📝 今日のログを見る（"+dl.length+"件）";cd.appendChild(nb);
-nb.onclick=()=>{before.forEach(x=>{x.hidden=true});nb.remove();const h=document.createElement("b");h.textContent="📝 今日のログ（"+dl.length+"件）";h.style.cssText="display:block;margin-bottom:6px";cd.insertBefore(h,lt);lb.hidden=false;lb.style.maxHeight="58vh";bt.hidden=false;o.scrollTop=0}}}
+nb.onclick=()=>{before.forEach(x=>{x.hidden=true});cd.querySelectorAll(".folbx").forEach(x=>{x.hidden=true});[...cd.children].forEach(x=>{if(x!==lt&&x!==lb&&x!==bt&&x!==nb)x.hidden=true});nb.remove();const h=document.createElement("b");h.textContent="📝 今日のログ（"+dl.length+"件）";h.style.cssText="display:block;margin-bottom:6px";cd.insertBefore(h,lt);lb.hidden=false;lb.style.maxHeight="calc(100vh - 170px)";lb.style.maxHeight="calc(100dvh - 170px)";bt.hidden=false;o.scrollTop=0}}}
 /* 閉店後の画面が全部閉じたらシャッターを上げる */
 {const _hs=hud;hud=function(){_hs();if(R.clA&&R.clT!=null){R.t=R.clT;if(R.clL&&OW.bub!==R.clL){OW.bub=R.clL;OW.bk=0}if(R.clL)OW.bt=Math.max(OW.bt||0,.6)}const d=$("#shut");if(d&&!R.clA&&!$("#gov")&&$("#ov").hidden&&R.phase==="prep")shutterUp()}}
 /* ===== 店長：暇なときのひとりごと ===== */
