@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🛠 開発用：最初からやり直す</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 不思議な贈り物</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.240</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 不思議な贈り物</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.241</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -3683,7 +3683,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="1.0.240";
+const GVER="1.0.241";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -7914,11 +7914,11 @@ let gl=c.getContext("webgl2",o),v2=1;if(!gl){gl=c.getContext("webgl",o)||c.getCo
 if(!gl){GLR.fail=1;return null}
 const vs=`attribute vec3 p0;attribute vec4 c;uniform vec4 O;uniform vec4 A;uniform vec4 B;uniform vec4 C2;uniform vec4 D;varying vec4 vc;
 void main(){vec3 p=p0*O.w+O.xyz;vec3 q=p-vec3(D.x,D.y,D.z);float sx=A.x+A.z*(q.x*B.x+q.y*B.y);float sy=A.y-A.z*(q.x*B.z+q.y*B.w+q.z*C2.w);float d=p.x*C2.x+p.y*C2.y+p.z*C2.z;
-gl_Position=vec4(sx/A.w*2.0-1.0,1.0-sy/D.w*2.0,clamp(1.0-2.0*(d-GZ.x)/GZ.y,-1.0,1.0),1.0);vc=c;}`.replace("uniform vec4 D;","uniform vec4 D;uniform vec2 GZ;");
-const fs=`precision mediump float;varying vec4 vc;void main(){gl_FragColor=vec4(vc.rgb*vc.a,vc.a);}`;
+gl_Position=vec4(sx/A.w*2.0-1.0,1.0-sy/D.w*2.0,clamp(1.0-2.0*(d-GZ.x)/GZ.y,-1.0,1.0),1.0);vc=c;vf=FG.w*smoothstep(FR.x,FR.y,length(p.xy-vec2(D.x,D.y)));}`.replace("uniform vec4 D;","uniform vec4 D;uniform vec2 GZ;uniform mediump vec4 FG;uniform vec2 FR;varying mediump float vf;");
+const fs=`precision mediump float;varying vec4 vc;varying float vf;uniform vec4 FG;void main(){vec3 cc=mix(vc.rgb,FG.rgb,vf);gl_FragColor=vec4(cc*vc.a,vc.a);}`;
 const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(x);return x};
 const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.bindAttribLocation(pr,0,"p0");gl.bindAttribLocation(pr,1,"c");gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw gl.getProgramInfoLog(pr);
-GLR.cv=c;GLR.gl=gl;GLR.v2=v2;GLR.pr=pr;GLR.loc={A:gl.getUniformLocation(pr,"A"),B:gl.getUniformLocation(pr,"B"),C2:gl.getUniformLocation(pr,"C2"),D:gl.getUniformLocation(pr,"D"),GZ:gl.getUniformLocation(pr,"GZ"),O:gl.getUniformLocation(pr,"O")};
+GLR.cv=c;GLR.gl=gl;GLR.v2=v2;GLR.pr=pr;GLR.loc={A:gl.getUniformLocation(pr,"A"),B:gl.getUniformLocation(pr,"B"),C2:gl.getUniformLocation(pr,"C2"),D:gl.getUniformLocation(pr,"D"),GZ:gl.getUniformLocation(pr,"GZ"),O:gl.getUniformLocation(pr,"O"),FG:gl.getUniformLocation(pr,"FG"),FR:gl.getUniformLocation(pr,"FR")};
 c.addEventListener("webglcontextlost",e=>{e.preventDefault();GLR.gl=null;GLR.bufs={};GLR.fail=0;try{SCNC.key="";BGK=""}catch(_){}},false);
 return gl}catch(e){GLR.fail=1;try{console.error("GL",e)}catch(_){}return null}}
 /* 色 → [r,g,b,a]（0〜255） */
@@ -7926,14 +7926,14 @@ const GLCOL={};
 function glRGBA(c){let r=GLCOL[c];if(r)return r;let a=[200,200,200,255];try{const h=hx6(c);if(typeof h==="string"&&h[0]==="#"){const n=parseInt(h.slice(1,7),16);a=[n>>16&255,n>>8&255,n&255,h.length>=9?parseInt(h.slice(7,9),16):255]}
 else if(typeof h==="string"&&/^rgba?\(/.test(h)){const m=h.match(/[\d.]+/g).map(Number);a=[m[0],m[1],m[2],m.length>3?Math.round(m[3]*255):255]}}catch(e){}return GLCOL[c]=a}
 /* ブロックの一覧 → 面のデータ（隣に隠れた面は作らない）。上の面は明るさ1、x向きの面は0.62、y向きの面は0.82（今の描き方と同じ） */
-function glGeom(L,nomask,BX){BX=BX||[];if(!nomask)fcMask(L);else for(const v of L)v.m=0;let nf=BX.length*5;for(const v of L){const m=v.m|0;nf+=5-((m&1?1:0)+(m&2?1:0)+(m&4?1:0)+(m&8?1:0)+(m&16?1:0))}
+function glGeom(L,nomask,BX){BX=BX||[];if(!nomask)fcMask(L);else for(const v of L)v.m=0;let nf=0;for(const b of BX)nf+=b.q?1:5;for(const v of L){const m=v.m|0;nf+=5-((m&1?1:0)+(m&2?1:0)+(m&4?1:0)+(m&8?1:0)+(m&16?1:0))}
 const P=new Float32Array(nf*12),Cc=new Uint8Array(nf*16),I=new Uint32Array(nf*6);let f=0,dmin=1e9,dmax=-1e9;
 const face=(x0,y0,z0,ax,ay,az,bx,by,bz,rgb,sh)=>{const pi=f*12;P[pi]=x0;P[pi+1]=y0;P[pi+2]=z0;P[pi+3]=x0+ax;P[pi+4]=y0+ay;P[pi+5]=z0+az;P[pi+6]=x0+ax+bx;P[pi+7]=y0+ay+by;P[pi+8]=z0+az+bz;P[pi+9]=x0+bx;P[pi+10]=y0+by;P[pi+11]=z0+bz;
 const ci=f*16,r=rgb[0]*sh|0,g=rgb[1]*sh|0,b=rgb[2]*sh|0;for(let q=0;q<4;q++){Cc[ci+q*4]=r;Cc[ci+q*4+1]=g;Cc[ci+q*4+2]=b;Cc[ci+q*4+3]=rgb[3]}
 const ii=f*6,o=f*4;I[ii]=o;I[ii+1]=o+1;I[ii+2]=o+2;I[ii+3]=o;I[ii+4]=o+2;I[ii+5]=o+3;f++};
 for(const v of L){const s=v[5]||1,x=v[0],y=v[1],z=v[2],m=v.m|0,rgb=glRGBA(v[3]);
 if(!(m&16))face(x,y,z+s,s,0,0,0,s,0,rgb,1);if(!(m&1))face(x+s,y,z,0,s,0,0,0,s,rgb,.62);if(!(m&2))face(x,y,z,0,s,0,0,0,s,rgb,.62);if(!(m&4))face(x,y+s,z,s,0,0,0,0,s,rgb,.82);if(!(m&8))face(x,y,z,s,0,0,0,0,s,rgb,.82)}
-for(const b of BX){const rgb=glRGBA(b.c),x=b.x,y=b.y,z=b.z,w=b.w,d=b.d,h=b.h,sa=b.fl?1:.62,sb=b.fl?1:.82;face(x,y,z+h,w,0,0,0,d,0,rgb,1);face(x+w,y,z,0,d,0,0,0,h,rgb,sa);face(x,y,z,0,d,0,0,0,h,rgb,sa);face(x,y+d,z,w,0,0,0,0,h,rgb,sb);face(x,y,z,w,0,0,0,0,h,rgb,sb)}
+for(const b of BX){const rgb=glRGBA(b.c),x=b.x,y=b.y,z=b.z,w=b.w,d=b.d,h=b.h,sa=b.fl?1:.62,sb=b.fl?1:.82;if(b.q){if(b.q==="x")face(x,y,z,0,d,0,0,0,h,rgb,1);else if(b.q==="y")face(x,y,z,w,0,0,0,0,h,rgb,1);else face(x,y,z,w,0,0,0,d,0,rgb,1);continue}face(x,y,z+h,w,0,0,0,d,0,rgb,1);face(x+w,y,z,0,d,0,0,0,h,rgb,sa);face(x,y,z,0,d,0,0,0,h,rgb,sa);face(x,y+d,z,w,0,0,0,0,h,rgb,sb);face(x,y,z,w,0,0,0,0,h,rgb,sb)}
 return{P,C:Cc,I,n:f*6}}
 function glUpload(name,L0,nomask,bx){const gl=GLR.gl,L=L0.map(v=>[v[0],v[1],v[2],v[3],v[4],v[5]||1]);let b=typeof name==="object"?name:GLR.bufs[name];if(!b){b={};GLR.bufs[name]=b}if(!b.p){b.p=gl.createBuffer();b.c=gl.createBuffer();b.i=gl.createBuffer();b.n=0}
 const op=L.filter(v=>glRGBA(v[3])[3]>=250),tr=L.filter(v=>glRGBA(v[3])[3]<250);const a=glGeom(op,nomask,bx),t=glGeom(tr,nomask);
@@ -7945,7 +7945,7 @@ b.n=a.n;b.nt=t.n;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,z0=1e9,z1=-1e9;for(let q=0;q<
 function glDraw(name,k,g){const gl=GLR.gl,b=GLR.bufs[name];if(!gl||!b||!(b.n+b.nt))return;const c=GLR.cv;if(c.width!==cv.width||c.height!==cv.height){c.width=cv.width;c.height=cv.height}
 gl.viewport(0,0,c.width,c.height);gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(GLR.pr);
 const L=GLR.loc,bb=b.bb;let dmin=1e9,dmax=-1e9;for(const x of[bb[0],bb[1]])for(const y of[bb[2],bb[3]])for(const z of[bb[4],bb[5]]){const d=x*k.cx+y*k.cy+z*k.cz;if(d<dmin)dmin=d;if(d>dmax)dmax=d}
-gl.uniform4f(L.A,k.ox,k.oy,k.s,W);gl.uniform4f(L.B,k.rx,k.ry,k.ux,k.uy);gl.uniform4f(L.C2,k.cx,k.cy,k.cz,k.uz);gl.uniform4f(L.D,TX,TY,TZ,CH);gl.uniform2f(L.GZ,dmin-1,dmax-dmin+2);gl.uniform4f(L.O,0,0,0,1);
+gl.uniform4f(L.A,k.ox,k.oy,k.s,W);gl.uniform4f(L.B,k.rx,k.ry,k.ux,k.uy);gl.uniform4f(L.C2,k.cx,k.cy,k.cz,k.uz);gl.uniform4f(L.D,TX,TY,TZ,CH);gl.uniform2f(L.GZ,dmin-1,dmax-dmin+2);gl.uniform4f(L.O,0,0,0,1);gl.uniform4f(L.FG,0,0,0,0);gl.uniform2f(L.FR,1,2);
 gl.bindBuffer(gl.ARRAY_BUFFER,b.p);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,b.c);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,4,gl.UNSIGNED_BYTE,true,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.i);
 gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);gl.depthMask(true);if(b.n)gl.drawElements(gl.TRIANGLES,b.n,gl.UNSIGNED_INT,0);
 if(b.nt){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.drawElements(gl.TRIANGLES,b.nt,gl.UNSIGNED_INT,b.n*4);gl.depthMask(true);gl.disable(gl.BLEND)}
@@ -7998,7 +7998,7 @@ const rb=GLR.bufs.raw||(GLR.bufs.raw={});glUpload(rb,raw,true,GLD.bx);
 const c=GLR.cv;if(c.width!==cv.width||c.height!==cv.height){c.width=cv.width;c.height=cv.height}
 gl.viewport(0,0,c.width,c.height);gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(GLR.pr);
 const Lc=GLR.loc,bb=st&&st.bb?st.bb:[0,60,0,60,0,24];let dmin=1e9,dmax=-1e9;for(const x of[bb[0]-40,bb[1]+40])for(const y of[bb[2]-40,bb[3]+40])for(const z of[-5,bb[5]+30]){const d=x*k.cx+y*k.cy+z*k.cz;if(d<dmin)dmin=d;if(d>dmax)dmax=d}
-gl.uniform4f(Lc.A,k.ox,k.oy,k.s,W);gl.uniform4f(Lc.B,k.rx,k.ry,k.ux,k.uy);gl.uniform4f(Lc.C2,k.cx,k.cy,k.cz,k.uz);gl.uniform4f(Lc.D,TX,TY,TZ,CH);gl.uniform2f(Lc.GZ,dmin-1,dmax-dmin+2);
+gl.uniform4f(Lc.A,k.ox,k.oy,k.s,W);gl.uniform4f(Lc.B,k.rx,k.ry,k.ux,k.uy);gl.uniform4f(Lc.C2,k.cx,k.cy,k.cz,k.uz);gl.uniform4f(Lc.D,TX,TY,TZ,CH);gl.uniform2f(Lc.GZ,dmin-1,dmax-dmin+2);gl.uniform4f(Lc.FG,0,0,0,0);gl.uniform2f(Lc.FR,1,2);
 gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
 const list=[{b:st,o:[0,0,0],s:1},{b:rb,o:[0,0,0],s:1}].concat(GLD.objs.map(q=>({b:glObjBuf(q.L),o:q.o,s:q.s})));
 for(const pass of[0,1]){if(pass){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false)}else{gl.disable(gl.BLEND);gl.depthMask(true)}
@@ -8026,7 +8026,7 @@ const GLST={on:0,raw:[],bx:[],ok:null,occK:"",occB:null};
 {const _dbx=dvb;dvb=function(b,k){if(GLST.on){GLST.bx.push(b);return}return _dbx(b,k)}}
 {const _mbo=mbOcc;GLST.occF=_mbo;mbOcc=function(){if(GLST.on)return[];return _mbo.apply(this,arguments)}}
 function glCam(k,R0){const gl=GLR.gl,Lc=GLR.loc;let dmin=1e9,dmax=-1e9;for(const x of[R0[0],R0[1]])for(const y of[R0[2],R0[3]])for(const z of[R0[4],R0[5]]){const d=x*k.cx+y*k.cy+z*k.cz;if(d<dmin)dmin=d;if(d>dmax)dmax=d}
-gl.uniform4f(Lc.A,k.ox,k.oy,k.s,W);gl.uniform4f(Lc.B,k.rx,k.ry,k.ux,k.uy);gl.uniform4f(Lc.C2,k.cx,k.cy,k.cz,k.uz);gl.uniform4f(Lc.D,TX,TY,TZ,CH);gl.uniform2f(Lc.GZ,dmin-1,dmax-dmin+2)}
+gl.uniform4f(Lc.A,k.ox,k.oy,k.s,W);gl.uniform4f(Lc.B,k.rx,k.ry,k.ux,k.uy);gl.uniform4f(Lc.C2,k.cx,k.cy,k.cz,k.uz);gl.uniform4f(Lc.D,TX,TY,TZ,CH);gl.uniform2f(Lc.GZ,dmin-1,dmax-dmin+2);gl.uniform4f(Lc.FG,0,0,0,0);gl.uniform2f(Lc.FR,1,2)}
 function glStreet(k,fg){const gl=GLR.gl;const c=GLR.cv;if(c.width!==cv.width||c.height!==cv.height){c.width=cv.width;c.height=cv.height}
 const objs=GLD.objs.slice();if(!GLST.raw.length&&!GLST.bx.length&&!objs.length)return;
 gl.viewport(0,0,c.width,c.height);gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(GLR.pr);
@@ -8053,11 +8053,12 @@ const add=(ax,f,s,zz,c)=>{const e=.02;if(ax)BX.push({x:f-(f===b.x?e:0),y:b.y+s,z
 for(let zz=2;zz+2<=b.h-1;zz+=3.5){for(let s=1.2;s+1.4<=b.d-1;s+=3){const on=lit&&(Math.floor(s)*7+Math.floor(zz)*13+Math.floor(b.x+b.y))%5<nl,c=lit?(on?"#ffe9a8":"#4f5d6e"):b.win;add(1,b.x,s,zz,c);add(1,b.x+b.w,s,zz,c)}
 for(let s=1.2;s+1.4<=b.w-1;s+=3){const on=lit&&(Math.floor(s)*7+Math.floor(zz)*13+Math.floor(b.x+b.y))%5<nl,c=lit?(on?"#ffe9a8":"#4f5d6e"):b.win;add(0,b.y,s,zz,c);add(0,b.y+b.d,s,zz,c)}}}
 GLSC.b=GLSC.b||{};glUpload(GLSC.b,[],true,BX);GLSC.vis=vis}
-function glScnGlow(k){const lt=Math.round(((LTN&&LTN.lit)||0)*100),key=GLSC.k+"|"+lt;if(GLSC.gk===key&&GLSC.g)return;GLSC.gk=key;const BX=[];
+function glScnGlow(k){const lt=Math.round(((LTN&&LTN.lit)||0)*100),key=GLSC.k+"|"+lt+"|"+FAR.k;if(GLSC.gk===key&&GLSC.g)return;GLSC.gk=key;const BX=[];
 for(const b of GLSC.vis||[]){if(!b.win||!b.win.startsWith("lit"))continue;const nl=+b.win.slice(3)||2,e=.03;
 const tst=(s,zz)=>(Math.floor(s)*7+Math.floor(zz)*13+Math.floor(b.x+b.y))%5<nl&&((Math.imul(Math.floor(s*7)+Math.floor(zz*13)*31+Math.floor(b.x*3+b.y*5)*97,2654435761)>>>0)%1000)/1000<lt/100;
 for(let zz=2;zz+2<=b.h-1;zz+=3.5){for(let s=1.2;s+1.4<=b.d-1;s+=3)if(tst(s,zz)){BX.push({x:b.x-e,y:b.y+s,z:b.z+zz,w:e,d:1.4,h:2,c:"#ffd98a",fl:1},{x:b.x+b.w,y:b.y+s,z:b.z+zz,w:e,d:1.4,h:2,c:"#ffd98a",fl:1})}
 for(let s=1.2;s+1.4<=b.w-1;s+=3)if(tst(s,zz)){BX.push({x:b.x+s,y:b.y-e,z:b.z+zz,w:1.4,d:e,h:2,c:"#ffd98a",fl:1},{x:b.x+s,y:b.y+b.d,z:b.z+zz,w:1.4,d:e,h:2,c:"#ffd98a",fl:1})}}}
+for(const b of GLSC.vis||[])if(b.ne)BX.push(b);for(const b of (FAR.ne||[]))BX.push(b);for(const b of (FAR.glow||[]))if(b.h2<lt/100)BX.push(b);
 GLSC.g=GLSC.g||{};glUpload(GLSC.g,[],true,BX)}
 {const _ds0=drawScn0;drawScn0=function(k){if(!(glOn()&&glInit()))return _ds0.apply(this,arguments);try{
 const ext=k.s*200;cx.fillStyle=GRD.base||"#8d8d8d";cx.fillRect(-ext,-ext,ext*3,ext*3);GRD.forEach(g=>poly([P3(g.x,g.y,0,k),P3(g.x+g.w,g.y,0,k),P3(g.x+g.w,g.y+g.d,0,k),P3(g.x,g.y+g.d,0,k)],g.c));
@@ -8065,9 +8066,57 @@ glScnGeom(k);const gl=GLR.gl,c=GLR.cv;if(c.width!==cv.width||c.height!==cv.heigh
 gl.viewport(0,0,c.width,c.height);gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(GLR.pr);glCam(k,[TX-400,TX+400,TY-400,TY+400,-5,120]);
 gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.BLEND);gl.depthMask(true);gl.uniform4f(GLR.loc.O,0,0,0,1);
 const b=GLSC.b;if(b&&b.n){glBind(b);gl.drawElements(gl.TRIANGLES,b.n,gl.UNSIGNED_INT,0)}
+try{if(!G.farOff){const F=farGen(),fb=F.b;if(fb&&fb.n){const bg=glRGBA(hx6((LTN&&LTN.bg)||"#e6dccf"));gl.uniform4f(GLR.loc.FG,bg[0]/255,bg[1]/255,bg[2]/255,.9);gl.uniform2f(GLR.loc.FR,110,300);glBind(fb);gl.drawElements(gl.TRIANGLES,fb.n,gl.UNSIGNED_INT,0);gl.uniform4f(GLR.loc.FG,0,0,0,0)}}}catch(e){try{console.error("far",e)}catch(_){}}
 cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(c,0,0);cx.restore();
 if(WG){glScnGlow(k);const g2=GLSC.g;gl.clear(gl.COLOR_BUFFER_BIT);if(g2&&g2.n){glBind(g2);gl.drawElements(gl.TRIANGLES,g2.n,gl.UNSIGNED_INT,0)}WG.save();WG.setTransform(1,0,0,1,0,0);WG.drawImage(c,0,0);WG.restore()}}
 catch(e){GLR.fail=1;try{console.error("GL",e)}catch(_){}return _ds0.apply(this,arguments)}}}
+
+/* ===== GL描画⑤：街並みを遠くまで広げる（GLの時だけ）。遠いほど空の色に溶ける ===== */
+const FAR={k:"",b:null,ne:[],glow:[]};
+function farGen(){const xs=FLT.map(t=>t[0]),ys=FLT.map(t=>t[1]),L=Math.min(...xs)*6,Rr=(Math.max(...xs)+1)*6,T=Math.min(...ys)*6,B=(Math.max(...ys)+1)*6,MY=(T+B)/2;
+const z=typeof areaZ==="function"?areaZ():0,vv=((G.loc&&G.loc.v)|0),key=[z,vv,L,Rr,T,B,SCN.length,GRD.length].join();if(FAR.k===key&&FAR.b)return FAR;FAR.k=key;
+let sd=91+z*577+vv*33;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},pick=a=>a[Math.floor(rn()*a.length)];
+const BX=[],NE=[],GW=[],box=(x,y,z2,w,d,h,c,o)=>{const b=Object.assign({x,y,z:z2,w,d,h,c},o||{});BX.push(b);return b};
+/* 近くの景色（建物・地面の模様）と重なる区画には何も足さない */
+const FX0=L-300,FX1=Rr+260,FY0=T-280,FY1=B+280,NB=[],NG=[[L-38,T-8,Rr+8,B+8]];for(const b of SCN){if(b.w>200||b.d>200)continue;NB.push([b.x,b.y,b.x+b.w,b.y+b.d])}
+for(const g of GRD){if(g.w>200&&g.d>200)continue;if(g.d>=100&&g.w<=30&&g.x>L-40&&g.x<L)continue;NG.push([g.x,g.y,g.x+g.w,g.y+g.d])}
+const ov=(R0,x0,y0,x1,y1)=>R0.some(r=>x1>r[0]-1&&x0<r[2]+1&&y1>r[1]-1&&y0<r[3]+1);
+const base=z===6?"#c9c2a0":(GRD.base||"#8d8d8d"),city=z<=2,rc=z===1?"#2b2730":city?"#3e4046":z===5?"#8d8d86":"#7e7e7a";
+const gq=(x0,y0,x1,y1,c)=>{if(x1>x0&&y1>y0)box(x0,y0,-.05,x1-x0,y1-y0,0,c,{q:"z"})};
+/* 遠くの外側は空の色に溶ける地面 */
+const OB=2000;gq(FX0-OB,FY0-OB,FX1+OB,FY0,base);gq(FX0-OB,FY1,FX1+OB,FY1+OB,base);gq(FX0-OB,FY0,FX0,FY1,z===6?"#2f8fcf":base);gq(FX1,FY0,FX1+OB,FY1,base);
+/* 店の前の道を遠くまでのばす */
+let ny0=T-70,ny1=B+60;for(const g of GRD){if(g.d>=100&&g.w<=30&&g.x>L-40&&g.x<L){ny0=Math.min(ny0,g.y);ny1=Math.max(ny1,g.y+g.d)}}
+for(const g of GRD){if(g.d>=100&&g.w<=30&&g.x>L-40&&g.x<L){gq(g.x,FY0,g.x+g.w,ny0,g.c);gq(g.x,ny1,g.x+g.w,FY1,g.c)}}
+const sea=z===6?L-62:-1e9;if(z===6){gq(FX0,FY0,Math.min(sea,FX1),FY1,"#2f8fcf");for(let x=FX0;x<sea;x+=7)gq(x,FY0,x+1.4,ny0,"#56aee0"),gq(x,ny1,x+1.4,FY1,"#56aee0")}
+/* 建物の作り方 */
+const win=(b,lit,step)=>{const st=step||1;for(let zz=2;zz+2<=b.h-1;zz+=3.5*st){const row=Math.floor(zz);for(let s2=1.2;s2+1.4<=b.d-1;s2+=3*st){if(!lit||((Math.floor(s2)*7+row*13+Math.floor(b.x+b.y))%5)>=lit)continue;for(const fx of[b.x-.02,b.x+b.w+.02]){const q={x:fx,y:b.y+s2,z:b.z+zz,w:0,d:1.4,h:2,c:"#ffe9a8",q:"x"};BX.push(q);GW.push(Object.assign({},q,{c:"#ffd98a",h2:rn()}))}}
+ for(let s2=1.2;s2+1.4<=b.w-1;s2+=3*st){if(!lit||((Math.floor(s2)*7+row*13+Math.floor(b.x+b.y))%5)>=lit)continue;for(const fy of[b.y-.02,b.y+b.d+.02]){const q={x:b.x+s2,y:fy,z:b.z+zz,w:1.4,d:0,h:2,c:"#ffe9a8",q:"y"};BX.push(q);GW.push(Object.assign({},q,{c:"#ffd98a",h2:rn()}))}}}};
+const TP=TPAL[vv%5],HP=HPAL[vv%5],hsc=[.75,1,1.3][vv%3];
+const tower=(x,y,w,d,hmin,hmax)=>{const h=Math.round((hmin+rn()*(hmax-hmin))*hsc);const b=box(x,y,0,w,d,h,pick(TP));win(b,1+Math.floor(rn()*3),1.4);if(rn()<.2){box(x+w/2-.5,y+d/2-.5,h,1,1,6,"#b0bec5");NE.push(box(x+w/2-.6,y+d/2-.6,h+6,1.2,1.2,1,"#ff1744"))}};
+const neonB=(x,y,w,d)=>{const h=10+Math.floor(rn()*22),b=box(x,y,0,w,d,h,pick(["#3a3346","#43394f","#2f2b3a","#4a3b47"]));win(b,2,1.4);const N=()=>pick(["#ff4fa3","#40c4ff","#ffd54f","#69f0ae","#b388ff","#ff7043"]);for(let k=0;k<2;k++){const side=rn()<.5;NE.push(side?box(x-.7,y+1+rn()*(d-4),3+rn()*(h-8),.7,2.4,4,N()):box(x+1+rn()*(w-4),y-.7,3+rn()*(h-8),2.4,.7,4,N()))}};
+const house=(x,y,w,d)=>{const c=pick(HP[0]),r=pick(HP[1]),h=7+Math.floor(rn()*3);const b=box(x,y,0,w,d,h,c);win(b,2,1.6);box(x-.6,y-.6,h,w+1.2,d+1.2,1.3,r);box(x+1,y+1,h+1.3,w-2,d-2,1.3,r);if(w>6&&d>6)box(x+2.5,y+2.5,h+2.6,w-5,d-5,1.2,r)};
+const mansion=(x,y,w,d)=>{const fl=5+Math.floor(rn()*6),b=box(x,y,0,w,d,fl*3.2,pick(["#eceff1","#d7ccc8","#cfd8dc","#f5f5f5","#e0d7c6"]));win(b,2,1.3);box(x-.3,y-.3,fl*3.2,w+.6,d+.6,.6,"#78909c")};
+const shop=(x,y,w,d)=>{const h=7+Math.floor(rn()*6),b=box(x,y,0,w,d,h,pick(["#f5e6c8","#e8d5b5","#f0d9c0","#e3e8ec","#fbe9e7","#e8f5e9"]));win(b,2,1.6);box(x-.3,y-.3,h,w+.6,d+.6,.5,pick(["#8d6e63","#607d8b","#a1887f"]))};
+const tree=(x,y,c)=>{box(x,y,0,1,1,4,"#6d4c41");box(x-2,y-2,4,5,5,4,c||pick(["#4caf50","#43a047","#66bb6a"]));box(x-1,y-1,8,3,3,2,"#81c784")};
+const palm=(x,y)=>{box(x,y,0,1,1,10,"#8d6e63");for(const[dx,dy]of[[-3,0],[1,0],[0,-3],[0,1]])box(x+dx,y+dy,9.5,3,3,.8,"#43a047")};
+const mount=(x,y,ms)=>{let w=ms;for(let k=0;k<9&&w>=4;k++){box(x+k*4-w/2,y-w/2,k*6,w,w,6,k>5?"#1b5e20":k>2?"#2e7d32":"#388e3c");w-=8}};
+/* 碁盤の目に区画を並べる */
+const C=34,RW=8;for(let cx0=Math.floor((FX0-L)/C)*C+L-2;cx0<FX1;cx0+=C)for(let cy0=Math.floor((FY0-T)/C)*C+T-4;cy0<FY1;cy0+=C){
+ const x0=cx0+RW/2,y0=cy0+RW/2,x1=cx0+C-RW/2,y1=cy0+C-RW/2;if(x1>L-36&&x0<L-6)continue;if(x0<sea)continue;if(ov(NG,cx0,cy0,cx0+C,cy0+C))continue;
+ gq(cx0,cy0,cx0+C,cy0+C,base);gq(cx0,cy0,cx0+C,cy0+RW/2,rc);gq(cx0,cy0,cx0+RW/2,cy0+C,rc);if(ov(NB,cx0,cy0,cx0+C,cy0+C))continue;
+ const far=Math.hypot((x0+x1)/2-(L+Rr)/2,(y0+y1)/2-MY);const bw=x1-x0,bd=y1-y0;
+ if(z===0){if(rn()<.85){tower(x0,y0,bw/2-1,bd,40,95);tower(x0+bw/2,y0,bw/2,bd/2-1,30,80);tower(x0+bw/2,y0+bd/2,bw/2,bd/2,26,70)}else{gq(x0,y0,x1,y1,"#7cb342");tree(x0+6,y0+6,"#2e7d32");tree(x1-8,y1-8,"#2e7d32")}}
+ else if(z===1){for(let i=0;i<2;i++)for(let j=0;j<2;j++)neonB(x0+i*bw/2,y0+j*bd/2,bw/2-1,bd/2-1)}
+ else if(z===2){if(rn()<.7){tower(x0,y0,bw,bd/2-1,24,60);neonB(x0,y0+bd/2,bw/2-1,bd/2)}else{mansion(x0,y0,bw/2-1,bd);mansion(x0+bw/2,y0,bw/2,bd)}}
+ else if(z===3){for(let i=0;i<3;i++)shop(x0+i*bw/3,y0,bw/3-.8,bd/2-1);if(rn()<.5)mansion(x0,y0+bd/2,bw,bd/2);else for(let i=0;i<3;i++)shop(x0+i*bw/3,y0+bd/2,bw/3-.8,bd/2)}
+ else if(z===4||z===6){if(rn()<.18)mansion(x0+2,y0+2,bw-4,bd-4);else if(rn()<.12){gq(x0,y0,x1,y1,"#8bc34a");tree(x0+5,y0+5);tree(x1-7,y1-7);if(z===6)palm(x0+bw/2,y0+bd/2)}else{for(let i=0;i<2;i++)for(let j=0;j<2;j++)house(x0+i*bw/2+1,y0+j*bd/2+1,bw/2-3,bd/2-3);if(z===6&&rn()<.5)palm(x1-2,y0+2)}}
+ else if(z===5){const P=["#8bc34a","#7cb342","#c0ca33"];gq(x0-RW/2+1,y0-RW/2+1,x1+RW/2-1,y1+RW/2-1,pick(P));if(rn()<.12){box(x0+4,y0+4,0,10,9,5,"#efe3cf");box(x0+3,y0+3,5,12,11,1.2,"#5d4037")}else if(rn()<.2)tree(x0+bw/2,y0+bd/2)}}
+/* 田舎は遠くに山並み */
+if(z===5){for(let a=0;a<14;a++){const t=a/14*Math.PI*2,r=240+rn()*20;mount((L+Rr)/2+Math.cos(t)*r,MY+Math.sin(t)*r,60+rn()*40)}}
+/* 海沿いは沖に船 */
+if(z===6){for(let i=0;i<5;i++){const x=FX0+30+rn()*(sea-FX0-60),y=FY0+40+rn()*(FY1-FY0-80);box(x,y,0,4,10,1.5,pick(["#ffffff","#ef5350","#42a5f5"]));box(x+1,y+3,1.5,2,4,2,"#eceff1")}}
+FAR.b=FAR.b||{};glUpload(FAR.b,[],true,BX);FAR.ne=NE;FAR.glow=GW;GLSC.gk="";return FAR}
 </script></body></html>
 
 </body></html>
