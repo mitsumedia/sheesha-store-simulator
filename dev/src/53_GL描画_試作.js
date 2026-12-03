@@ -27,7 +27,7 @@ const ci=f*16,r=rgb[0]*sh|0,g=rgb[1]*sh|0,b=rgb[2]*sh|0;for(let q=0;q<4;q++){Cc[
 const ii=f*6,o=f*4;I[ii]=o;I[ii+1]=o+1;I[ii+2]=o+2;I[ii+3]=o;I[ii+4]=o+2;I[ii+5]=o+3;f++};
 for(const v of L){const s=v[5]||1,x=v[0],y=v[1],z=v[2],m=v.m|0,rgb=glRGBA(v[3]);
 if(!(m&16))face(x,y,z+s,s,0,0,0,s,0,rgb,1);if(!(m&1))face(x+s,y,z,0,s,0,0,0,s,rgb,.62);if(!(m&2))face(x,y,z,0,s,0,0,0,s,rgb,.62);if(!(m&4))face(x,y+s,z,s,0,0,0,0,s,rgb,.82);if(!(m&8))face(x,y,z,s,0,0,0,0,s,rgb,.82)}
-for(const b of BX){const rgb=glRGBA(b.c),x=b.x,y=b.y,z=b.z,w=b.w,d=b.d,h=b.h;face(x,y,z+h,w,0,0,0,d,0,rgb,1);face(x+w,y,z,0,d,0,0,0,h,rgb,.62);face(x,y,z,0,d,0,0,0,h,rgb,.62);face(x,y+d,z,w,0,0,0,0,h,rgb,.82);face(x,y,z,w,0,0,0,0,h,rgb,.82)}
+for(const b of BX){const rgb=glRGBA(b.c),x=b.x,y=b.y,z=b.z,w=b.w,d=b.d,h=b.h,sa=b.fl?1:.62,sb=b.fl?1:.82;face(x,y,z+h,w,0,0,0,d,0,rgb,1);face(x+w,y,z,0,d,0,0,0,h,rgb,sa);face(x,y,z,0,d,0,0,0,h,rgb,sa);face(x,y+d,z,w,0,0,0,0,h,rgb,sb);face(x,y,z,w,0,0,0,0,h,rgb,sb)}
 return{P,C:Cc,I,n:f*6}}
 function glUpload(name,L0,nomask,bx){const gl=GLR.gl,L=L0.map(v=>[v[0],v[1],v[2],v[3],v[4],v[5]||1]);let b=typeof name==="object"?name:GLR.bufs[name];if(!b){b={};GLR.bufs[name]=b}if(!b.p){b.p=gl.createBuffer();b.c=gl.createBuffer();b.i=gl.createBuffer();b.n=0}
 const op=L.filter(v=>glRGBA(v[3])[3]>=250),tr=L.filter(v=>glRGBA(v[3])[3]<250);const a=glGeom(op,nomask,bx),t=glGeom(tr,nomask);
@@ -113,3 +113,52 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#gl
 /* GLの時も、線で描く飾り（ネオンのヤシの木の葉）は上から描く */
 function glVecDraw(k){if(typeof SVEC==="undefined")return;const D=G.decor||[];for(const dd of D){if(!SVEC[dd.id])continue;const x=DEC.find(q=>q.id===dd.id);if(!x)continue;const ox=dd.tx*6,oy=dd.ty*6;
 sVecDraw(cx,sVecPts(x,(dd.r||0)&3),q=>P3(ox+q[0],oy+q[1],q[2],k),k.s,k)}}
+
+/* ===== GL描画③：店の外の道（歩く人・車・自転車など）もGLで描く。建物や店の壁の後ろに隠れる所は、GPUの奥行きで隠す ===== */
+const GLST={on:0,raw:[],bx:[],ok:null,occK:"",occB:null};
+{const _dvx=dv;dv=function(v,k){if(GLST.on){GLST.raw.push(v);return}return _dvx(v,k)}}
+{const _dbx=dvb;dvb=function(b,k){if(GLST.on){GLST.bx.push(b);return}return _dbx(b,k)}}
+{const _mbo=mbOcc;GLST.occF=_mbo;mbOcc=function(){if(GLST.on)return[];return _mbo.apply(this,arguments)}}
+function glCam(k,R0){const gl=GLR.gl,Lc=GLR.loc;let dmin=1e9,dmax=-1e9;for(const x of[R0[0],R0[1]])for(const y of[R0[2],R0[3]])for(const z of[R0[4],R0[5]]){const d=x*k.cx+y*k.cy+z*k.cz;if(d<dmin)dmin=d;if(d>dmax)dmax=d}
+gl.uniform4f(Lc.A,k.ox,k.oy,k.s,W);gl.uniform4f(Lc.B,k.rx,k.ry,k.ux,k.uy);gl.uniform4f(Lc.C2,k.cx,k.cy,k.cz,k.uz);gl.uniform4f(Lc.D,TX,TY,TZ,CH);gl.uniform2f(Lc.GZ,dmin-1,dmax-dmin+2)}
+function glStreet(k,fg){const gl=GLR.gl;const c=GLR.cv;if(c.width!==cv.width||c.height!==cv.height){c.width=cv.width;c.height=cv.height}
+const objs=GLD.objs.slice();if(!GLST.raw.length&&!GLST.bx.length&&!objs.length)return;
+gl.viewport(0,0,c.width,c.height);gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(GLR.pr);
+glCam(k,[TX-400,TX+400,TY-400,TY+400,-5,80]);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);gl.depthMask(true);gl.uniform4f(GLR.loc.O,0,0,0,1);
+/* 手前の建物・店の壁は、奥行きだけ書いて色は塗らない（後ろの人や車が隠れる） */
+if(!fg){try{const L=GLST.occF(k,mbGeo());if(GLST.occK!==MBO.key){const bx=L.map(o=>Object.assign({},o.b,{c:"#000000"}));GLST.occB=GLST.occB||{};glUpload(GLST.occB,[],true,bx);GLST.occK=MBO.key}
+if(GLST.occB&&GLST.occB.n){gl.colorMask(false,false,false,false);glBind(GLST.occB);gl.drawElements(gl.TRIANGLES,GLST.occB.n,gl.UNSIGNED_INT,0);gl.colorMask(true,true,true,true)}}catch(e){}}
+const rb=GLST.rb||(GLST.rb={});glUpload(rb,GLST.raw.filter(v=>Array.isArray(v)),true,GLST.bx);
+const list=[{b:rb,o:[0,0,0],s:1}].concat(objs.map(q=>({b:glObjBuf(q.L),o:q.o,s:q.s})));
+for(const pass of[0,1]){if(pass){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false)}else{gl.disable(gl.BLEND);gl.depthMask(true)}
+for(const q of list){const b=q.b;if(!b||!b.p)continue;const n=pass?b.nt:b.n;if(!n)continue;gl.uniform4f(GLR.loc.O,q.o[0],q.o[1],q.o[2],q.s);glBind(b);gl.drawElements(gl.TRIANGLES,n,gl.UNSIGNED_INT,pass?b.n*4:0)}}
+gl.depthMask(true);gl.disable(gl.BLEND);cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(c,0,0);cx.restore()}
+{const _mdg=mbDraw;mbDraw=function(k,fg){if(!(glOn()&&glInit())||GLD.on||GLST.on)return _mdg.apply(this,arguments);
+const _gd=glassDraw;let gArgs=null;glassDraw=function(){gArgs=arguments};GLST.on=1;GLST.raw=[];GLST.bx=[];GLD.on=1;GLD.objs=[];GLD.bx=[];let r;
+try{r=_mdg.apply(this,arguments)}finally{GLST.on=0;GLD.on=0;GLD.off=null;glassDraw=_gd}
+try{if(GLD.bx.length)GLST.bx.push(...GLD.bx);glStreet(k,fg)}catch(e){GLR.fail=1;try{console.error("GL",e)}catch(_){}}
+if(gArgs)try{glassDraw.apply(this,gArgs)}catch(e){}return r}}
+
+/* ===== GL描画④：外の街並み（ビル・木・電柱など）と窓の明かりもGLで描く ===== */
+const GLSC={k:"",b:null,g:null,gk:""};
+function glScnGeom(k){const vis=SCN.filter(b=>wallVis(b.t,k)),key=SCN.length+"|"+vis.length+"|"+(k.cx>0)+(k.cy>0)+"|"+R.stV;if(GLSC.k===key&&GLSC.b)return;GLSC.k=key;GLSC.gk="";
+const BX=[];for(const b of vis){BX.push(b);if(!b.win)continue;const lit=b.win.startsWith("lit"),nl=+b.win.slice(3)||2;
+const add=(ax,f,s,zz,c)=>{const e=.02;if(ax)BX.push({x:f-(f===b.x?e:0),y:b.y+s,z:b.z+zz,w:e,d:1.4,h:2,c,fl:1});else BX.push({x:b.x+s,y:f-(f===b.y?e:0),z:b.z+zz,w:1.4,d:e,h:2,c,fl:1})};
+for(let zz=2;zz+2<=b.h-1;zz+=3.5){for(let s=1.2;s+1.4<=b.d-1;s+=3){const on=lit&&(Math.floor(s)*7+Math.floor(zz)*13+Math.floor(b.x+b.y))%5<nl,c=lit?(on?"#ffe9a8":"#4f5d6e"):b.win;add(1,b.x,s,zz,c);add(1,b.x+b.w,s,zz,c)}
+for(let s=1.2;s+1.4<=b.w-1;s+=3){const on=lit&&(Math.floor(s)*7+Math.floor(zz)*13+Math.floor(b.x+b.y))%5<nl,c=lit?(on?"#ffe9a8":"#4f5d6e"):b.win;add(0,b.y,s,zz,c);add(0,b.y+b.d,s,zz,c)}}}
+GLSC.b=GLSC.b||{};glUpload(GLSC.b,[],true,BX);GLSC.vis=vis}
+function glScnGlow(k){const lt=Math.round(((LTN&&LTN.lit)||0)*100),key=GLSC.k+"|"+lt;if(GLSC.gk===key&&GLSC.g)return;GLSC.gk=key;const BX=[];
+for(const b of GLSC.vis||[]){if(!b.win||!b.win.startsWith("lit"))continue;const nl=+b.win.slice(3)||2,e=.03;
+const tst=(s,zz)=>(Math.floor(s)*7+Math.floor(zz)*13+Math.floor(b.x+b.y))%5<nl&&((Math.imul(Math.floor(s*7)+Math.floor(zz*13)*31+Math.floor(b.x*3+b.y*5)*97,2654435761)>>>0)%1000)/1000<lt/100;
+for(let zz=2;zz+2<=b.h-1;zz+=3.5){for(let s=1.2;s+1.4<=b.d-1;s+=3)if(tst(s,zz)){BX.push({x:b.x-e,y:b.y+s,z:b.z+zz,w:e,d:1.4,h:2,c:"#ffd98a",fl:1},{x:b.x+b.w,y:b.y+s,z:b.z+zz,w:e,d:1.4,h:2,c:"#ffd98a",fl:1})}
+for(let s=1.2;s+1.4<=b.w-1;s+=3)if(tst(s,zz)){BX.push({x:b.x+s,y:b.y-e,z:b.z+zz,w:1.4,d:e,h:2,c:"#ffd98a",fl:1},{x:b.x+s,y:b.y+b.d,z:b.z+zz,w:1.4,d:e,h:2,c:"#ffd98a",fl:1})}}}
+GLSC.g=GLSC.g||{};glUpload(GLSC.g,[],true,BX)}
+{const _ds0=drawScn0;drawScn0=function(k){if(!(glOn()&&glInit()))return _ds0.apply(this,arguments);try{
+const ext=k.s*200;cx.fillStyle=GRD.base||"#8d8d8d";cx.fillRect(-ext,-ext,ext*3,ext*3);GRD.forEach(g=>poly([P3(g.x,g.y,0,k),P3(g.x+g.w,g.y,0,k),P3(g.x+g.w,g.y+g.d,0,k),P3(g.x,g.y+g.d,0,k)],g.c));
+glScnGeom(k);const gl=GLR.gl,c=GLR.cv;if(c.width!==cv.width||c.height!==cv.height){c.width=cv.width;c.height=cv.height}
+gl.viewport(0,0,c.width,c.height);gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(GLR.pr);glCam(k,[TX-400,TX+400,TY-400,TY+400,-5,120]);
+gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.BLEND);gl.depthMask(true);gl.uniform4f(GLR.loc.O,0,0,0,1);
+const b=GLSC.b;if(b&&b.n){glBind(b);gl.drawElements(gl.TRIANGLES,b.n,gl.UNSIGNED_INT,0)}
+cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(c,0,0);cx.restore();
+if(WG){glScnGlow(k);const g2=GLSC.g;gl.clear(gl.COLOR_BUFFER_BIT);if(g2&&g2.n){glBind(g2);gl.drawElements(gl.TRIANGLES,g2.n,gl.UNSIGNED_INT,0)}WG.save();WG.setTransform(1,0,0,1,0,0);WG.drawImage(c,0,0);WG.restore()}}
+catch(e){GLR.fail=1;try{console.error("GL",e)}catch(_){}return _ds0.apply(this,arguments)}}}
