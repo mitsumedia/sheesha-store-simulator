@@ -220,25 +220,59 @@ const shopF=(x,y,w,d,face)=>{const fl=2+(rn()<.4?1:0),h=fl*3.6,b=box(x,y,0,w,d,h
 const shopCell=(x0,y0,x1,y1)=>{const bw=x1-x0,bd=y1-y0;let x=x0;while(x<x1-4){const w=Math.min(x1-x,5+Math.floor(rn()*4));shopF(x,y0+2,w-.4,bd/2-3,"y");x+=w}
  x=x0;while(x<x1-4){const w=Math.min(x1-x,5+Math.floor(rn()*4));shopF(x,y0+bd/2+1.5,w-.4,bd/2-2,"y");x+=w}};
 /* --- 田舎：牛小屋と牛・サイロ・ビニールハウス・干し草ロール・トラクター・神社・あぜ道とかかし --- */
-const cow=(x,y)=>{box(x,y,1.1,2.4,1.1,1.1,"#fafafa");box(x+.7,y-.01,1.5,.8,1.12,.6,"#212121");for(const[dx,dy]of[[.1,.1],[2,.1],[.1,.8],[2,.8]])box(x+dx,y+dy,0,.3,.3,1.1,"#eeeeee");box(x+2.4,y+.2,1.6,.8,.7,.7,"#fafafa");box(x+3.1,y+.3,1.6,.2,.5,.3,"#f8bbd0")};
+const SB=(ox,oy,k)=>(dx,dy,dz,w,d,h,c)=>hb(ox+dx*k,oy+dy*k,dz*k,w*k,d*k,h*k,c);const cow=(x,y)=>{const B=SB(x,y,2.2);B(0,0,1.1,2.4,1.1,1.1,"#fafafa");B(.7,-.01,1.5,.8,1.12,.6,"#212121");for(const[dx,dy]of[[.1,.1],[2,.1],[.1,.8],[2,.8]])B(dx,dy,0,.3,.3,1.1,"#eeeeee");B(2.4,.2,1.6,.8,.7,.7,"#fafafa");B(3.1,.3,1.6,.2,.5,.3,"#f8bbd0")};
 const farm=(x0,y0,x1,y1)=>{const bw=x1-x0;gq(x0,y0,x1,y1,"#a5b56b");
  box(x0+2,y0+2,0,12,8,6,"#c62828");box(x0+1.5,y0+1.5,6,13,9,1,"#5d4037");box(x0+3,y0+2.5,7,10,7,1.2,"#5d4037");box(x0+6.5,y0+1.9,0,4,.2,4.5,"#fff8e1");
  box(x0+16,y0+3,0,4,4,13,"#b0bec5");box(x0+15.7,y0+2.7,13,4.6,4.6,1.5,"#78909c");
  for(let t=x0+1;t<x1-1;t+=2.5){box(t,y0+12,0,.25,.25,1.6,"#8d6e63");box(t,y1-1,0,.25,.25,1.6,"#8d6e63")}box(x0+1,y0+12,1.1,bw-2,.15,.15,"#8d6e63");box(x0+1,y1-1,1.1,bw-2,.15,.15,"#8d6e63");
  for(let i=0;i<3+Math.floor(rn()*3);i++)cow(x0+2+rn()*(bw-7),y0+13+rn()*(y1-y0-16));
- for(let i=0;i<3;i++)box(x1-5+(i%2)*1.6,y0+3+i*2,0,1.4,1.4,1.4,"#e6c06b");
- if(rn()<.6){box(x1-8,y0+8,.6,3,2,1.4,"#2e7d32");box(x1-6,y0+7.6,.6,1.6,2.8,2.6,"#2e7d32");box(x1-6.2,y0+7.4,0,1.2,.6,1.2,"#212121");box(x1-6.2,y0+9.8,0,1.2,.6,1.2,"#212121");box(x1-8.4,y0+8.1,0,.8,.4,.8,"#212121");box(x1-8.4,y0+9.5,0,.8,.4,.8,"#212121")}};
+ for(let i=0;i<3;i++)hb(x1-9+(i%2)*3.4,y0+3+i*4,0,3,3,3,"#e6c06b");
+ if(rn()<.6){const B=SB(x1-16,y0+16,2.2);B(0,0,.6,3,2,1.4,"#2e7d32");B(2,-.4,.6,1.6,2.8,2.6,"#2e7d32");B(1.8,-.6,0,1.2,.6,1.2,"#212121");B(1.8,1.8,0,1.2,.6,1.2,"#212121");B(-.4,.1,0,.8,.4,.8,"#212121");B(-.4,1.5,0,.8,.4,.8,"#212121")}};
 const ghouse=(x0,y0,x1,y1)=>{gq(x0,y0,x1,y1,"#9ccc65");for(let y=y0+2;y<y1-5;y+=7){box(x0+2,y,0,x1-x0-4,5,3,"#e3f2fd");box(x0+2.2,y+.5,3,x1-x0-4.4,4,.8,"#f1f8fe");box(x0+2,y,0,.2,5,3,"#b0bec5");box(x1-2.2,y,0,.2,5,3,"#b0bec5")}};
 const shrine=(x0,y0,x1,y1)=>{gq(x0,y0,x1,y1,"#7cb342");const cx2=(x0+x1)/2,cy2=(y0+y1)/2;box(cx2-3,cy2-4,0,6,5,4,"#8d6e63");box(cx2-3.6,cy2-4.6,4,7.2,6.2,.8,"#455a64");box(cx2-2.6,cy2-3.6,4.8,5.2,4.2,.8,"#455a64");
  box(cx2-2.5,cy2+4,0,.5,.5,5,"#d32f2f");box(cx2+2,cy2+4,0,.5,.5,5,"#d32f2f");box(cx2-3.2,cy2+3.9,5,6.4,.7,.6,"#d32f2f");box(cx2-2.6,cy2+4,4,5.2,.4,.4,"#d32f2f");for(const[dx,dy]of[[-7,-7],[6,-6],[-7,5],[6,6]])tree(cx2+dx,cy2+dy,"#2e7d32")};
 const field=(x0,y0,x1,y1)=>{const P=["#8bc34a","#7cb342","#c0ca33","#aed581"];const c=pick(P);gq(x0,y0,(x0+x1)/2-.4,(y0+y1)/2-.4,c);gq((x0+x1)/2+.4,y0,x1,(y0+y1)/2-.4,pick(P));gq(x0,(y0+y1)/2+.4,(x0+x1)/2-.4,y1,pick(P));gq((x0+x1)/2+.4,(y0+y1)/2+.4,x1,y1,c);gq(x0,(y0+y1)/2-.4,x1,(y0+y1)/2+.4,"#a1887f");
- if(rn()<.35){const sx=x0+3+rn()*(x1-x0-6),sy=y0+3+rn()*(y1-y0-6);box(sx,sy,0,.2,.2,3,"#6d4c41");box(sx-.8,sy,2,1.8,.2,.2,"#6d4c41");box(sx-.3,sy-.3,3,.8,.8,.8,"#ffe0b2");box(sx-.6,sy-.6,3.7,1.4,1.4,.4,"#ffb300")}
- if(rn()<.25)for(let i=0;i<3;i++)box(x0+3+rn()*(x1-x0-6),y0+3+rn()*(y1-y0-6),0,1.3,1.3,1.3,"#e6c06b")};
+ if(rn()<.35){const B=SB(x0+4+rn()*(x1-x0-8),y0+4+rn()*(y1-y0-8),3);B(0,0,0,.2,.2,3,"#6d4c41");B(-.8,0,2,1.8,.2,.2,"#6d4c41");B(-.3,-.3,3,.8,.8,.8,"#ffe0b2");B(-.6,-.6,3.7,1.4,1.4,.4,"#ffb300")}
+ if(rn()<.25)for(let i=0;i<3;i++)hb(x0+3+rn()*(x1-x0-8),y0+3+rn()*(y1-y0-8),0,3,3,3,"#e6c06b")};
 const kaki=(x,y)=>{box(x,y,0,1,1,3,"#6d4c41");box(x-1.5,y-1.5,3,4,4,3,"#558b2f");for(let i=0;i<4;i++)box(x-1.6+rn()*3.6,y-1.6+rn()*3.6,3.4+rn()*2,.5,.5,.5,"#ff9800")};
 const farmCell=(x0,y0,x1,y1)=>{const r=rn();if(r<.16)farm(x0,y0,x1,y1);else if(r<.24)ghouse(x0,y0,x1,y1);else if(r<.29)shrine(x0,y0,x1,y1);
  else if(r<.38){field(x0,y0,x1,y1);box(x0+3,y0+3,0,8,7,5,"#efe3cf");for(let k=0;k<3;k++)box(x0+2+k,y0+2+k,5+k*1.2,10-2*k,9-2*k,1.2,"#5d4037");kaki(x0+14,y0+4);kaki(x0+4,y0+14)}else field(x0,y0,x1,y1)};
+/* --- 人の大きさに合わせた小物（拡大しない） --- */
+const HS={hs:1};const hb=(x,y,z2,w,d,h,c,o)=>box(x,y,z2,w,d,h,c,Object.assign({hs:1},o||{}));
+const car=(x,y,c,ax)=>{if(ax){hb(x,y,1,18,6.6,2.6,c);hb(x+4,y+.4,3.6,9,5.8,2,"#90caf9");for(const xx of[x+2,x+13])for(const yy of[y-.2,y+5.8])hb(xx,yy,0,2.6,1,2,"#212121")}else{hb(x,y,1,6.6,18,2.6,c);hb(x+.4,y+4,3.6,5.8,9,2,"#90caf9");for(const yy of[y+2,y+13])for(const xx of[x-.2,x+5.8])hb(xx,yy,0,1,2.6,2,"#212121")}};
+const CARC=["#fafafa","#212121","#9e9e9e","#e53935","#1e88e5","#fdd835","#5d4037","#43a047"];
+const lamp=(x,y)=>{hb(x,y,0,.6,.6,24,"#757575");hb(x-.4,y-.4,24,1.4,1.4,1.2,"#fff3c4",{ne:1});NE.push(BX[BX.length-1])};
+/* 住宅街：学校・公園の遊具・コンビニ・駐車場・車のある家・物干し */
+const school=(x0,y0,x1,y1)=>{gq(x0,y0,x1,y1,"#c8b28a");gq(x0+2,y0+18,x1-2,y1-2,"#d2b48c");for(let r2=0;r2<3;r2++)gq(x0+6+r2*3,y0+22+r2*3,x1-6-r2*3,y0+22.6+r2*3,"#ffffff");
+ const b=box(x0+2,y0+2,0,x1-x0-4,12,15,"#eeeeee");win(b,0,1);for(let x=x0+4;x<x1-4;x+=4)for(const zz of[2,7,12])hb(x,y0+13.9,zz,2.4,.2,2.6,"#90caf9");hb(x0+(x1-x0)/2-2,y0+13.9,15,4,.2,4,"#ffffff");hb(x0+(x1-x0)/2-1.2,y0+13.8,16,2.4,.2,2.4,"#37474f");
+ hb(x0+3,y1-14,0,12,10,12,"#b0bec5");hb(x0+2.6,y1-14.4,12,12.8,10.8,1,"#546e7a");for(const xx of[x0+16,x1-6])hb(xx,y0+20+((y1-y0)-22)/2-3,0,1,6,4,"#ffffff")};
+const playground=(x0,y0,x1,y1)=>{gq(x0,y0,x1,y1,"#8bc34a");gq(x0+4,y0+4,x0+16,y0+14,"#e6d3a3");
+ hb(x0+5,y0+5,0,.5,.5,9,"#e53935");hb(x0+11,y0+5,0,.5,.5,9,"#e53935");hb(x0+5,y0+5,9,6.5,.5,.5,"#e53935");for(const sx of[x0+7,x0+9.4]){hb(sx,y0+5.2,3,.1,.1,6,"#424242");hb(sx-.6,y0+4.6,2.6,1.4,1.2,.4,"#fdd835")}
+ hb(x0+5,y0+10,0,4,4,6,"#1e88e5");hb(x0+9,y0+11,0,8,2,.6,"#ff9800");for(let i=0;i<6;i++)hb(x0+9+i*1.3,y0+11,6-i,1.3,2,.6,"#ff9800");
+ gq(x1-12,y0+5,x1-4,y0+13,"#f0e0b0");hb(x1-12.4,y0+4.6,0,8.8,.4,1,"#8d6e63");for(const[bx2,by2]of[[x0+6,y1-6],[x1-14,y1-6]]){hb(bx2,by2,1.6,7,2,.6,"#8d6e63");hb(bx2,by2+1.6,1.6,7,.4,2.6,"#8d6e63")}
+ tree(x1-6,y1-8);tree(x0+(x1-x0)/2,y1-10)};
+const konbini=(x0,y0,x1,y1)=>{gq(x0,y0,x1,y1,"#9e9e9e");for(let x=x0+2;x<x1-6;x+=8)gq(x,y0+2,x+.4,y0+20,"#ffffff");const kc=pick([["#1565c0","#43a047"],["#e53935","#ff9800"],["#2e7d32","#1565c0"]]);
+ hb(x0+2,y1-18,0,x1-x0-4,16,16,"#fafafa");hb(x0+2,y1-18.2,10,x1-x0-4,.4,3,kc[0],{ne:1});NE.push(BX[BX.length-1]);hb(x0+2,y1-18.2,13,x1-x0-4,.4,1.2,kc[1]);hb(x0+6,y1-18.1,0,x1-x0-12,.2,8,"#b3e5fc");
+ for(let i=0;i<2;i++)car(x0+3+i*8,y0+2,pick(CARC),0);hb(x1-4,y0+2,0,1,1,22,"#9e9e9e");hb(x1-6,y0+1,22,5,3,5,kc[0],{ne:1});NE.push(BX[BX.length-1])};
+const parking=(x0,y0,x1,y1)=>{gq(x0,y0,x1,y1,"#8a8a8a");for(let x=x0+1;x<x1-7;x+=9){gq(x,y0+1,x+.4,y0+20,"#ffffff");gq(x,y1-20,x+.4,y1-1,"#ffffff");if(rn()<.7)car(x+1.2,y0+1.5,pick(CARC),0);if(rn()<.7)car(x+1.2,y1-19.5,pick(CARC),0)}};
+const homeLot=(x,y,w,d)=>{house(x,y,w,d*.62);if(rn()<.6)car(x+1,y+d*.62+1.5,pick(CARC),1);if(rn()<.5){hb(x+w-1,y+d-4,0,.3,.3,8,"#9e9e9e");hb(x+w-9,y+d-4,0,.3,.3,8,"#9e9e9e");hb(x+w-9,y+d-4,8,8.3,.2,.2,"#9e9e9e");for(let i=0;i<4;i++)hb(x+w-8.5+i*2,y+d-4.1,4.4,1.6,.1,3.4,pick(["#ffffff","#90caf9","#f48fb1","#fff59d"]))}};
+/* 海沿い：海の家・パラソル・漁港の防波堤とテトラポッド・沖の島・大きめの船 */
+const parasol=(x,y)=>{hb(x,y,0,.4,.4,10,"#eeeeee");hb(x-3.6,y-3.6,10,7.6,7.6,.6,pick(["#ff7043","#26c6da","#ffee58","#ec407a"]));hb(x-1.8,y+2,0,3.6,1.6,.8,"#ffffff")};
+const umi=(x,y)=>{hb(x,y,0,20,14,1,"#8d6e63");for(const[dx,dy]of[[0,0],[19,0],[0,13],[19,13]])hb(x+dx,y+dy,1,1,1,11,"#8d6e63");hb(x-1,y-1,12,22,16,1,"#1565c0");hb(x-1,y-1.2,13,22,.4,3,"#ffffff");hb(x+2,y+2,1,6,4,4,"#90caf9");hb(x+12,y+3,1,4,4,4,"#ffcc80")};
+const boat=(x,y,c)=>{hb(x,y,0,10,28,3.5,c);hb(x+2,y+8,3.5,6,10,6,"#eceff1");hb(x+2.6,y+8.4,7,4.8,2,1.4,"#263238")};
+/* 遠くの交差点に街灯（夜に光る） */
+const lampGrid=()=>{for(let x=Math.floor((FX0-L)/C)*C+L-2;x<FX1;x+=C)for(let y=Math.floor((FY0-T)/C)*C+T-4;y<FY1;y+=C){if(x>L-60&&x<Rr+20&&y>T-60&&y<B+60)continue;if(x<sea)continue;if(ov(NG,x-2,y-2,x+2,y+2))continue;lamp(x+1,y+1)}};
+/* ランドマーク（地域ごとに遠くに1つ） */
+const landmark=()=>{const lx=Rr+170,ly=MY+60;if(ov(NG,lx-20,ly-20,lx+20,ly+20)||ov(NB,lx-20,ly-20,lx+20,ly+20))return;
+ if(z===0){for(let k=0;k<12;k++){const w=24-k*1.8;hb(lx-w/2,ly-w/2,k*22,w,w,22,k%2?"#ffffff":"#e53935")}hb(lx-8,ly-8,120,16,16,10,"#eceff1");hb(lx-.6,ly-.6,264,1.2,1.2,30,"#e53935");NE.push(hb(lx-1,ly-1,294,2,2,2,"#ff1744",{ne:1}))}
+ else if(z===1){const R2=40;for(let a=0;a<36;a++){const t=a/36*Math.PI*2;hb(lx+Math.cos(t)*R2,ly,48+Math.sin(t)*R2,2,2,2,"#b0bec5");if(a%3===0){NE.push(hb(lx+Math.cos(t)*R2-1.5,ly-1.5,48+Math.sin(t)*R2-1.5,5,5,5,pick(["#ff4fa3","#40c4ff","#ffd54f","#69f0ae"]),{ne:1}))}}hb(lx-2,ly-1,0,4,2,48,"#78909c")}
+ else if(z===2){const b=box(lx-20,ly-20,0,40,40,60,"#cfd8dc");win(b,3,1.2);hb(lx-12,ly-12,60*1.6,24,24,90,"#b0bec5");NE.push(hb(lx-6,ly-12.4,60*1.6+70,12,.4,8,"#ffffff",{ne:1}))}
+ else if(z===3){for(let k=0;k<5;k++){const w=26-k*4;hb(lx-w/2,ly-w/2,k*16,w,w,11,"#8d2c1e");hb(lx-w/2-3,ly-w/2-3,k*16+11,w+6,w+6,2,"#37474f")}hb(lx-.6,ly-.6,80,1.2,1.2,22,"#c9a227")}
+ else if(z===4){hb(lx-1,ly-1,0,2,2,50,"#90a4ae");hb(lx-10,ly-10,50,20,20,16,"#cfd8dc");hb(lx-11,ly-11,66,22,22,2,"#78909c")}
+ else if(z===5){hb(lx-4,ly-4,0,8,8,50,"#eceff1");hb(lx-5,ly-5,50,10,10,6,"#c62828");for(const[a,b2]of[[1,0],[0,1]]){hb(lx+5,ly-1-(a?0:22),56-(b2?22:0),1,a?2:44,b2?44:2,"#fafafa")}}
+ else if(z===6){const ix=L-230,iy=MY-40;for(let k=0;k<6;k++){const w=70-k*12;hb(ix-w/2,iy-w/2,k*5,w,w,5,k<1?"#ead9a8":"#4caf50")}palm(ix,iy)}};
 /* 碁盤の目に区画を並べる */
-const C=34,RW=8;for(let cx0=Math.floor((FX0-L)/C)*C+L-2;cx0<FX1;cx0+=C)for(let cy0=Math.floor((FY0-T)/C)*C+T-4;cy0<FY1;cy0+=C){
+const C=z<=2?46:50,RW=10;for(let cx0=Math.floor((FX0-L)/C)*C+L-2;cx0<FX1;cx0+=C)for(let cy0=Math.floor((FY0-T)/C)*C+T-4;cy0<FY1;cy0+=C){
  const x0=cx0+RW/2,y0=cy0+RW/2,x1=cx0+C-RW/2,y1=cy0+C-RW/2;if(x1>L-36&&x0<L-6)continue;if(x0<sea)continue;if(ov(NG,cx0,cy0,cx0+C,cy0+C))continue;
  gq(cx0,cy0,cx0+C,cy0+C,base);gq(cx0,cy0,cx0+C,cy0+RW/2,rc);gq(cx0,cy0,cx0+RW/2,cy0+C,rc);if(ov(NB,cx0,cy0,cx0+C,cy0+C))continue;
  const far=Math.hypot((x0+x1)/2-(L+Rr)/2,(y0+y1)/2-MY);const bw=x1-x0,bd=y1-y0;
@@ -246,7 +280,7 @@ const C=34,RW=8;for(let cx0=Math.floor((FX0-L)/C)*C+L-2;cx0<FX1;cx0+=C)for(let c
  else if(z===1)nightCell(x0,y0,x1,y1);
  else if(z===2){if(rn()<.7){tower(x0,y0,bw,bd/2-1,24,60);neonB(x0,y0+bd/2,bw/2-1,bd/2)}else{mansion(x0,y0,bw/2-1,bd);mansion(x0+bw/2,y0,bw/2,bd)}}
  else if(z===3)shopCell(x0,y0,x1,y1,cy0);
- else if(z===4||z===6){if(rn()<.18)mansion(x0+2,y0+2,bw-4,bd-4);else if(rn()<.12){gq(x0,y0,x1,y1,"#8bc34a");tree(x0+5,y0+5);tree(x1-7,y1-7);if(z===6)palm(x0+bw/2,y0+bd/2)}else{for(let i=0;i<2;i++)for(let j=0;j<2;j++)house(x0+i*bw/2+1,y0+j*bd/2+1,bw/2-3,bd/2-3);if(z===6&&rn()<.5)palm(x1-2,y0+2)}}
+ else if(z===4||z===6){const r=rn();if(r<.12)mansion(x0+2,y0+2,bw-4,bd-4);else if(r<.2)playground(x0,y0,x1,y1);else if(r<.26)konbini(x0,y0,x1,y1);else if(r<.31)parking(x0,y0,x1,y1);else if(r<.35&&z===4)school(x0,y0,x1,y1);else{for(let i=0;i<2;i++)for(let j=0;j<2;j++)homeLot(x0+i*bw/2+1,y0+j*bd/2+1,bw/2-3,bd/2-3);if(z===6&&rn()<.5)palm(x1-2,y0+2)}}
  else if(z===5)farmCell(x0,y0,x1,y1,cx0,cy0)}
 /* 田舎は小川と小さな橋 */
 if(z===5){const ry=B+130;gq(FX0,ry,L-36,ry+5,"#4fc3f7");gq(L-6,ry,FX1,ry+5,"#4fc3f7");for(let x=Math.floor((FX0-L)/34)*34+L-2;x<FX1;x+=34){if(x>L-40&&x<L)continue;box(x-1,ry-.5,.6,6,6,.5,"#a1887f");box(x-1,ry-.5,1.1,6,.3,.8,"#8d6e63");box(x-1,ry+5.2,1.1,6,.3,.8,"#8d6e63")}}
@@ -254,6 +288,8 @@ if(z===5){const ry=B+130;gq(FX0,ry,L-36,ry+5,"#4fc3f7");gq(L-6,ry,FX1,ry+5,"#4fc
 if(z===5){for(let a=0;a<14;a++){const t=a/14*Math.PI*2,r=240+rn()*20;mount((L+Rr)/2+Math.cos(t)*r,MY+Math.sin(t)*r,60+rn()*40)}}
 /* 海沿いは沖に船 */
 if(z===6){for(let i=0;i<5;i++){const x=FX0+30+rn()*(sea-FX0-60),y=FY0+40+rn()*(FY1-FY0-80);box(x,y,0,4,10,1.5,pick(["#ffffff","#ef5350","#42a5f5"]));box(x+1,y+3,1.5,2,4,2,"#eceff1")}}
+try{lampGrid();landmark();if(z===6){for(let y=T-60;y<B+50;y+=16)parasol(L-56+((y/16|0)%2)*8,y+7);umi(L-61,MY+34);const by=L-140;for(let y=T-120;y<B+120;y+=40){hb(sea-60,y,0,8,30,3,"#9e9e9e");for(let i=0;i<5;i++)hb(sea-63+rn()*2,y+i*6,0,4,4,3,"#bdbdbd")}hb(sea-60,T-40,0,60,8,3,"#9e9e9e");for(let i=0;i<4;i++)boat(sea-90-rn()*60,T-120+rn()*240,pick(["#ffffff","#ef5350","#42a5f5","#fdd835"]))}}catch(e){try{console.error("far+",e)}catch(_){}}
+const SC=z<=2?1.6:2.2;for(const b of BX){if(b.hs||b.q==="z")continue;b.z*=SC;b.h*=SC}for(const g of GW){g.z*=SC;g.h*=SC}
 FAR.b=FAR.b||{};glUpload(FAR.b,[],true,BX);FAR.g=FAR.g||{};glUpload(FAR.g,[],true,GQ);FAR.ne=NE;FAR.glow=GW;GLSC.gk="";return FAR}
 
 /* ===== 近くの景色の追加：駅前のロータリー、商店街の正面のお店 ===== */
@@ -262,7 +298,7 @@ const xs=FLT.map(t=>t[0]),ys=FLT.map(t=>t[1]),L=Math.min(...xs)*6,Rr=(Math.max(.
 let sd=313+z*71+((G.loc&&G.loc.v)|0)*13;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},pick=a=>a[Math.floor(rn()*a.length)];
 const bx=(x,y,z2,w,d,h,c,t,win,ne)=>SCN.push({x,y,z:z2,w,d,h,c,t:t==null?2:t,win,ne}),gr=(x,y,w,d,c)=>GRD.push({x,y,w,d,c});
 const disc=(cx2,cy2,rad,c)=>{for(let yy=-rad;yy<rad;yy+=.5){const hw=Math.sqrt(Math.max(0,rad*rad-(yy+.25)*(yy+.25)));gr(cx2-hw,cy2+yy,hw*2,.5,c)}};
-if(z===2){/* 駅前ロータリー：人（背の高さ約12）に合わせた大きさ。駅舎を奥へ移して、駅の正面とロータリーを大屋根でつなぐ */
+const n0hs=SCN.length;if(z===2){/* 駅前ロータリー：人（背の高さ約12）に合わせた大きさ。駅舎を奥へ移して、駅の正面とロータリーを大屋根でつなぐ */
  for(let i=SCN.length-1;i>=0;i--){const b=SCN[i];if(b.keep)continue;if(b.x>=L-92&&b.x<L-34&&b.y>Y0-5&&b.y<Y1+5)SCN.splice(i,1)}
  for(let i=GRD.length-1;i>=0;i--){const g=GRD[i];if(g.x>=L-60&&g.x<L-34&&g.w<30)GRD.splice(i,1)}
  const PX0=L-120,PX1=L-35,cx2=L-70,cy2=MY,RO=24,RI=13;
@@ -287,6 +323,7 @@ if(z===2){/* 駅前ロータリー：人（背の高さ約12）に合わせた�
  bx(SX1-.4,cy2-16,0,.5,32,14,"#b3e5fc");bx(SX1-.6,cy2-14,15,.6,28,5,"#1565c0",2,0,1);bx(SX0+20,cy2-6,24,12,12,14,"#efebe9");bx(SX0+19.5,cy2-2,32,.4,4,4,"#ffffff");bx(SX0+19.4,cy2-1,33,.4,2,2,"#212121");
  for(let y=cy2-14;y<=cy2+14;y+=7)for(const x of[SX1+3,SX1+14])bx(x,y,0,.6,.6,15,"#90a4ae");bx(SX1,cy2-16,15,cx2-RO-SX1+2,32,1,"#cfd8dc");bx(SX1,cy2-16,16,cx2-RO-SX1+2,32,.3,"#1565c0");
  for(let y=Y0;y<Y1;y+=16){bx(PX1-1,y,0,.5,.5,14,"#757575");bx(PX1-2,y-.5,14,2.5,1.5,1.4,"#f9a825",2,0,1)}}
+if(z===2)SCN.slice(n0hs).forEach(b=>b.hs=1);
 if(z===3){/* 商店街の正面：お店の顔をにぎやかに（のれん・縦看板・ちょうちん・店先の品物）、裏にもう一列 */
  const fr=SCN.filter(b=>Math.abs(b.x-(L-50))<.01&&b.w===14&&b.h>=7&&b.t===2);
  fr.forEach(b=>{const f=L-36,y=b.y,d=b.d,c=pick(["#1a237e","#b71c1c","#004d40","#4e342e","#4a148c"]);
@@ -297,3 +334,6 @@ if(z===3){/* 商店街の正面：お店の顔をにぎやかに（のれん・�
   const h2=6+Math.floor(rn()*4);bx(L-64,y,0,13.6,d-.4,h2,pick(["#efebe9","#f3e5f5","#e8f5e9","#fff3e0","#e3f2fd"]),2,"#9fc3d9");bx(L-64.3,y-.3,h2,14.2,d+.2,.6,pick(["#8d6e63","#5d4037","#607d8b"]))});
  for(let y=Y0;y<Y1;y+=13){bx(L-37,y,9.5,.3,.3,2.5,"#5d4037");bx(L-37.5,y-.5,8.3,1.3,1.3,1.6,"#ff7043",2,0,1)}}
 }catch(e){try{console.error("areaScn+",e)}catch(_){}}return r}}
+
+/* ===== 家・お店・ビルを人の大きさに合わせて高くする（近くの景色。人に合わせて作った物はそのまま） ===== */
+{const _gsz=genScn;genScn=function(){const r=_gsz.apply(this,arguments);try{const z=typeof areaZ==="function"?areaZ():0,SC=z<=2?1.6:2.2;for(const b of SCN){if(b.hs||b.keep&&z===2&&b.z>=13&&b.z<20&&false)continue;if(b.hs)continue;b.z*=SC;b.h*=SC}}catch(e){}return r}}
