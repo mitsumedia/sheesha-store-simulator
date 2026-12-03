@@ -54,3 +54,18 @@ catch(e){cx.save();for(let i=0;i<n;i++){const sp=4+(i%4)*3,x=((i*97.3+T*sp)%(W+2
 const LLO={bad:0,last:0,fi:16};
 {const _ld2=liteDraw;liteDraw=function(now){const r=_ld2.apply(this,arguments);try{const raw=now-(LLO.last||now),dt=Math.min(200,raw);LLO.last=now;if(raw>0&&raw<400)LLO.fi+=(raw-LLO.fi)*.05;const sh=document.getElementById("sheet");
 if(R.lite&&!R.liteLo&&R.phase==="run"&&!(sh&&sh.classList.contains("open"))&&document.visibilityState==="visible"){if(LLO.fi>55)LLO.bad+=dt;else LLO.bad=Math.max(0,LLO.bad-dt*2);if(LLO.bad>8000){R.liteLo=1;try{fitCv()}catch(e){}}}}catch(e){}return r}}
+
+/* ===== 軽量化⑥：視点を回している間は、角度・ズームを少しずつ刻んで描く（刻みの中では絵や背景を使い回す）。止まったら正確な角度で描き直す ===== */
+const CAMQ={s:"",t:0};
+{const _dq=draw;draw=function(){const c=R.cam;if(!c||window.LOW_OFF)return _dq.apply(this,arguments);const n=performance.now(),sg=c.yaw+","+c.pit+","+c.zoom;if(sg!==CAMQ.s){CAMQ.s=sg;CAMQ.t=n}
+CAMQ.mv=n-CAMQ.t<250;if(!CAMQ.mv)return _dq.apply(this,arguments);const y=c.yaw,p=c.pit,z=c.zoom,st=.1;
+c.yaw=Math.round(y/st)*st;c.pit=Math.round(p/.06)*.06;if(z>0)c.zoom=Math.exp(Math.round(Math.log(z)/.06)*.06);
+try{return _dq.apply(this,arguments)}finally{c.yaw=y;c.pit=p;c.zoom=z}}}
+
+/* ===== 軽量化⑦：視点を回している間は、絵の描き直しを1コマ6枚までにする（間に合わない物は少し前の角度の絵で代用し、次のコマ以降で順に描き直す） ===== */
+const SPB={n:0,max:6},DLAST=new Map();
+function sprDefer(){if(!CAMQ.mv)return false;if(SPB.n>=SPB.max)return true;SPB.n++;return false}
+{const _dq2=draw;draw=function(){SPB.n=0;return _dq2.apply(this,arguments)}}
+{const _dsp=decSprite;decSprite=function(id,s,k,r){try{const lk=id+"|"+(r||0)+"|"+(s&&s.si);if(CAMQ.mv&&DLAST.has(lk)){const kk=CAMMV?kQ(k):k,ck=[kk.s.toFixed(3),kk.rx.toFixed(4),kk.ry.toFixed(4),kk.ux.toFixed(4),kk.uy.toFixed(4),kk.uz.toFixed(4),dpr].join(),hit=DSC.get(lk+"|"+ck);
+if(hit){DLAST.set(lk,hit);return hit}if(SPB.n>=SPB.max)return DLAST.get(lk);SPB.n++}
+const sp=_dsp.apply(this,arguments);if(sp){DLAST.set(lk,sp);if(DLAST.size>3000)DLAST.delete(DLAST.keys().next().value)}return sp}catch(e){return _dsp.apply(this,arguments)}}}
