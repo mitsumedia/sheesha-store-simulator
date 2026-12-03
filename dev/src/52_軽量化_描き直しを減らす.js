@@ -69,3 +69,13 @@ function sprDefer(){if(!CAMQ.mv)return false;if(SPB.n>=SPB.max)return true;SPB.n
 {const _dsp=decSprite;decSprite=function(id,s,k,r){try{const lk=id+"|"+(r||0)+"|"+(s&&s.si);if(CAMQ.mv&&DLAST.has(lk)){const kk=CAMMV?kQ(k):k,ck=[kk.s.toFixed(3),kk.rx.toFixed(4),kk.ry.toFixed(4),kk.ux.toFixed(4),kk.uy.toFixed(4),kk.uz.toFixed(4),dpr].join(),hit=DSC.get(lk+"|"+ck);
 if(hit){DLAST.set(lk,hit);return hit}if(SPB.n>=SPB.max)return DLAST.get(lk);SPB.n++}
 const sp=_dsp.apply(this,arguments);if(sp){DLAST.set(lk,sp);if(DLAST.size>3000)DLAST.delete(DLAST.keys().next().value)}return sp}catch(e){return _dsp.apply(this,arguments)}}}
+
+/* ===== 軽量化⑧：窓ガラス（模様・窓に貼った壁アイテムを含む）は、見た目が変わった時だけ描き直し、それ以外は描いた絵を貼るだけにする ===== */
+const GLC={c:null,g:null,k:""};
+{const _gld=glassDraw;glassDraw=function(k){if(R.ext||window.GLC_OFF||typeof document==="undefined"||!document.createElement)return _gld.apply(this,arguments);
+try{const L=(typeof LTN!=="undefined"&&LTN)||{},sl=typeof shutLv==="function"?shutLv():0;
+const key=[k.s,k.rx,k.ry,k.ux,k.uy,k.uz,k.ox,k.oy,cv.width,cv.height,dpr,glsCur(),G.gfc,R.pvS,R.pvG,(L.glow>.2)?1:0,Math.round((L.oa||0)*50),Math.round(sl*100),G.dv,(G.fl||[]).length,JSON.stringify(G.wall||[]),R.tab,R.tool].join("|");
+if(!GLC.c){GLC.c=document.createElement("canvas");GLC.g=GLC.c.getContext("2d")}const c=GLC.c,g=GLC.g;if(!g)return _gld.apply(this,arguments);
+if(key!==GLC.k){if(c.width!==cv.width||c.height!==cv.height){c.width=cv.width;c.height=cv.height}g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(dpr,0,0,dpr,0,0);
+const oc=cx;cx=g;try{_gld.apply(this,arguments)}finally{cx=oc}GLC.k=key}
+cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(c,0,0);cx.restore()}catch(e){GLC.k="";return _gld.apply(this,arguments)}}}

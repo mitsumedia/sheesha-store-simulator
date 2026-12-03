@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🛠 開発用：最初からやり直す</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 不思議な贈り物</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.230</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 不思議な贈り物</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.231</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -3683,7 +3683,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="1.0.230";
+const GVER="1.0.231";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -7838,6 +7838,16 @@ function sprDefer(){if(!CAMQ.mv)return false;if(SPB.n>=SPB.max)return true;SPB.n
 {const _dsp=decSprite;decSprite=function(id,s,k,r){try{const lk=id+"|"+(r||0)+"|"+(s&&s.si);if(CAMQ.mv&&DLAST.has(lk)){const kk=CAMMV?kQ(k):k,ck=[kk.s.toFixed(3),kk.rx.toFixed(4),kk.ry.toFixed(4),kk.ux.toFixed(4),kk.uy.toFixed(4),kk.uz.toFixed(4),dpr].join(),hit=DSC.get(lk+"|"+ck);
 if(hit){DLAST.set(lk,hit);return hit}if(SPB.n>=SPB.max)return DLAST.get(lk);SPB.n++}
 const sp=_dsp.apply(this,arguments);if(sp){DLAST.set(lk,sp);if(DLAST.size>3000)DLAST.delete(DLAST.keys().next().value)}return sp}catch(e){return _dsp.apply(this,arguments)}}}
+
+/* ===== 軽量化⑧：窓ガラス（模様・窓に貼った壁アイテムを含む）は、見た目が変わった時だけ描き直し、それ以外は描いた絵を貼るだけにする ===== */
+const GLC={c:null,g:null,k:""};
+{const _gld=glassDraw;glassDraw=function(k){if(R.ext||window.GLC_OFF||typeof document==="undefined"||!document.createElement)return _gld.apply(this,arguments);
+try{const L=(typeof LTN!=="undefined"&&LTN)||{},sl=typeof shutLv==="function"?shutLv():0;
+const key=[k.s,k.rx,k.ry,k.ux,k.uy,k.uz,k.ox,k.oy,cv.width,cv.height,dpr,glsCur(),G.gfc,R.pvS,R.pvG,(L.glow>.2)?1:0,Math.round((L.oa||0)*50),Math.round(sl*100),G.dv,(G.fl||[]).length,JSON.stringify(G.wall||[]),R.tab,R.tool].join("|");
+if(!GLC.c){GLC.c=document.createElement("canvas");GLC.g=GLC.c.getContext("2d")}const c=GLC.c,g=GLC.g;if(!g)return _gld.apply(this,arguments);
+if(key!==GLC.k){if(c.width!==cv.width||c.height!==cv.height){c.width=cv.width;c.height=cv.height}g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(dpr,0,0,dpr,0,0);
+const oc=cx;cx=g;try{_gld.apply(this,arguments)}finally{cx=oc}GLC.k=key}
+cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(c,0,0);cx.restore()}catch(e){GLC.k="";return _gld.apply(this,arguments)}}}
 </script></body></html>
 
 </body></html>
