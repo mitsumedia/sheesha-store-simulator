@@ -1,0 +1,69 @@
+/* ===== GL描画（試作）：店内の家具・置物・壁のブロックを、スマホのGPU（WebGL）でまとめて描く =====
+   管理者モードの「🧪 GL描画（試作）」で切り替え。うまく動かない端末では自動で今までの描き方に戻る。
+   人・吹き出し・煙・窓などは今までどおり。手前に人がいる所の描き直しも今までどおり */
+const GLR={cv:null,gl:null,v2:0,pr:null,loc:null,bufs:{},fail:0,ms:0};
+function glOn(){return !!(G&&G.glOn)&&!GLR.fail&&!window.GL_OFF}
+function glInit(){if(GLR.gl||GLR.fail)return GLR.gl;try{const c=document.createElement("canvas");const o={antialias:true,premultipliedAlpha:true,preserveDrawingBuffer:true,alpha:true,depth:true};
+let gl=c.getContext("webgl2",o),v2=1;if(!gl){gl=c.getContext("webgl",o)||c.getContext("experimental-webgl",o);v2=0;if(gl&&!gl.getExtension("OES_element_index_uint"))gl=null}
+if(!gl){GLR.fail=1;return null}
+const vs=`attribute vec3 p;attribute vec4 c;uniform vec4 A;uniform vec4 B;uniform vec4 C2;uniform vec4 D;varying vec4 vc;
+void main(){vec3 q=p-vec3(D.x,D.y,D.z);float sx=A.x+A.z*(q.x*B.x+q.y*B.y);float sy=A.y-A.z*(q.x*B.z+q.y*B.w+q.z*C2.w);float d=p.x*C2.x+p.y*C2.y+p.z*C2.z;
+gl_Position=vec4(sx/A.w*2.0-1.0,1.0-sy/D.w*2.0,clamp(1.0-2.0*(d-GZ.x)/GZ.y,-1.0,1.0),1.0);vc=c;}`.replace("uniform vec4 D;","uniform vec4 D;uniform vec2 GZ;");
+const fs=`precision mediump float;varying vec4 vc;void main(){gl_FragColor=vec4(vc.rgb*vc.a,vc.a);}`;
+const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(x);return x};
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.bindAttribLocation(pr,0,"p");gl.bindAttribLocation(pr,1,"c");gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw gl.getProgramInfoLog(pr);
+GLR.cv=c;GLR.gl=gl;GLR.v2=v2;GLR.pr=pr;GLR.loc={A:gl.getUniformLocation(pr,"A"),B:gl.getUniformLocation(pr,"B"),C2:gl.getUniformLocation(pr,"C2"),D:gl.getUniformLocation(pr,"D"),GZ:gl.getUniformLocation(pr,"GZ")};
+c.addEventListener("webglcontextlost",e=>{e.preventDefault();GLR.gl=null;GLR.bufs={};GLR.fail=0;try{SCNC.key="";BGK=""}catch(_){}},false);
+return gl}catch(e){GLR.fail=1;try{console.error("GL",e)}catch(_){}return null}}
+/* 色 → [r,g,b,a]（0〜255） */
+const GLCOL={};
+function glRGBA(c){let r=GLCOL[c];if(r)return r;let a=[200,200,200,255];try{const h=hx6(c);if(typeof h==="string"&&h[0]==="#"){const n=parseInt(h.slice(1,7),16);a=[n>>16&255,n>>8&255,n&255,h.length>=9?parseInt(h.slice(7,9),16):255]}
+else if(typeof h==="string"&&/^rgba?\(/.test(h)){const m=h.match(/[\d.]+/g).map(Number);a=[m[0],m[1],m[2],m.length>3?Math.round(m[3]*255):255]}}catch(e){}return GLCOL[c]=a}
+/* ブロックの一覧 → 面のデータ（隣に隠れた面は作らない）。上の面は明るさ1、x向きの面は0.62、y向きの面は0.82（今の描き方と同じ） */
+function glGeom(L){fcMask(L);let nf=0;for(const v of L){const m=v.m|0;nf+=5-((m&1?1:0)+(m&2?1:0)+(m&4?1:0)+(m&8?1:0)+(m&16?1:0))}
+const P=new Float32Array(nf*12),Cc=new Uint8Array(nf*16),I=new Uint32Array(nf*6);let f=0,dmin=1e9,dmax=-1e9;
+const face=(x0,y0,z0,ax,ay,az,bx,by,bz,rgb,sh)=>{const pi=f*12;P[pi]=x0;P[pi+1]=y0;P[pi+2]=z0;P[pi+3]=x0+ax;P[pi+4]=y0+ay;P[pi+5]=z0+az;P[pi+6]=x0+ax+bx;P[pi+7]=y0+ay+by;P[pi+8]=z0+az+bz;P[pi+9]=x0+bx;P[pi+10]=y0+by;P[pi+11]=z0+bz;
+const ci=f*16,r=rgb[0]*sh|0,g=rgb[1]*sh|0,b=rgb[2]*sh|0;for(let q=0;q<4;q++){Cc[ci+q*4]=r;Cc[ci+q*4+1]=g;Cc[ci+q*4+2]=b;Cc[ci+q*4+3]=rgb[3]}
+const ii=f*6,o=f*4;I[ii]=o;I[ii+1]=o+1;I[ii+2]=o+2;I[ii+3]=o;I[ii+4]=o+2;I[ii+5]=o+3;f++};
+for(const v of L){const s=v[5]||1,x=v[0],y=v[1],z=v[2],m=v.m|0,rgb=glRGBA(v[3]);
+if(!(m&16))face(x,y,z+s,s,0,0,0,s,0,rgb,1);if(!(m&1))face(x+s,y,z,0,s,0,0,0,s,rgb,.62);if(!(m&2))face(x,y,z,0,s,0,0,0,s,rgb,.62);if(!(m&4))face(x,y+s,z,s,0,0,0,0,s,rgb,.82);if(!(m&8))face(x,y,z,s,0,0,0,0,s,rgb,.82)}
+return{P,C:Cc,I,n:f*6}}
+function glUpload(name,L0){const gl=GLR.gl,L=L0.map(v=>[v[0],v[1],v[2],v[3],v[4],v[5]||1]);let b=GLR.bufs[name];if(!b){b={p:gl.createBuffer(),c:gl.createBuffer(),i:gl.createBuffer(),n:0};GLR.bufs[name]=b}
+const op=L.filter(v=>glRGBA(v[3])[3]>=250),tr=L.filter(v=>glRGBA(v[3])[3]<250);const a=glGeom(op),t=glGeom(tr);
+const P=new Float32Array(a.P.length+t.P.length);P.set(a.P);P.set(t.P,a.P.length);const C=new Uint8Array(a.C.length+t.C.length);C.set(a.C);C.set(t.C,a.C.length);
+const I=new Uint32Array(a.I.length+t.I.length);I.set(a.I);const off=a.P.length/3;for(let q=0;q<t.I.length;q++)I[a.I.length+q]=t.I[q]+off;
+gl.bindBuffer(gl.ARRAY_BUFFER,b.p);gl.bufferData(gl.ARRAY_BUFFER,P,gl.STATIC_DRAW);gl.bindBuffer(gl.ARRAY_BUFFER,b.c);gl.bufferData(gl.ARRAY_BUFFER,C,gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.i);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,I,gl.STATIC_DRAW);
+b.n=a.n;b.nt=t.n;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,z0=1e9,z1=-1e9;for(let q=0;q<P.length;q+=3){const x=P[q],y=P[q+1],z=P[q+2];if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;if(z<z0)z0=z;if(z>z1)z1=z}b.bb=[x0,x1,y0,y1,z0,z1];return b}
+/* 描いて、2Dの絵（g）に貼る */
+function glDraw(name,k,g){const gl=GLR.gl,b=GLR.bufs[name];if(!gl||!b||!(b.n+b.nt))return;const c=GLR.cv;if(c.width!==cv.width||c.height!==cv.height){c.width=cv.width;c.height=cv.height}
+gl.viewport(0,0,c.width,c.height);gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(GLR.pr);
+const L=GLR.loc,bb=b.bb;let dmin=1e9,dmax=-1e9;for(const x of[bb[0],bb[1]])for(const y of[bb[2],bb[3]])for(const z of[bb[4],bb[5]]){const d=x*k.cx+y*k.cy+z*k.cz;if(d<dmin)dmin=d;if(d>dmax)dmax=d}
+gl.uniform4f(L.A,k.ox,k.oy,k.s,W);gl.uniform4f(L.B,k.rx,k.ry,k.ux,k.uy);gl.uniform4f(L.C2,k.cx,k.cy,k.cz,k.uz);gl.uniform4f(L.D,TX,TY,TZ,CH);gl.uniform2f(L.GZ,dmin-1,dmax-dmin+2);
+gl.bindBuffer(gl.ARRAY_BUFFER,b.p);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,b.c);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,4,gl.UNSIGNED_BYTE,true,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.i);
+gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);gl.depthMask(true);if(b.n)gl.drawElements(gl.TRIANGLES,b.n,gl.UNSIGNED_INT,0);
+if(b.nt){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.drawElements(gl.TRIANGLES,b.nt,gl.UNSIGNED_INT,b.n*4);gl.depthMask(true);gl.disable(gl.BLEND)}
+g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(c,0,0);g.restore()}
+/* 店内の絵（家具・置物）をGLで作る。重なり判定用の一覧（items・tiles）は今までどおり作る */
+function glScnBuild(k){const t0=performance.now();const A=statFG(k);let ds="";const D=G.decor||[];for(const d of D)ds+=d.id+","+d.tx+","+d.ty+","+(d.r||0)+";";
+const gk=R.stV+"|"+ds+"|"+(R.ext?1:0)+"|"+A.length;if(GLR.sk!==gk){const L=A.map(o=>o.v);D.forEach(dd=>{const ox=dd.tx*6,oy=dd.ty*6,sl=decVox(dd.id,dd.r);if(sl)sl.forEach(s2=>s2.v.forEach(v=>L.push([v[0]+ox,v[1]+oy,v[2],v[3],undefined,v[5]||.5])))});glUpload("scn",L);GLR.sk=gk}
+const items=A.map(o=>{const v=o.v,s2=v[5]||1;return{v,d:o.d,bb:wbb(v[0],v[0]+s2,v[1],v[1]+s2,v[2],v[2]+s2,k)}});
+D.forEach(dd=>{const ox=dd.tx*6,oy=dd.ty*6,sl=decVox(dd.id,dd.r);if(!sl)return;sl.forEach(s2=>{const d=(ox+s2.cx)*k.cx+(oy+s2.cy)*k.cy+(s2.si+.5)*k.cz,b=s2.bb,bb=b?wbb(ox+b[0],ox+b[1],oy+b[2],oy+b[3],b[4],b[5],k):[0,0,W,CH];
+items.push({v:{fn:k2=>{const sp2=decSprite(dd.id,s2,k2,dd.r);if(!sp2){s2.v.map(v=>[v[0]+ox,v[1]+oy,v[2],v[3],undefined,.5]).map(v=>({v,d:dep(v,k2)})).sort((p,q)=>p.d-q.d).forEach(o=>dv(o.v,k2));return}const P0=P3(ox,oy,0,k2);cx.drawImage(sp2.c,P0[0]-sp2.ax,P0[1]-sp2.ay,sp2.w,sp2.h)}},d,bb})})});
+items.sort((p,q)=>p.d-q.d);
+if(!SCNC.c)SCNC.c=document.createElement("canvas");const c=SCNC.c;if(c.width!==cv.width||c.height!==cv.height){c.width=cv.width;c.height=cv.height}const g=c.getContext("2d");g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);
+glDraw("scn",k,g);
+const T=SCNC.T,gw=Math.ceil(W/T),gh=Math.ceil(CH/T),tiles=Array.from({length:gw*gh},()=>[]);
+items.forEach((o,i)=>{const b=o.bb,x0=Math.max(0,Math.floor(b[0]/T)),y0=Math.max(0,Math.floor(b[1]/T)),x1=Math.min(gw-1,Math.floor(b[2]/T)),y1=Math.min(gh-1,Math.floor(b[3]/T));for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)tiles[y*gw+x].push(i)});
+SCNC.items=items;SCNC.tiles=tiles;SCNC.gw=gw;SCNC.gh=gh;SCNC.n++;GLR.ms=performance.now()-t0}
+{const _sb=scnBuild;scnBuild=function(k){if(glOn()&&glInit()){try{return glScnBuild(k)}catch(e){GLR.fail=1;try{console.error("GL",e)}catch(_){}}}return _sb.apply(this,arguments)}}
+/* 背景の壁もGLで（床・街並み・壁アイテムは今までどおり） */
+{const _bgd=bgDraw;bgDraw=function(k){if(!(glOn()&&glInit()))return _bgd.apply(this,arguments);try{
+const fo=FLC[R.pvF!=null?R.pvF:(G.fcl||0)]||FLC[0],fc=fo.c;drawScn(k);FLT.forEach(([tx,ty])=>{const x=tx*6,y=ty*6;if(fo.pt&&flTile(fo.pt,tx,ty,k))return;poly([P3(x,y,0,k),P3(x+6,y,0,k),P3(x+6,y+6,0,k),P3(x,y+6,0,k)],(tx+ty)%2?fc[0]:fc[1])});try{dirtDraw(k)}catch(e){}
+const WL=statList(k).filter(o=>o.v[4]&&(!R.ext||wallVis0(o.v[4],k))).map(o=>o.v),wk=R.stV+"|"+WL.length+"|"+(WL[0]?WL[0][4]:"")+"|"+(WL[WL.length-1]?WL[WL.length-1][4]:"")+"|"+R.ext+"|"+(k.cx>0)+(k.cy>0);
+if(GLR.wk!==wk){glUpload("wall",WL);GLR.wk=wk}glDraw("wall",k,cx);if(typeof wallImgs==="function")wallImgs(k)}catch(e){GLR.fail=1;try{console.error("GL",e)}catch(_){}return _bgd.apply(this,arguments)}}}
+/* 管理者モードの切り替えボタン */
+{const _ap2=admPanel;admPanel=function(){const r=_ap2.apply(this,arguments);const d=$("#adm");if(!d)return r;
+const put=()=>{if(d.querySelector("[data-adgl]"))return;const call=d.querySelector('[data-ad="call"]');if(!call)return;const b=document.createElement("button");b.dataset.adgl="1";const on=glOn();
+b.style.cssText="display:block;width:100%;margin:0 0 8px;padding:9px 10px;border-radius:10px;font-weight:700;font-size:14px;border:1.5px solid #2b6cb0;"+(on?"background:#e6f0ff;color:#1a365d":"background:#fff;color:#1a365d");
+b.textContent=(on?"✅ ":"")+"🧪 GL描画（試作）"+(GLR.fail?"：この端末では使えません":on?"：ON":"：OFF");call.after(b)};put();
+d.addEventListener("click",e=>{const b=e.target.closest("[data-adgl]");if(b){e.stopPropagation();if(GLR.fail){try{toast("この端末ではGL描画が使えません")}catch(_){}return}G.glOn=G.glOn?0:1;save();SCNC.key="";BGK="";try{SCP.length=0;BGP.length=0}catch(_){}b.remove();put();return}setTimeout(put,0)},true);return r}}
