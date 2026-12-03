@@ -28,17 +28,14 @@ const IDLD={t:0,inp:0};
 if(sh&&sh.classList.contains("open")){if(now-IDLD.t<500)return;IDLD.t=now;return _ld.apply(this,arguments)}
 if(R.phase!=="run"&&!CAMMV&&now-IDLD.inp>2000&&now-IDLD.t<31)return;IDLD.t=now}catch(e){}return _ld.apply(this,arguments)}}
 
-/* ===== 管理画面：重さメーター（コマ数・描く時間・塗った回数・絵の保存量）を画面に出す ===== */
+/* ===== 重さメーター（コマ数・描く時間・塗った回数・絵の保存量）を全員の画面の左下に出す ===== */
 const PFM={on:0,fills:0,fr:0,ms:0,t0:0,el:null,iv:0};
 {const P=CanvasRenderingContext2D.prototype,of=P.fill,od=P.drawImage;P.fill=function(){if(PFM.on)PFM.fills++;return of.apply(this,arguments)};P.drawImage=function(){if(PFM.on)PFM.imgs=(PFM.imgs||0)+1;return od.apply(this,arguments)}}
 {const _dr=draw;draw=function(){if(!PFM.on)return _dr.apply(this,arguments);const a=performance.now();try{return _dr.apply(this,arguments)}finally{PFM.ms+=performance.now()-a;PFM.fr++}}}
-function pfmShow(){if(PFM.el)PFM.el.remove();PFM.el=null;clearInterval(PFM.iv);PFM.on=G.admPerf?1:0;if(!PFM.on)return;
+function pfmShow(){if(PFM.el)PFM.el.remove();PFM.el=null;clearInterval(PFM.iv);PFM.on=1;
 const e=document.createElement("div");e.id="pfm";e.style.cssText="position:fixed;left:6px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);z-index:95;background:rgba(0,0,0,.72);color:#9ef59e;font:11px/1.45 monospace;padding:5px 8px;border-radius:8px;pointer-events:none;white-space:pre";document.body.appendChild(e);PFM.el=e;
 PFM.t0=performance.now();PFM.fills=0;PFM.imgs=0;PFM.fr=0;PFM.ms=0;
 PFM.iv=setInterval(()=>{const n=performance.now(),s=(n-PFM.t0)/1000,f=PFM.fr||1;let mb=0;try{mb=(typeof DSCB!=="undefined"?DSCB.b||DSCB:0)/1048576}catch(_){}
 e.textContent=`コマ数   ${(PFM.fr/s).toFixed(0)} /秒\n描く時間 ${(PFM.ms/f).toFixed(1)} ms\n塗り     ${Math.round(PFM.fills/f)} /コマ\n絵を貼る ${Math.round((PFM.imgs||0)/f)} /コマ\n絵の保存 ${DSC.size}枚 ${isFinite(mb)?mb.toFixed(0):"?"}MB\n解像度   ${dpr}倍 ${R.lite?"軽量ON":""}`;
 PFM.t0=n;PFM.fills=0;PFM.imgs=0;PFM.fr=0;PFM.ms=0},1000)}
-{const _ap=admPanel;admPanel=function(){const r=_ap.apply(this,arguments);const d=$("#adm");if(!d)return r;
-const put=()=>{if(d.querySelector("[data-adpf]"))return;const call=d.querySelector('[data-ad="call"]');if(!call)return;const b=document.createElement("button");b.dataset.adpf="1";b.style.cssText="display:block;width:100%;margin:0 0 8px;padding:9px 10px;border-radius:10px;font-weight:700;font-size:14px;border:1.5px solid #2f855a;"+(G.admPerf?"background:#e6fff0;color:#22543d":"background:#fff;color:#22543d");b.textContent=(G.admPerf?"✅ ":"")+"📊 重さメーター（画面の左下に表示）";call.after(b)};put();
-d.addEventListener("click",e=>{const b=e.target.closest("[data-adpf]");if(b){e.stopPropagation();G.admPerf=G.admPerf?0:1;save();b.remove();put();pfmShow();return}setTimeout(put,0)},true);return r}}
-setTimeout(()=>{try{if(G&&G.admPerf)pfmShow()}catch(e){}},1500);
+setTimeout(()=>{try{pfmShow()}catch(e){}},1500);
