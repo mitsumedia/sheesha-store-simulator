@@ -79,3 +79,16 @@ if(!GLC.c){GLC.c=document.createElement("canvas");GLC.g=GLC.c.getContext("2d")}c
 if(key!==GLC.k){if(c.width!==cv.width||c.height!==cv.height){c.width=cv.width;c.height=cv.height}g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(dpr,0,0,dpr,0,0);
 const oc=cx;cx=g;try{_gld.apply(this,arguments)}finally{cx=oc}GLC.k=key}
 cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(c,0,0);cx.restore()}catch(e){GLC.k="";return _gld.apply(this,arguments)}}}
+
+/* ===== 軽量化⑨：隣のブロックに隠れて絶対に見えない面は塗らない（全部のブロック描画に効く） =====
+   同じ大きさ・同じ種類（壁の向きの印）のブロックがぴったり隣にある面だけを省く。半透明の色の隣は省かない */
+function fcOpq(c){return typeof c==="string"&&c.length===7&&c[0]==="#"}
+function fcMask(L){if(!L||L._fm===L.length)return L;try{const K=(x,y,z,s,t)=>Math.round(x*8)+","+Math.round(y*8)+","+Math.round(z*8)+","+s+","+(t||0),S=new Set();
+for(const v of L)if(v&&fcOpq(v[3]))S.add(K(v[0],v[1],v[2],v[5]||1,v[4]));
+for(const v of L){if(!v)continue;const s=v[5]||1,t=v[4],x=v[0],y=v[1],z=v[2];let m=0;
+if(S.has(K(x+s,y,z,s,t)))m|=1;if(S.has(K(x-s,y,z,s,t)))m|=2;if(S.has(K(x,y+s,z,s,t)))m|=4;if(S.has(K(x,y-s,z,s,t)))m|=8;if(S.has(K(x,y,z+s,s,t)))m|=16;v.m=m}
+L._fm=L.length}catch(e){}return L}
+{const _sl=statList;statList=function(k){if(R.stat&&R.stat._fm!==R.stat.length)fcMask(R.stat);return _sl.apply(this,arguments)}}
+{const _dsp2=decSprite;decSprite=function(id,s,k,r){if(s&&s.v&&s.v._fm!==s.v.length)fcMask(s.v);return _dsp2.apply(this,arguments)}}
+{const _spp=sprPush;sprPush=function(pc,a,pos){if(pc&&pc.l&&pc.l._fm!==pc.l.length)fcMask(pc.l);return _spp.apply(this,arguments)}}
+try{if(typeof HKV!=="undefined")Object.values(HKV).forEach(l=>{if(Array.isArray(l))fcMask(l)})}catch(e){}

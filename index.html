@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🛠 開発用：最初からやり直す</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 不思議な贈り物</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.231</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 不思議な贈り物</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.232</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -1913,13 +1913,13 @@ if(!c.pump&&(isGl(c.acc))){if(p.st==="sit")GLS.push(glFxS(s,c.acc,c.accC||"#3333
 if(p.st==="sit"){const hd=hdOf(p),md=actMode(p,hd),key=s.id+"|"+hd+"|"+(md?md.k+md.mir:"")+"|"+[c.hs,c.acc,c.hair,c.skin,c.shirt,c.accC,c.i,c.eye,c.top,c.bot,c.pants,c.pump].join();if(!p._pc||p._pc.k!==key){const t=[];pv(t,s.px,s.Y0,s.f,c,1,0,hd,md?md.nh:0);seatPose(t,s,c);const ab=md?actBuild(t,p,md):null;p._pc={k:key,l:cullS(t),ab}}actDraw(p,1);sprPush(p._pc,a,[s.px+2,s.Y0+3,4.5])}
 else{const d=p.dir||0,o=d%2,fw=o?3:4,fd=o?4:3;if(!walkSpr(a,c,d,p.x-fw/2,p.y-fd/2))pv(a,p.x-fw/2,p.y-fd/2,1,c,0,d)}});
 bbFill(a);if(typeof catPush==="function")catPush(a);return a}
-function dv(v,k){const s=v[5]||1,x=v[0],y=v[1],z=v[2],c=v[3],ox=k.ox+k.s*((x-TX)*k.rx+(y-TY)*k.ry),oy=k.oy-k.s*((x-TX)*k.ux+(y-TY)*k.uy+(z-TZ)*k.uz),exx=k.exx*s,exy=k.exy*s,eyx=k.eyx*s,eyy=k.eyy*s,ezy=k.ezy*s;
-const i=k.cx>0?1:0,j=k.cy>0?1:0,ax=ox+i*exx,ay=oy+i*exy;
-cx.fillStyle=col(c,.62);cx.beginPath();cx.moveTo(ax,ay);cx.lineTo(ax+eyx,ay+eyy);cx.lineTo(ax+eyx,ay+eyy+ezy);cx.lineTo(ax,ay+ezy);cx.fill();
+let FMOFF=0;function dv(v,k){const s=v[5]||1,x=v[0],y=v[1],z=v[2],c=v[3];let ox=k.ox+k.s*((x-TX)*k.rx+(y-TY)*k.ry),oy=k.oy-k.s*((x-TX)*k.ux+(y-TY)*k.uy+(z-TZ)*k.uz),exx=k.exx*s,exy=k.exy*s,eyx=k.eyx*s,eyy=k.eyy*s,ezy=k.ezy*s;
+const fm=FMOFF?0:v.m|0;if(fm){const g=1+.7/Math.max(2,k.s*s),h=(1-g)/2;ox+=h*(exx+eyx);oy+=h*(exy+eyy+ezy);exx*=g;exy*=g;eyx*=g;eyy*=g;ezy*=g}const i=k.cx>0?1:0,j=k.cy>0?1:0,ax=ox+i*exx,ay=oy+i*exy;
+if(!(fm&(i?1:2))){cx.fillStyle=col(c,.62);cx.beginPath();cx.moveTo(ax,ay);cx.lineTo(ax+eyx,ay+eyy);cx.lineTo(ax+eyx,ay+eyy+ezy);cx.lineTo(ax,ay+ezy);cx.fill()}
 const bx=ox+j*eyx,by=oy+j*eyy;
-cx.fillStyle=col(c,.82);cx.beginPath();cx.moveTo(bx,by);cx.lineTo(bx+exx,by+exy);cx.lineTo(bx+exx,by+exy+ezy);cx.lineTo(bx,by+ezy);cx.fill();
+if(!(fm&(j?4:8))){cx.fillStyle=col(c,.82);cx.beginPath();cx.moveTo(bx,by);cx.lineTo(bx+exx,by+exy);cx.lineTo(bx+exx,by+exy+ezy);cx.lineTo(bx,by+ezy);cx.fill()}
 const tx=ox,ty=oy+ezy;
-cx.fillStyle=col(c,1);cx.beginPath();cx.moveTo(tx,ty);cx.lineTo(tx+exx,ty+exy);cx.lineTo(tx+exx+eyx,ty+exy+eyy);cx.lineTo(tx+eyx,ty+eyy);cx.fill()}
+if(fm&16)return;cx.fillStyle=col(c,1);cx.beginPath();cx.moveTo(tx,ty);cx.lineTo(tx+exx,ty+exy);cx.lineTo(tx+exx+eyx,ty+exy+eyy);cx.lineTo(tx+eyx,ty+eyy);cx.fill()}
 function wrap(t,w){const o=[];let l="";for(const ch of t){if(cx.measureText(l+ch).width>w){o.push(l);l=ch}else l+=ch}o.push(l);return o}
 function poly(p,c){cx.fillStyle=c;cx.beginPath();cx.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++)cx.lineTo(p[i][0],p[i][1]);cx.closePath();cx.fill()}
 /* 背景（外の景色・床・奥の壁とポスター）はカメラと時間帯が変わった時だけ描き直す */
@@ -3683,7 +3683,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="1.0.231";
+const GVER="1.0.232";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -7848,6 +7848,19 @@ if(!GLC.c){GLC.c=document.createElement("canvas");GLC.g=GLC.c.getContext("2d")}c
 if(key!==GLC.k){if(c.width!==cv.width||c.height!==cv.height){c.width=cv.width;c.height=cv.height}g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(dpr,0,0,dpr,0,0);
 const oc=cx;cx=g;try{_gld.apply(this,arguments)}finally{cx=oc}GLC.k=key}
 cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(c,0,0);cx.restore()}catch(e){GLC.k="";return _gld.apply(this,arguments)}}}
+
+/* ===== 軽量化⑨：隣のブロックに隠れて絶対に見えない面は塗らない（全部のブロック描画に効く） =====
+   同じ大きさ・同じ種類（壁の向きの印）のブロックがぴったり隣にある面だけを省く。半透明の色の隣は省かない */
+function fcOpq(c){return typeof c==="string"&&c.length===7&&c[0]==="#"}
+function fcMask(L){if(!L||L._fm===L.length)return L;try{const K=(x,y,z,s,t)=>Math.round(x*8)+","+Math.round(y*8)+","+Math.round(z*8)+","+s+","+(t||0),S=new Set();
+for(const v of L)if(v&&fcOpq(v[3]))S.add(K(v[0],v[1],v[2],v[5]||1,v[4]));
+for(const v of L){if(!v)continue;const s=v[5]||1,t=v[4],x=v[0],y=v[1],z=v[2];let m=0;
+if(S.has(K(x+s,y,z,s,t)))m|=1;if(S.has(K(x-s,y,z,s,t)))m|=2;if(S.has(K(x,y+s,z,s,t)))m|=4;if(S.has(K(x,y-s,z,s,t)))m|=8;if(S.has(K(x,y,z+s,s,t)))m|=16;v.m=m}
+L._fm=L.length}catch(e){}return L}
+{const _sl=statList;statList=function(k){if(R.stat&&R.stat._fm!==R.stat.length)fcMask(R.stat);return _sl.apply(this,arguments)}}
+{const _dsp2=decSprite;decSprite=function(id,s,k,r){if(s&&s.v&&s.v._fm!==s.v.length)fcMask(s.v);return _dsp2.apply(this,arguments)}}
+{const _spp=sprPush;sprPush=function(pc,a,pos){if(pc&&pc.l&&pc.l._fm!==pc.l.length)fcMask(pc.l);return _spp.apply(this,arguments)}}
+try{if(typeof HKV!=="undefined")Object.values(HKV).forEach(l=>{if(Array.isArray(l))fcMask(l)})}catch(e){}
 </script></body></html>
 
 </body></html>

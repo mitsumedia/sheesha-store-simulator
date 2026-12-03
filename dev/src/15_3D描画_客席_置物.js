@@ -182,13 +182,13 @@ if(!c.pump&&(isGl(c.acc))){if(p.st==="sit")GLS.push(glFxS(s,c.acc,c.accC||"#3333
 if(p.st==="sit"){const hd=hdOf(p),md=actMode(p,hd),key=s.id+"|"+hd+"|"+(md?md.k+md.mir:"")+"|"+[c.hs,c.acc,c.hair,c.skin,c.shirt,c.accC,c.i,c.eye,c.top,c.bot,c.pants,c.pump].join();if(!p._pc||p._pc.k!==key){const t=[];pv(t,s.px,s.Y0,s.f,c,1,0,hd,md?md.nh:0);seatPose(t,s,c);const ab=md?actBuild(t,p,md):null;p._pc={k:key,l:cullS(t),ab}}actDraw(p,1);sprPush(p._pc,a,[s.px+2,s.Y0+3,4.5])}
 else{const d=p.dir||0,o=d%2,fw=o?3:4,fd=o?4:3;if(!walkSpr(a,c,d,p.x-fw/2,p.y-fd/2))pv(a,p.x-fw/2,p.y-fd/2,1,c,0,d)}});
 bbFill(a);if(typeof catPush==="function")catPush(a);return a}
-function dv(v,k){const s=v[5]||1,x=v[0],y=v[1],z=v[2],c=v[3],ox=k.ox+k.s*((x-TX)*k.rx+(y-TY)*k.ry),oy=k.oy-k.s*((x-TX)*k.ux+(y-TY)*k.uy+(z-TZ)*k.uz),exx=k.exx*s,exy=k.exy*s,eyx=k.eyx*s,eyy=k.eyy*s,ezy=k.ezy*s;
-const i=k.cx>0?1:0,j=k.cy>0?1:0,ax=ox+i*exx,ay=oy+i*exy;
-cx.fillStyle=col(c,.62);cx.beginPath();cx.moveTo(ax,ay);cx.lineTo(ax+eyx,ay+eyy);cx.lineTo(ax+eyx,ay+eyy+ezy);cx.lineTo(ax,ay+ezy);cx.fill();
+let FMOFF=0;function dv(v,k){const s=v[5]||1,x=v[0],y=v[1],z=v[2],c=v[3];let ox=k.ox+k.s*((x-TX)*k.rx+(y-TY)*k.ry),oy=k.oy-k.s*((x-TX)*k.ux+(y-TY)*k.uy+(z-TZ)*k.uz),exx=k.exx*s,exy=k.exy*s,eyx=k.eyx*s,eyy=k.eyy*s,ezy=k.ezy*s;
+const fm=FMOFF?0:v.m|0;if(fm){const g=1+.7/Math.max(2,k.s*s),h=(1-g)/2;ox+=h*(exx+eyx);oy+=h*(exy+eyy+ezy);exx*=g;exy*=g;eyx*=g;eyy*=g;ezy*=g}const i=k.cx>0?1:0,j=k.cy>0?1:0,ax=ox+i*exx,ay=oy+i*exy;
+if(!(fm&(i?1:2))){cx.fillStyle=col(c,.62);cx.beginPath();cx.moveTo(ax,ay);cx.lineTo(ax+eyx,ay+eyy);cx.lineTo(ax+eyx,ay+eyy+ezy);cx.lineTo(ax,ay+ezy);cx.fill()}
 const bx=ox+j*eyx,by=oy+j*eyy;
-cx.fillStyle=col(c,.82);cx.beginPath();cx.moveTo(bx,by);cx.lineTo(bx+exx,by+exy);cx.lineTo(bx+exx,by+exy+ezy);cx.lineTo(bx,by+ezy);cx.fill();
+if(!(fm&(j?4:8))){cx.fillStyle=col(c,.82);cx.beginPath();cx.moveTo(bx,by);cx.lineTo(bx+exx,by+exy);cx.lineTo(bx+exx,by+exy+ezy);cx.lineTo(bx,by+ezy);cx.fill()}
 const tx=ox,ty=oy+ezy;
-cx.fillStyle=col(c,1);cx.beginPath();cx.moveTo(tx,ty);cx.lineTo(tx+exx,ty+exy);cx.lineTo(tx+exx+eyx,ty+exy+eyy);cx.lineTo(tx+eyx,ty+eyy);cx.fill()}
+if(fm&16)return;cx.fillStyle=col(c,1);cx.beginPath();cx.moveTo(tx,ty);cx.lineTo(tx+exx,ty+exy);cx.lineTo(tx+exx+eyx,ty+exy+eyy);cx.lineTo(tx+eyx,ty+eyy);cx.fill()}
 function wrap(t,w){const o=[];let l="";for(const ch of t){if(cx.measureText(l+ch).width>w){o.push(l);l=ch}else l+=ch}o.push(l);return o}
 function poly(p,c){cx.fillStyle=c;cx.beginPath();cx.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++)cx.lineTo(p[i][0],p[i][1]);cx.closePath();cx.fill()}
 /* 背景（外の景色・床・奥の壁とポスター）はカメラと時間帯が変わった時だけ描き直す */
