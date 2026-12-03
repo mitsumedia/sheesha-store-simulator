@@ -99,6 +99,7 @@ for(const pass of[0,1]){if(pass){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_
 for(const q of list){const b=q.b;if(!b||!b.p)continue;const n=pass?b.nt:b.n;if(!n)continue;gl.uniform4f(Lc.O,q.o[0],q.o[1],q.o[2],q.s);glBind(b);gl.drawElements(gl.TRIANGLES,n,gl.UNSIGNED_INT,pass?b.n*4:0)}}
 gl.depthMask(true);gl.disable(gl.BLEND);
 cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(c,0,0);cx.restore();
+try{glVecDraw(k)}catch(e){}
 rest.map(g=>({g,d:g.pos[0]*k.cx+g.pos[1]*k.cy+g.pos[2]*k.cz})).sort((p,q)=>p.d-q.d).forEach(o=>{try{o.g.fn(k)}catch(e){}});
 /* 使われなくなった人の形のデータを片づける */
 if(GLD.frame%240===0){for(const[L,b]of GLD.cache){if(GLD.frame-(b.u||0)>480){try{gl.deleteBuffer(b.p);gl.deleteBuffer(b.c);gl.deleteBuffer(b.i)}catch(e){}GLD.cache.delete(L)}}}}
@@ -108,3 +109,7 @@ if(GLD.frame%240===0){for(const[L,b]of GLD.cache){if(GLD.frame-(b.u||0)>480){try
 {const _mcg=mvCard;mvCard=function(){_mcg.apply(this,arguments);const c=$("#mvcard");if(!c||$("#gltg"))return;const on=glOn(),ng=GLR.fail;
 c.insertAdjacentHTML("beforeend",`<div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px"><div style="flex:1">🎮 GL描画<span style="color:var(--mut)">（${ng?"この端末では使えません":"スマホのGPUで描いて、なめらか・軽くします。表示がおかしい時はOFFに"}）</span></div><button id="gltg" class="${on?"on":""}" style="flex:none"${ng?" disabled":""}>${on?"ON":"OFF"}</button></div>`)}}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#gltg")){e.stopPropagation();if(GLR.fail)return;G.glOff=glOn()?1:0;save();try{SCNC.key="";BGK="";SCP.length=0;BGP.length=0}catch(_){}const t=$("#gltg");if(t&&t.parentNode)t.parentNode.remove();mvCard();try{toast(G.glOff?"GL描画をOFFにしました":"GL描画をONにしました")}catch(_){}}},true);
+
+/* GLの時も、線で描く飾り（ネオンのヤシの木の葉）は上から描く */
+function glVecDraw(k){if(typeof SVEC==="undefined")return;const D=G.decor||[];for(const dd of D){if(!SVEC[dd.id])continue;const x=DEC.find(q=>q.id===dd.id);if(!x)continue;const ox=dd.tx*6,oy=dd.ty*6;
+sVecDraw(cx,sVecPts(x,(dd.r||0)&3),q=>P3(ox+q[0],oy+q[1],q[2],k),k.s,k)}}
