@@ -32,13 +32,13 @@ if(R.phase!=="run"&&!CAMMV&&now-IDLD.inp>2000&&now-IDLD.t<31)return;IDLD.t=now}c
 const PFM={on:0,fills:0,fr:0,ms:0,t0:0,el:null,iv:0};
 {const P=CanvasRenderingContext2D.prototype,of=P.fill,od=P.drawImage;P.fill=function(){if(PFM.on)PFM.fills++;return of.apply(this,arguments)};P.drawImage=function(){if(PFM.on)PFM.imgs=(PFM.imgs||0)+1;return od.apply(this,arguments)}}
 {const _dr=draw;draw=function(){if(!PFM.on)return _dr.apply(this,arguments);const a=performance.now();try{return _dr.apply(this,arguments)}finally{PFM.ms+=performance.now()-a;PFM.fr++}}}
-function pfmShow(){if(PFM.el)PFM.el.remove();PFM.el=null;clearInterval(PFM.iv);PFM.on=1;
+function pfmShow(){if(PFM.el)PFM.el.remove();PFM.el=null;clearInterval(PFM.iv);PFM.on=G&&G.admPerf?1:0;if(!PFM.on)return;
 const e=document.createElement("div");e.id="pfm";e.style.cssText="position:fixed;left:6px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);z-index:95;background:rgba(0,0,0,.72);color:#9ef59e;font:11px/1.45 monospace;padding:5px 8px;border-radius:8px;pointer-events:none;white-space:pre";document.body.appendChild(e);PFM.el=e;
 PFM.t0=performance.now();PFM.fills=0;PFM.imgs=0;PFM.fr=0;PFM.ms=0;
 PFM.iv=setInterval(()=>{const n=performance.now(),s=(n-PFM.t0)/1000,f=PFM.fr||1;let mb=0;try{mb=(typeof DSCB!=="undefined"?DSCB.b||DSCB:0)/1048576}catch(_){}
 e.textContent=`コマ数   ${(PFM.fr/s).toFixed(0)} /秒\n描く時間 ${(PFM.ms/f).toFixed(1)} ms\n塗り     ${Math.round(PFM.fills/f)} /コマ\n絵を貼る ${Math.round((PFM.imgs||0)/f)} /コマ\n絵の保存 ${DSC.size}枚 ${isFinite(mb)?mb.toFixed(0):"?"}MB\n解像度   ${dpr}倍 ${R.lite?(R.liteLo?"軽量ON+":"軽量ON"):""}${typeof glOn==="function"&&glOn()?" GL":""}${G&&G.rotFree?" 刻みなし":""}`;
 PFM.t0=n;PFM.fills=0;PFM.imgs=0;PFM.fr=0;PFM.ms=0},1000)}
-setTimeout(()=>{try{pfmShow()}catch(e){}},1500);
+/* 重さメーターは調査が終わったので出さない（G.admPerf=1 の時だけ出す） */setTimeout(()=>{try{if(G&&G.admPerf)pfmShow()}catch(e){}},1500);
 
 /* ===== 軽量化④：店内の煙（もや）は、1/6の大きさの下書き用キャンバスに描いてから、画面に1回だけ引き伸ばして貼る。下書きの描き直しは0.1秒ごと（ぼやけた煙なので見た目はほぼ同じ） ===== */
 const SMKC={c:null,g:null,t:-9,k:""};
