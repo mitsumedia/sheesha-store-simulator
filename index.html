@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🛠 開発用：最初からやり直す</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 不思議な贈り物</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.220</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 不思議な贈り物</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.221</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -3683,7 +3683,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="1.0.220";
+const GVER="1.0.221";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -7725,6 +7725,15 @@ try{document.head.insertAdjacentHTML("beforeend",`<style>.srtb{display:flex;flex
 {const _es=evStart;evStart=function(){const r=_es.apply(this,arguments);try{if(R.evE&&R.evE.id===47&&G.motoI){const forced=R.evEF;R.evE=null;R.evAt=null;R.evEF=0;const c=G.cs[G.motoI];if(forced&&c&&!c.quit){R.motoSoon=c;log("🛠 元恋人はもう図鑑にいるので、本人（"+c.name+"）が来店します")}}}catch(e){}return r}}
 
 {const _sc=sched;sched=function(){const r=_sc.apply(this,arguments);try{const c=R.motoSoon;if(c){R.motoSoon=null;R.sched.push({at:G.open*60+(R.late||0)+10,m:[c]});R.sched.sort((a,b)=>a.at-b.at)}}catch(e){}return r}}
+/* ===== 借金の一括返済：「経営」の欄と、月末精算の画面に「💰 一括返済」ボタン ===== */
+const lpBtn=()=>{const b=G.loan.bal,ok=G.money>=b;return`<button id="lprep" class="${ok?"on":""}" style="width:100%;margin-top:6px" ${ok?"":"disabled"}>💰 一括返済（${yen(b)}）</button>${ok?"":`<div class="m" style="font-size:11.5px;margin-top:3px">あと${yen(b-G.money)}足りません</div>`}`};
+{const _rf=rfin;rfin=function(){const r=_rf.apply(this,arguments);try{const f=$("#fin");if(f&&G.loan&&G.loan.bal>0&&!f.querySelector("#lprep"))f.insertAdjacentHTML("beforeend",`<div id="lpwrap">${lpBtn()}</div>`)}catch(e){}return r}}
+{const _rx=rexp;rexp=function(){const r=_rx.apply(this,arguments);try{const c=$("#expc");if(!c||!G.loan||!(G.loan.bal>0)||$("#lprep"))return r; c.insertAdjacentHTML("beforeend",lpBtn())}catch(e){}return r}}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#lprep,#lpyes,#lpno");if(!t)return;e.stopPropagation();
+ if(t.id==="lprep"){const b=G.loan.bal,after=G.money-b;let need=0;try{need=rentAt(G.month+1)+utilNow()}catch(_){}
+  ov(`<div class="card"><b>💰 一括返済</b><div style="font-size:13px;margin:8px 0;line-height:1.7">借入の残り <b>${yen(b)}</b> を一括で返しますか？<br>返済後の所持金：<b>${yen(after)}</b>${need&&after<need?`<br><span class="neg">⚠ 来月の家賃と水道光熱費（約${yen(need)}）より少なくなります。月末精算でお金が足りなくなるかもしれません</span>`:""}</div><button id="lpyes" class="on" style="width:100%">返す</button><button id="lpno" style="width:100%;margin-top:6px">やめる</button></div>`);return}
+ if(t.id==="lpyes"){const b=G.loan.bal;if(b>0&&G.money>=b){G.money-=b;G.loan.bal=0;G.loan.pay=0;save();log("💰 借入 "+yen(b)+" を一括で返しました。完済！");toast("💰 完済しました！");try{seatChk()}catch(_){}}}
+ ovOff();try{hud();rfin();rexp()}catch(_){}},true);
 </script></body></html>
 
 </body></html>
