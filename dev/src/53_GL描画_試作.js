@@ -2,7 +2,7 @@
    管理者モードの「🧪 GL描画（試作）」で切り替え。うまく動かない端末では自動で今までの描き方に戻る。
    人・吹き出し・煙・窓などは今までどおり。手前に人がいる所の描き直しも今までどおり */
 const GLR={cv:null,gl:null,v2:0,pr:null,loc:null,bufs:{},fail:0,ms:0};
-function glOn(){return !!(G&&G.glOn)&&!GLR.fail&&!window.GL_OFF}
+function glOn(){return !!G&&!G.glOff&&!GLR.fail&&!window.GL_OFF}
 function glInit(){if(GLR.gl||GLR.fail)return GLR.gl;try{const c=document.createElement("canvas");const o={antialias:true,premultipliedAlpha:true,preserveDrawingBuffer:true,alpha:true,depth:true};
 let gl=c.getContext("webgl2",o),v2=1;if(!gl){gl=c.getContext("webgl",o)||c.getContext("experimental-webgl",o);v2=0;if(gl&&!gl.getExtension("OES_element_index_uint"))gl=null}
 if(!gl){GLR.fail=1;return null}
@@ -67,7 +67,7 @@ if(GLR.wk!==wk){glUpload("wall",WL);GLR.wk=wk}glDraw("wall",k,cx);if(typeof wall
 const put=()=>{if(d.querySelector("[data-adgl]"))return;const call=d.querySelector('[data-ad="call"]');if(!call)return;const b=document.createElement("button");b.dataset.adgl="1";const on=glOn();
 b.style.cssText="display:block;width:100%;margin:0 0 8px;padding:9px 10px;border-radius:10px;font-weight:700;font-size:14px;border:1.5px solid #2b6cb0;"+(on?"background:#e6f0ff;color:#1a365d":"background:#fff;color:#1a365d");
 b.textContent=(on?"✅ ":"")+"🧪 GL描画（試作）"+(GLR.fail?"：この端末では使えません":on?"：ON":"：OFF");call.after(b)};put();
-d.addEventListener("click",e=>{const b=e.target.closest("[data-adgl]");if(b){e.stopPropagation();if(GLR.fail){try{toast("この端末ではGL描画が使えません")}catch(_){}return}G.glOn=G.glOn?0:1;save();SCNC.key="";BGK="";try{SCP.length=0;BGP.length=0}catch(_){}b.remove();put();return}setTimeout(put,0)},true);return r}}
+d.addEventListener("click",e=>{const b=e.target.closest("[data-adgl]");if(b){e.stopPropagation();if(GLR.fail){try{toast("この端末ではGL描画が使えません")}catch(_){}return}G.glOff=glOn()?1:0;save();SCNC.key="";BGK="";try{SCP.length=0;BGP.length=0}catch(_){}b.remove();put();return}setTimeout(put,0)},true);return r}}
 
 /* 管理者モード：回転の刻み・絵の描き直し制限をなくす（なめらかに回るか試す用） */
 {const _ap3=admPanel;admPanel=function(){const r=_ap3.apply(this,arguments);const d=$("#adm");if(!d)return r;
@@ -103,3 +103,8 @@ rest.map(g=>({g,d:g.pos[0]*k.cx+g.pos[1]*k.cy+g.pos[2]*k.cz})).sort((p,q)=>p.d-q
 /* 使われなくなった人の形のデータを片づける */
 if(GLD.frame%240===0){for(const[L,b]of GLD.cache){if(GLD.frame-(b.u||0)>480){try{gl.deleteBuffer(b.p);gl.deleteBuffer(b.c);gl.deleteBuffer(b.i)}catch(e){}GLD.cache.delete(L)}}}}
 {const _sdg=scnDraw;scnDraw=function(k){if(glOn()&&glInit()){try{glFrame(k);return true}catch(e){GLR.fail=1;GLD.on=0;try{console.error("GL",e)}catch(_){}}}return _sdg.apply(this,arguments)}}
+
+/* ===== GL描画を全員の標準に：設定（模様替えカードの下）にON/OFFスイッチ。GLの時は回転の刻みや先読みはいらない ===== */
+{const _mcg=mvCard;mvCard=function(){_mcg.apply(this,arguments);const c=$("#mvcard");if(!c||$("#gltg"))return;const on=glOn(),ng=GLR.fail;
+c.insertAdjacentHTML("beforeend",`<div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px"><div style="flex:1">🎮 GL描画<span style="color:var(--mut)">（${ng?"この端末では使えません":"スマホのGPUで描いて、なめらか・軽くします。表示がおかしい時はOFFに"}）</span></div><button id="gltg" class="${on?"on":""}" style="flex:none"${ng?" disabled":""}>${on?"ON":"OFF"}</button></div>`)}}
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#gltg")){e.stopPropagation();if(GLR.fail)return;G.glOff=glOn()?1:0;save();try{SCNC.key="";BGK="";SCP.length=0;BGP.length=0}catch(_){}const t=$("#gltg");if(t&&t.parentNode)t.parentNode.remove();mvCard();try{toast(G.glOff?"GL描画をOFFにしました":"GL描画をONにしました")}catch(_){}}},true);

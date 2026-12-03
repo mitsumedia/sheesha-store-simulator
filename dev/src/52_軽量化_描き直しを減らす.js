@@ -57,7 +57,7 @@ if(R.lite&&!R.liteLo&&R.phase==="run"&&!(sh&&sh.classList.contains("open"))&&doc
 
 /* ===== 軽量化⑥：視点を回している間は、角度・ズームを少しずつ刻んで描く（刻みの中では絵や背景を使い回す）。止まったら正確な角度で描き直す ===== */
 const CAMQ={s:"",t:0};
-{const _dq=draw;draw=function(){const c=R.cam;if(!c||window.LOW_OFF||(G&&G.rotFree)){CAMQ.mv=false;return _dq.apply(this,arguments)}const n=performance.now(),sg=c.yaw+","+c.pit+","+c.zoom;if(sg!==CAMQ.s){CAMQ.s=sg;CAMQ.t=n}
+{const _dq=draw;draw=function(){const c=R.cam;if(!c||window.LOW_OFF||(G&&G.rotFree)||(typeof glOn==="function"&&glOn())){CAMQ.mv=false;return _dq.apply(this,arguments)}const n=performance.now(),sg=c.yaw+","+c.pit+","+c.zoom;if(sg!==CAMQ.s){CAMQ.s=sg;CAMQ.t=n}
 CAMQ.mv=n-CAMQ.t<250;if(!CAMQ.mv)return _dq.apply(this,arguments);const y=c.yaw,p=c.pit,z=c.zoom,st=.1;
 c.yaw=Math.round(y/st)*st;c.pit=Math.round(p/.06)*.06;if(z>0)c.zoom=Math.exp(Math.round(Math.log(z)/.06)*.06);
 try{return _dq.apply(this,arguments)}finally{c.yaw=y;c.pit=p;c.zoom=z}}}
@@ -133,5 +133,5 @@ if(j.t==="gl"){if(R.ext)return;const key=glKey(k);if(GLC.k===key||GLP.some(x=>x.
 if(GLP.length>=poolN()){GLP.sort((a,b)=>a.t-b.t);const ix=GLP.findIndex(x=>x.c!==keep.c);const s=GLP.splice(ix,1)[0];o.c=s.c;o.g=s.g}else{o.c=document.createElement("canvas");o.g=o.c.getContext("2d")}
 if(o.c.width!==cv.width||o.c.height!==cv.height){o.c.width=cv.width;o.c.height=cv.height}o.g.setTransform(1,0,0,1,0,0);o.g.clearRect(0,0,o.c.width,o.c.height);o.g.setTransform(dpr,0,0,dpr,0,0);
 const svK=SC.key,svL=SC.list,oc=cx;cx=o.g;try{SC.key="";window.GLC_OFF=1;glassDraw(k)}finally{window.GLC_OFF=0;cx=oc;SC.key=svK;SC.list=svL}o.k=key;poolPut(GLP,o)}}
-{const _ld3=liteDraw;liteDraw=function(now){const r=_ld3.apply(this,arguments);try{if(window.PF_OFF||R.ext||R.cine||document.visibilityState!=="visible")return r;const sh=document.getElementById("sheet");if(sh&&sh.classList.contains("open"))return r;
+{const _ld3=liteDraw;liteDraw=function(now){const r=_ld3.apply(this,arguments);try{if(window.PF_OFF||(typeof glOn==="function"&&glOn())||R.ext||R.cine||document.visibilityState!=="visible")return r;const sh=document.getElementById("sheet");if(sh&&sh.classList.contains("open"))return r;
 if(now-CAMQ.t<600||now-(IDLD.inp||0)<300||now-PFQ.last<45)return r;if(typeof LLO!=="undefined"&&LLO.fi>70)return r;PFQ.last=now;pfPlan();pfStep()}catch(e){PFQ.q=[]}return r}}
