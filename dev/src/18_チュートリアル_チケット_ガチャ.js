@@ -139,7 +139,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>
 body:not(.fs) #xrow{top:auto;bottom:24px}
 body.mvmode #xrow{pointer-events:none;opacity:.35}
 .xpan{position:fixed;inset:0;z-index:92;background:rgba(10,6,18,.78);display:flex;align-items:center;justify-content:center;padding:12px}
-.xpan .xin{background:#fffdf6;color:#2a2233;border-radius:16px;padding:14px;width:100%;max-width:420px;max-height:86vh;display:flex;flex-direction:column}
+.xpan .xin{background:#fffdf6;color:#2a2233;border-radius:16px;padding:14px;width:100%;max-width:420px;max-height:86vh;max-height:86dvh;display:flex;flex-direction:column}
 .xpan .xh{font-weight:800;font-size:17px}
 .xpan .xs{font-size:12px;color:#6f6680;line-height:1.5}
 .xpan .xw{font-size:13px;color:#c0392b;background:#ffecea;border-radius:8px;padding:6px 8px;margin-top:6px}

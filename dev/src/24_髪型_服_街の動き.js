@@ -199,7 +199,7 @@ function mvPanel(){if(!G.setup||G.over)return;if(R.phase!=="prep"){toast("移転
 function mvCard(){const pe=$("#p-etc");if(!pe)return;let c=$("#mvcard");if(!c){c=document.createElement("div");c.id="mvcard";c.className="fmcard";pe.prepend(c)}const z=areaZ();c.innerHTML=`<div style="display:flex;align-items:center;gap:8px"><div style="flex:1"><b>📍 お店の場所</b><div class="m" style="font-size:12.5px;margin-top:2px">${AREA[z].e} ${AREA[z].n}（路面店）</div></div><button id="mvgo" style="flex:none">🚚 移転する</button></div>`}
 {const _ft7=fmTab;fmTab=function(k){const r=_ft7.apply(this,arguments);try{if(k==="etc")mvCard()}catch(e){}return r}}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#mvgo")){e.stopPropagation();mvPanel()}},true);
-(function(){const st=document.createElement("style");st.textContent=`#mvl{display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow:auto}.mvb{text-align:left!important;padding:8px 10px!important}.mvb small{color:var(--mut);font-weight:700}.mvb.cur{opacity:.6}.mvb.arm{outline:3px solid #6658a6}.mvb .cf{color:#6658a6!important;margin-top:4px;font-weight:900}`;document.head.appendChild(st)})();
+(function(){const st=document.createElement("style");st.textContent=`#mvl{display:flex;flex-direction:column;gap:6px;max-height:52vh;max-height:52dvh;overflow:auto}.mvb{text-align:left!important;padding:8px 10px!important}.mvb small{color:var(--mut);font-weight:700}.mvb.cur{opacity:.6}.mvb.arm{outline:3px solid #6658a6}.mvb .cf{color:#6658a6!important;margin-top:4px;font-weight:900}`;document.head.appendChild(st)})();
 try{areaFix()}catch(e){}
 
 /* ===== 街の動き：店の前を人や車が通る（同時に車3・人4まで。店内15人以上の時は車1・人2まで）＋「街で見たもの」 ===== */
@@ -326,7 +326,7 @@ function mbProps(m,ox,oy,dir){const P=[],f=dir===0?1:-1,px=(x,y,z,w,d,h,c,s)=>{s
 /* 街で見たもの */
 function mbList(){const S=G.mbS||{},n=MBT.filter(t=>S[t.id]).length,AN=(typeof AREA!=="undefined"?AREA:[]).map(a=>a.n);
  const grp=[[5,"★5 激レア"],[4,"★4 レア"],[3,"★3 たまに"],[2,"★2 ときどき"],[1,"★1 よく見る"]];
- const d=document.createElement("div");d.className="xpan";d.id="mbls";d.innerHTML=`<div class="xin"><div class="xh">👀 街で見たもの　${n}/${MBT.length}</div><div class="xs">お店の前を通った人や車が記録されます。地域や時間帯、天気で出てくるものが変わります。</div><div style="max-height:56vh;overflow:auto;margin-top:6px">`+
+ const d=document.createElement("div");d.className="xpan";d.id="mbls";d.innerHTML=`<div class="xin"><div class="xh">👀 街で見たもの　${n}/${MBT.length}</div><div class="xs">お店の前を通った人や車が記録されます。地域や時間帯、天気で出てくるものが変わります。</div><div style="max-height:56vh;max-height:56dvh;overflow:auto;margin-top:6px">`+
   grp.map(([r,lb])=>`<div style="font-weight:900;font-size:12.5px;margin:10px 0 4px;color:#6658a6">${lb}</div><div class="mbg">`+MBT.filter(t=>t.r===r).map(t=>{const c=S[t.id];const hint=t.only?AN[t.only[0]]+"だけ":t.ni?"夜":t.late?"明け方":"";return`<div class="mbc ${c?"":"lk"}"><b>${c?esc(t.n):"？？？"}</b><small>${c?c+"回":hint?"ヒント："+hint:""}</small></div>`}).join("")+`</div>`).join("")+`</div><div class="xb"><button data-mbx="1" style="flex:1">閉じる</button></div></div>`;
  document.body.appendChild(d);d.onclick=e=>{if(e.target.closest("[data-mbx]"))d.remove()}}
 {const _mc=mvCard;mvCard=function(){_mc.apply(this,arguments);const c=$("#mvcard");if(!c)return;const S=G.mbS||{},n=MBT.filter(t=>S[t.id]).length;c.insertAdjacentHTML("beforeend",`<div style="display:flex;gap:8px;margin-top:8px"><button id="mbgo" style="flex:1">👀 街で見たもの ${n}/${MBT.length}</button><button id="mbtg" style="flex:none">${G.mbOff?"🚶 街の動き：オフ":"🚶 街の動き：オン"}</button></div>`)}}
