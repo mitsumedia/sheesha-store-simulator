@@ -159,8 +159,10 @@ const ext=k.s*200;cx.fillStyle=GRD.base||"#8d8d8d";cx.fillRect(-ext,-ext,ext*3,e
 glScnGeom(k);const gl=GLR.gl,c=GLR.cv;if(c.width!==cv.width||c.height!==cv.height){c.width=cv.width;c.height=cv.height}
 gl.viewport(0,0,c.width,c.height);gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(GLR.pr);glCam(k,[TX-400,TX+400,TY-400,TY+400,-5,120]);
 gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.BLEND);gl.depthMask(true);gl.uniform4f(GLR.loc.O,0,0,0,1);
+let F=null;const fogOn=()=>{const bg=glRGBA(hx6((LTN&&LTN.bg)||"#e6dccf"));gl.uniform4f(GLR.loc.FG,bg[0]/255,bg[1]/255,bg[2]/255,.9);gl.uniform2f(GLR.loc.FR,110,300)};
+try{if(!G.farOff){F=farGen();if(F.g&&F.g.n){fogOn();gl.disable(gl.DEPTH_TEST);gl.depthMask(false);glBind(F.g);gl.drawElements(gl.TRIANGLES,F.g.n,gl.UNSIGNED_INT,0);gl.depthMask(true);gl.enable(gl.DEPTH_TEST);gl.uniform4f(GLR.loc.FG,0,0,0,0)}}}catch(e){F=null;try{console.error("far",e)}catch(_){}}
 const b=GLSC.b;if(b&&b.n){glBind(b);gl.drawElements(gl.TRIANGLES,b.n,gl.UNSIGNED_INT,0)}
-try{if(!G.farOff){const F=farGen(),fb=F.b;if(fb&&fb.n){const bg=glRGBA(hx6((LTN&&LTN.bg)||"#e6dccf"));gl.uniform4f(GLR.loc.FG,bg[0]/255,bg[1]/255,bg[2]/255,.9);gl.uniform2f(GLR.loc.FR,110,300);glBind(fb);gl.drawElements(gl.TRIANGLES,fb.n,gl.UNSIGNED_INT,0);gl.uniform4f(GLR.loc.FG,0,0,0,0)}}}catch(e){try{console.error("far",e)}catch(_){}}
+try{if(F&&F.b&&F.b.n){fogOn();glBind(F.b);gl.drawElements(gl.TRIANGLES,F.b.n,gl.UNSIGNED_INT,0);gl.uniform4f(GLR.loc.FG,0,0,0,0)}}catch(e){}
 cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(c,0,0);cx.restore();
 if(WG){glScnGlow(k);const g2=GLSC.g;gl.clear(gl.COLOR_BUFFER_BIT);if(g2&&g2.n){glBind(g2);gl.drawElements(gl.TRIANGLES,g2.n,gl.UNSIGNED_INT,0)}WG.save();WG.setTransform(1,0,0,1,0,0);WG.drawImage(c,0,0);WG.restore()}}
 catch(e){GLR.fail=1;try{console.error("GL",e)}catch(_){}return _ds0.apply(this,arguments)}}}
@@ -176,7 +178,7 @@ const FX0=L-300,FX1=Rr+260,FY0=T-280,FY1=B+280,NB=[],NG=[[L-38,T-8,Rr+8,B+8]];fo
 for(const g of GRD){if(g.w>200&&g.d>200)continue;if(g.d>=100&&g.w<=30&&g.x>L-40&&g.x<L)continue;NG.push([g.x,g.y,g.x+g.w,g.y+g.d])}
 const ov=(R0,x0,y0,x1,y1)=>R0.some(r=>x1>r[0]-1&&x0<r[2]+1&&y1>r[1]-1&&y0<r[3]+1);
 const base=z===6?"#c9c2a0":(GRD.base||"#8d8d8d"),city=z<=2,rc=z===1?"#2b2730":city?"#3e4046":z===5?"#8d8d86":"#7e7e7a";
-const gq=(x0,y0,x1,y1,c)=>{if(x1>x0&&y1>y0)box(x0,y0,-.05,x1-x0,y1-y0,0,c,{q:"z"})};
+const GQ=[],gq=(x0,y0,x1,y1,c)=>{if(x1>x0&&y1>y0)GQ.push({x:x0,y:y0,z:0,w:x1-x0,d:y1-y0,h:0,c,q:"z"})};
 /* 遠くの外側は空の色に溶ける地面 */
 const OB=2000;gq(FX0-OB,FY0-OB,FX1+OB,FY0,base);gq(FX0-OB,FY1,FX1+OB,FY1+OB,base);gq(FX0-OB,FY0,FX0,FY1,z===6?"#2f8fcf":base);gq(FX1,FY0,FX1+OB,FY1,base);
 /* 店の前の道を遠くまでのばす */
@@ -252,7 +254,7 @@ if(z===5){const ry=B+130;gq(FX0,ry,L-36,ry+5,"#4fc3f7");gq(L-6,ry,FX1,ry+5,"#4fc
 if(z===5){for(let a=0;a<14;a++){const t=a/14*Math.PI*2,r=240+rn()*20;mount((L+Rr)/2+Math.cos(t)*r,MY+Math.sin(t)*r,60+rn()*40)}}
 /* 海沿いは沖に船 */
 if(z===6){for(let i=0;i<5;i++){const x=FX0+30+rn()*(sea-FX0-60),y=FY0+40+rn()*(FY1-FY0-80);box(x,y,0,4,10,1.5,pick(["#ffffff","#ef5350","#42a5f5"]));box(x+1,y+3,1.5,2,4,2,"#eceff1")}}
-FAR.b=FAR.b||{};glUpload(FAR.b,[],true,BX);FAR.ne=NE;FAR.glow=GW;GLSC.gk="";return FAR}
+FAR.b=FAR.b||{};glUpload(FAR.b,[],true,BX);FAR.g=FAR.g||{};glUpload(FAR.g,[],true,GQ);FAR.ne=NE;FAR.glow=GW;GLSC.gk="";return FAR}
 
 /* ===== 近くの景色の追加：駅前のロータリー、商店街の正面のお店 ===== */
 {const _asx=areaScn;areaScn=function(z){const r=_asx.apply(this,arguments);try{
@@ -260,21 +262,31 @@ const xs=FLT.map(t=>t[0]),ys=FLT.map(t=>t[1]),L=Math.min(...xs)*6,Rr=(Math.max(.
 let sd=313+z*71+((G.loc&&G.loc.v)|0)*13;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},pick=a=>a[Math.floor(rn()*a.length)];
 const bx=(x,y,z2,w,d,h,c,t,win,ne)=>SCN.push({x,y,z:z2,w,d,h,c,t:t==null?2:t,win,ne}),gr=(x,y,w,d,c)=>GRD.push({x,y,w,d,c});
 const disc=(cx2,cy2,rad,c)=>{for(let yy=-rad;yy<rad;yy+=.5){const hw=Math.sqrt(Math.max(0,rad*rad-(yy+.25)*(yy+.25)));gr(cx2-hw,cy2+yy,hw*2,.5,c)}};
-if(z===2){/* 駅前ロータリー：まん中の植え込みと時計塔・バス停・タクシー乗り場・横断歩道・駅の大屋根 */
- const cx2=L-46.5,cy2=MY;disc(cx2,cy2,10.5,"#5f5f66");disc(cx2,cy2,9.7,"#6b6b73");disc(cx2,cy2,4.6,"#e0e0e0");disc(cx2,cy2,4,"#7cb342");
- for(let a=0;a<12;a++){const t=a/12*Math.PI*2;gr(cx2+Math.cos(t)*7.2-.5,cy2+Math.sin(t)*7.2-.2,1,.4,"#f5f5f5")}
- bx(cx2-.5,cy2-.5,0,1,1,9,"#546e7a");bx(cx2-1.2,cy2-1.2,9,2.4,2.4,2.4,"#eceff1");bx(cx2-1.25,cy2-.6,9.6,.05,1.2,1.2,"#263238");bx(cx2-.6,cy2-1.25,9.6,1.2,.05,1.2,"#263238");bx(cx2-1.4,cy2-1.4,11.4,2.8,2.8,.5,"#b71c1c");
- for(const[dx,dy]of[[-2.5,-2],[2,-2.5],[-2,2.2],[2.4,1.8]]){bx(cx2+dx,cy2+dy,0,.6,.6,1.2,pick(["#ef5350","#fdd835","#ab47bc"]))}
- /* バス停（屋根つき）と止まっているバス */
- for(const[sy,c]of[[cy2-14,"#1565c0"],[cy2+11,"#2e7d32"]]){bx(L-40,sy,0,.25,.25,3.2,"#90a4ae");bx(L-36.6,sy,0,.25,.25,3.2,"#90a4ae");bx(L-40.3,sy-.3,3.2,4.2,2.6,.3,"#cfd8dc");bx(L-40,sy+1.6,0,3.6,.2,1.6,"#b3e5fc");
-  bx(L-44.5,sy-.5,0,3.4,9,3.4,c);bx(L-44.6,sy,1.6,3.6,8,1.1,"#263238");bx(L-44.4,sy-.4,3.4,3.2,8.8,.2,"#eceff1");for(const wy of[sy+.5,sy+6.5])bx(L-44.6,wy,0,3.6,1.2,.8,"#212121")}
- /* タクシー乗り場 */
- for(let i=0;i<3;i++){const ty=cy2-6+i*4.2;bx(L-55.5,ty,0,2,3.4,1.2,pick(["#fdd835","#212121","#2e7d32"]));bx(L-55.3,ty+.6,1.2,1.6,2,.9,"#90caf9");bx(L-54.9,ty+1.4,2.1,.8,.6,.3,"#ff7043");for(const wy of[ty+.3,ty+2.5])bx(L-55.6,wy,0,2.2,.6,.6,"#212121")}
- bx(L-58,cy2-9,0,.3,.3,3,"#9e9e9e");bx(L-58.6,cy2-9.2,3,1.4,.6,.8,"#fdd835",2,0,1);
- /* 横断歩道 */
- for(let x=L-25.6;x<L-10.4;x+=1.6)gr(x,cy2-2,.9,4,"#f5f5f5");
- /* 駅の前の大屋根 */
- for(let y=T-8;y<T+22;y+=6)bx(L-56.2,y,0,.4,.4,6.5,"#90a4ae");bx(L-60,T-9,6.5,4.6,32,.6,"#cfd8dc");bx(L-60,T-9,7.1,4.6,32,.2,"#1565c0")}
+if(z===2){/* 駅前ロータリー：人（背の高さ約12）に合わせた大きさ。駅舎を奥へ移して、駅の正面とロータリーを大屋根でつなぐ */
+ for(let i=SCN.length-1;i>=0;i--){const b=SCN[i];if(b.keep)continue;if(b.x>=L-92&&b.x<L-34&&b.y>Y0-5&&b.y<Y1+5)SCN.splice(i,1)}
+ for(let i=GRD.length-1;i>=0;i--){const g=GRD[i];if(g.x>=L-60&&g.x<L-34&&g.w<30)GRD.splice(i,1)}
+ const PX0=L-120,PX1=L-35,cx2=L-70,cy2=MY,RO=24,RI=13;
+ gr(PX0,Y0,PX1-PX0,Y1-Y0,"#d6d2cc");for(let y=Y0;y<Y1;y+=4)gr(PX0,y,PX1-PX0,.3,"#c4bfb8");
+ disc(cx2,cy2,RO+1,"#bdbdbd");disc(cx2,cy2,RO,"#5f5f66");disc(cx2,cy2,RI+1,"#e0e0e0");disc(cx2,cy2,RI,"#7cb342");
+ for(let a=0;a<24;a++){const t=a/24*Math.PI*2,rr=(RO+RI)/2;gr(cx2+Math.cos(t)*rr-.8,cy2+Math.sin(t)*rr-.25,1.6,.5,"#f5f5f5")}
+ /* 道からロータリーへの出入口と横断歩道 */
+ gr(L-36,cy2-6,PX1-(cx2+RO)+2,12,"#5f5f66");for(let x=L-25.6;x<L-10.4;x+=2)gr(x,cy2-9,1.1,5,"#f5f5f5");for(let x=L-25.6;x<L-10.4;x+=2)gr(x,cy2+4,1.1,5,"#f5f5f5");
+ /* まん中：植え込みと時計塔（高さ約24） */
+ bx(cx2-1,cy2-1,0,2,2,20,"#546e7a");bx(cx2-2.2,cy2-2.2,20,4.4,4.4,4.4,"#eceff1");bx(cx2-2.25,cy2-1.2,21,.05,2.4,2.4,"#263238");bx(cx2-1.2,cy2-2.25,21,2.4,.05,2.4,"#263238");bx(cx2-2.6,cy2-2.6,24.4,5.2,5.2,1,"#b71c1c");
+ for(let a=0;a<8;a++){const t=a/8*Math.PI*2;bx(cx2+Math.cos(t)*8-1,cy2+Math.sin(t)*8-1,0,2,2,2,pick(["#ef5350","#fdd835","#ab47bc","#ffffff"]))}
+ for(const[dx,dy]of[[-9,-4],[6,-9],[-6,8],[9,5]]){bx(cx2+dx,cy2+dy,0,1,1,5,"#6d4c41");bx(cx2+dx-2.5,cy2+dy-2.5,5,6,6,5,"#43a047");bx(cx2+dx-1.5,cy2+dy-1.5,10,4,4,2,"#66bb6a")}
+ /* バス乗り場（屋根つき・高さ14）と止まっているバス（長さ32・幅8・高さ11） */
+ const bus=(x,y,c)=>{bx(x,y,1.4,8,32,10,"#fafafa");bx(x-.1,y+2,5.4,8.2,28,3,"#4fc3f7");bx(x-.1,y,2,8.2,32,1.2,c);bx(x+2.4,y-.4,9,3.2,.4,1.4,"#ff9800",2,0,1);for(const yy of[y+3,y+25])for(const xx of[x-.2,x+7.2])bx(xx,yy,0,1,2.4,2,"#212121")};
+ bus(PX0+4,cy2-RO-36,"#1565c0");bus(PX0+4,cy2+RO+4,"#2e7d32");
+ for(const sy of[cy2-RO-36,cy2+RO+4]){for(let y=sy;y<sy+33;y+=8){bx(PX0+14,y,0,.4,.4,13,"#90a4ae")}bx(PX0+13,sy-1,13,5,35,.6,"#cfd8dc");bx(PX0+16.5,sy+2,0,.3,28,5,"#b3e5fc");bx(PX0+13.5,sy+6,0,2,10,2,"#8d6e63")}
+ /* タクシー乗り場（セダンの大きさ：長さ18・幅6.6・高さ5.6） */
+ const taxi=(x,y,c)=>{bx(x,y,1,6.6,18,2.6,c);bx(x+.4,y+4,3.6,5.8,9,2,"#263238");bx(x+.6,y+4.2,3.6,5.4,8.6,1.8,"#90caf9");bx(x+2.3,y+8,5.6,2,2,.8,"#ff7043");for(const yy of[y+2,y+13])for(const xx of[x-.2,x+5.8])bx(xx,yy,0,1,2.6,2,"#212121")};
+ for(let i=0;i<3;i++)taxi(PX1-10,cy2-RO-58+i*20,pick(["#fdd835","#212121","#2e7d32"]));bx(PX1-3,cy2-RO-60,0,.4,.4,10,"#9e9e9e");bx(PX1-3.6,cy2-RO-60.4,10,2,1.2,2,"#fdd835",2,0,1);
+ /* 駅舎（奥へ）と、駅の正面からロータリーまでの大屋根 */
+ const SX0=L-170,SX1=PX0,SY0=cy2-40,SY1=cy2+40;bx(SX0,SY0,0,SX1-SX0,SY1-SY0,22,"#efebe9",2,"#9fc3d9");bx(SX0-1,SY0-1,22,SX1-SX0+2,SY1-SY0+2,2,"#37474f");
+ bx(SX1-.4,cy2-16,0,.5,32,14,"#b3e5fc");bx(SX1-.6,cy2-14,15,.6,28,5,"#1565c0",2,0,1);bx(SX0+20,cy2-6,24,12,12,14,"#efebe9");bx(SX0+19.5,cy2-2,32,.4,4,4,"#ffffff");bx(SX0+19.4,cy2-1,33,.4,2,2,"#212121");
+ for(let y=cy2-14;y<=cy2+14;y+=7)for(const x of[SX1+3,SX1+14])bx(x,y,0,.6,.6,15,"#90a4ae");bx(SX1,cy2-16,15,cx2-RO-SX1+2,32,1,"#cfd8dc");bx(SX1,cy2-16,16,cx2-RO-SX1+2,32,.3,"#1565c0");
+ for(let y=Y0;y<Y1;y+=16){bx(PX1-1,y,0,.5,.5,14,"#757575");bx(PX1-2,y-.5,14,2.5,1.5,1.4,"#f9a825",2,0,1)}}
 if(z===3){/* 商店街の正面：お店の顔をにぎやかに（のれん・縦看板・ちょうちん・店先の品物）、裏にもう一列 */
  const fr=SCN.filter(b=>Math.abs(b.x-(L-50))<.01&&b.w===14&&b.h>=7&&b.t===2);
  fr.forEach(b=>{const f=L-36,y=b.y,d=b.d,c=pick(["#1a237e","#b71c1c","#004d40","#4e342e","#4a148c"]);
