@@ -36,7 +36,7 @@ function pfmShow(){if(PFM.el)PFM.el.remove();PFM.el=null;clearInterval(PFM.iv);P
 const e=document.createElement("div");e.id="pfm";e.style.cssText="position:fixed;left:6px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);z-index:95;background:rgba(0,0,0,.72);color:#9ef59e;font:11px/1.45 monospace;padding:5px 8px;border-radius:8px;pointer-events:none;white-space:pre";document.body.appendChild(e);PFM.el=e;
 PFM.t0=performance.now();PFM.fills=0;PFM.imgs=0;PFM.fr=0;PFM.ms=0;
 PFM.iv=setInterval(()=>{const n=performance.now(),s=(n-PFM.t0)/1000,f=PFM.fr||1;let mb=0;try{mb=(typeof DSCB!=="undefined"?DSCB.b||DSCB:0)/1048576}catch(_){}
-e.textContent=`コマ数   ${(PFM.fr/s).toFixed(0)} /秒\n描く時間 ${(PFM.ms/f).toFixed(1)} ms\n塗り     ${Math.round(PFM.fills/f)} /コマ\n絵を貼る ${Math.round((PFM.imgs||0)/f)} /コマ\n絵の保存 ${DSC.size}枚 ${isFinite(mb)?mb.toFixed(0):"?"}MB\n解像度   ${dpr}倍 ${R.lite?(R.liteLo?"軽量ON+":"軽量ON"):""}${typeof glOn==="function"&&glOn()?" GL":""}`;
+e.textContent=`コマ数   ${(PFM.fr/s).toFixed(0)} /秒\n描く時間 ${(PFM.ms/f).toFixed(1)} ms\n塗り     ${Math.round(PFM.fills/f)} /コマ\n絵を貼る ${Math.round((PFM.imgs||0)/f)} /コマ\n絵の保存 ${DSC.size}枚 ${isFinite(mb)?mb.toFixed(0):"?"}MB\n解像度   ${dpr}倍 ${R.lite?(R.liteLo?"軽量ON+":"軽量ON"):""}${typeof glOn==="function"&&glOn()?" GL":""}${G&&G.rotFree?" 刻みなし":""}`;
 PFM.t0=n;PFM.fills=0;PFM.imgs=0;PFM.fr=0;PFM.ms=0},1000)}
 setTimeout(()=>{try{pfmShow()}catch(e){}},1500);
 
@@ -57,7 +57,7 @@ if(R.lite&&!R.liteLo&&R.phase==="run"&&!(sh&&sh.classList.contains("open"))&&doc
 
 /* ===== 軽量化⑥：視点を回している間は、角度・ズームを少しずつ刻んで描く（刻みの中では絵や背景を使い回す）。止まったら正確な角度で描き直す ===== */
 const CAMQ={s:"",t:0};
-{const _dq=draw;draw=function(){const c=R.cam;if(!c||window.LOW_OFF)return _dq.apply(this,arguments);const n=performance.now(),sg=c.yaw+","+c.pit+","+c.zoom;if(sg!==CAMQ.s){CAMQ.s=sg;CAMQ.t=n}
+{const _dq=draw;draw=function(){const c=R.cam;if(!c||window.LOW_OFF||(G&&G.rotFree)){CAMQ.mv=false;return _dq.apply(this,arguments)}const n=performance.now(),sg=c.yaw+","+c.pit+","+c.zoom;if(sg!==CAMQ.s){CAMQ.s=sg;CAMQ.t=n}
 CAMQ.mv=n-CAMQ.t<250;if(!CAMQ.mv)return _dq.apply(this,arguments);const y=c.yaw,p=c.pit,z=c.zoom,st=.1;
 c.yaw=Math.round(y/st)*st;c.pit=Math.round(p/.06)*.06;if(z>0)c.zoom=Math.exp(Math.round(Math.log(z)/.06)*.06);
 try{return _dq.apply(this,arguments)}finally{c.yaw=y;c.pit=p;c.zoom=z}}}
