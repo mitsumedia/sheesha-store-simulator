@@ -36,6 +36,21 @@ function pfmShow(){if(PFM.el)PFM.el.remove();PFM.el=null;clearInterval(PFM.iv);P
 const e=document.createElement("div");e.id="pfm";e.style.cssText="position:fixed;left:6px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);z-index:95;background:rgba(0,0,0,.72);color:#9ef59e;font:11px/1.45 monospace;padding:5px 8px;border-radius:8px;pointer-events:none;white-space:pre";document.body.appendChild(e);PFM.el=e;
 PFM.t0=performance.now();PFM.fills=0;PFM.imgs=0;PFM.fr=0;PFM.ms=0;
 PFM.iv=setInterval(()=>{const n=performance.now(),s=(n-PFM.t0)/1000,f=PFM.fr||1;let mb=0;try{mb=(typeof DSCB!=="undefined"?DSCB.b||DSCB:0)/1048576}catch(_){}
-e.textContent=`コマ数   ${(PFM.fr/s).toFixed(0)} /秒\n描く時間 ${(PFM.ms/f).toFixed(1)} ms\n塗り     ${Math.round(PFM.fills/f)} /コマ\n絵を貼る ${Math.round((PFM.imgs||0)/f)} /コマ\n絵の保存 ${DSC.size}枚 ${isFinite(mb)?mb.toFixed(0):"?"}MB\n解像度   ${dpr}倍 ${R.lite?"軽量ON":""}`;
+e.textContent=`コマ数   ${(PFM.fr/s).toFixed(0)} /秒\n描く時間 ${(PFM.ms/f).toFixed(1)} ms\n塗り     ${Math.round(PFM.fills/f)} /コマ\n絵を貼る ${Math.round((PFM.imgs||0)/f)} /コマ\n絵の保存 ${DSC.size}枚 ${isFinite(mb)?mb.toFixed(0):"?"}MB\n解像度   ${dpr}倍 ${R.lite?(R.liteLo?"軽量ON+":"軽量ON"):""}`;
 PFM.t0=n;PFM.fills=0;PFM.imgs=0;PFM.fr=0;PFM.ms=0},1000)}
 setTimeout(()=>{try{pfmShow()}catch(e){}},1500);
+
+/* ===== 軽量化④：店内の煙（もや）は、1/6の大きさの下書き用キャンバスに描いてから、画面に1回だけ引き伸ばして貼る。下書きの描き直しは0.1秒ごと（ぼやけた煙なので見た目はほぼ同じ） ===== */
+const SMKC={c:null,g:null,t:-9,k:""};
+drawSmoke=function(T){const s=Math.max(0,Math.min(1,(R.smoke||0)/100));if(s<.12)return;const h=Math.pow((s-.12)/.88,1.4);
+cx.fillStyle="rgba(214,214,228,"+(h*.45).toFixed(3)+")";cx.fillRect(0,0,W,CH);const p=puff();if(!p)return;const n=Math.round(4+h*34);
+try{const q=1/6,w=Math.max(1,Math.ceil(W*q)),hh=Math.max(1,Math.ceil(CH*q));if(!SMKC.c){SMKC.c=document.createElement("canvas");SMKC.g=SMKC.c.getContext("2d")}
+const c=SMKC.c,g=SMKC.g;if(!g)throw 0;const kk=w+"x"+hh+"|"+n+"|"+h.toFixed(2);if(kk!==SMKC.k||Math.abs(T-SMKC.t)>.1){SMKC.k=kk;SMKC.t=T;if(c.width!==w||c.height!==hh){c.width=w;c.height=hh}g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,hh);g.setTransform(q,0,0,q,0,0);
+for(let i=0;i<n;i++){const sp=4+(i%4)*3,x=((i*97.3+T*sp)%(W+260))-130,y=((i*61.7)%(CH+120))-60+Math.sin(T*.35+i)*18,r=(70+(i%5)*28)*(.7+h*.9);g.globalAlpha=Math.min(1,.1+h*.42);g.drawImage(p,x-r,y-r,r*2,r*2)}
+g.globalAlpha=1}cx.save();cx.imageSmoothingEnabled=true;cx.drawImage(c,0,0,w,hh,0,0,w/q,hh/q);cx.restore()}
+catch(e){cx.save();for(let i=0;i<n;i++){const sp=4+(i%4)*3,x=((i*97.3+T*sp)%(W+260))-130,y=((i*61.7)%(CH+120))-60+Math.sin(T*.35+i)*18,r=(70+(i%5)*28)*(.7+h*.9);cx.globalAlpha=Math.min(1,.1+h*.42);cx.drawImage(p,x-r,y-r,r*2,r*2)}cx.restore()}};
+
+/* ===== 軽量化⑤：軽量モードでも営業中に1秒18コマを下回り続ける端末は、解像度を1倍まで下げる ===== */
+const LLO={bad:0,last:0,fi:16};
+{const _ld2=liteDraw;liteDraw=function(now){const r=_ld2.apply(this,arguments);try{const raw=now-(LLO.last||now),dt=Math.min(200,raw);LLO.last=now;if(raw>0&&raw<400)LLO.fi+=(raw-LLO.fi)*.05;const sh=document.getElementById("sheet");
+if(R.lite&&!R.liteLo&&R.phase==="run"&&!(sh&&sh.classList.contains("open"))&&document.visibilityState==="visible"){if(LLO.fi>55)LLO.bad+=dt;else LLO.bad=Math.max(0,LLO.bad-dt*2);if(LLO.bad>8000){R.liteLo=1;try{fitCv()}catch(e){}}}}catch(e){}return r}}

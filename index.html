@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🛠 開発用：最初からやり直す</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 不思議な贈り物</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.228</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 不思議な贈り物</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.229</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -3683,7 +3683,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="1.0.228";
+const GVER="1.0.229";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -3694,7 +3694,7 @@ setTimeout(updCheck,1500);setInterval(updCheck,30*60*1000);
 
 /* ===== 画面サイズに合わせてキャンバスの解像度を合わせる（PCで横に伸びる・スマホで比率がずれるのを防ぐ） ===== */
 function fitCv(){try{const r=cv.getBoundingClientRect(),w=Math.round(r.width),h=Math.round(r.height);if(w<80||h<80)return;
-let d=Math.max(1,Math.min(R.lite?1.5:2,window.devicePixelRatio||1,Math.sqrt(1300000/(w*h))));{const dv=Math.min(2,window.devicePixelRatio||1);d=d>=1.8?dv:d>=1.3?Math.min(1.5,dv):1}if(w===W&&h===CH&&Math.abs(d-dpr)<.01&&cv.width===Math.round(w*d))return;
+let d=Math.max(1,Math.min(R.lite?(R.liteLo?1:1.5):2,window.devicePixelRatio||1,Math.sqrt(1300000/(w*h))));{const dv=Math.min(2,window.devicePixelRatio||1);d=d>=1.8?dv:d>=1.3?Math.min(1.5,dv):1}if(w===W&&h===CH&&Math.abs(d-dpr)<.01&&cv.width===Math.round(w*d))return;
 W=w;CH=h;dpr=d;cv.width=Math.round(W*dpr);cv.height=Math.round(CH*dpr);cv.style.aspectRatio=W+" / "+CH;if(typeof BGK!=="undefined")BGK="";R.camVer++;try{if(typeof LITE!=="undefined")LITE.lastD=0;draw()}catch(_){}}catch(e){}}
 {let t=0;const go=()=>{clearTimeout(t);t=setTimeout(fitCv,80)};window.addEventListener("resize",go);window.addEventListener("orientationchange",go);if(window.ResizeObserver)new ResizeObserver(go).observe(cv);[0,300,1300].forEach(ms=>setTimeout(fitCv,ms))}
 
@@ -5631,7 +5631,7 @@ mbDraw=function(k,fg){if(!mbOn()||(fg?wallVis(2,k):!wallVis(2,k))){return}const 
 {const _mc2=mvCard;mvCard=function(){_mc2.apply(this,arguments);const c=$("#mvcard");if(!c||$("#littg"))return;c.insertAdjacentHTML("beforeend",`<div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px"><div style="flex:1">⚡ 軽量モード<span style="color:var(--mut)">（動きを少なめにして軽くします）</span></div><button id="littg" class="${R.lite?"on":""}" style="flex:none">${R.lite?"ON":"OFF"}</button></div>`)}}
 {const _mc3=mvCard;mvCard=function(){_mc3.apply(this,arguments);const c=$("#mvcard");if(!c||$("#bftg"))return;c.insertAdjacentHTML("beforeend",`<div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px"><div style="flex:1">💬 吹き出しに顔を出す${R.lite?'<span style="color:var(--mut)">（軽量モード中は出しません）</span>':""}</div><button id="bftg" class="${G.bfOff?"":"on"}" style="flex:none">${G.bfOff?"OFF":"ON"}</button></div>`)}}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#bftg")){e.stopPropagation();G.bfOff=G.bfOff?0:1;save();const c=$("#mvcard");if(c){const t=$("#bftg");if(t&&t.parentNode)t.parentNode.remove()}mvCard();toast(G.bfOff?"吹き出しの顔をOFFにしました":"吹き出しの顔をONにしました")}},true);
-document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#littg")){e.stopPropagation();if(R.lite){R.lite=0;G.liteNo=1;G.liteOn=0}else{R.lite=1;G.liteNo=0;G.liteOn=1}try{LITE.bad=0;fitCv()}catch(_){}save();const t=$("#littg");if(t&&t.parentNode)t.parentNode.remove();const t2=$("#bftg");if(t2&&t2.parentNode)t2.parentNode.remove();mvCard();toast(R.lite?"軽量モードをONにしました":"軽量モードをOFFにしました")}},true);
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#littg")){e.stopPropagation();if(R.lite){R.lite=0;R.liteLo=0;G.liteNo=1;G.liteOn=0}else{R.lite=1;G.liteNo=0;G.liteOn=1}try{LITE.bad=0;fitCv()}catch(_){}save();const t=$("#littg");if(t&&t.parentNode)t.parentNode.remove();const t2=$("#bftg");if(t2&&t2.parentNode)t2.parentNode.remove();mvCard();toast(R.lite?"軽量モードをONにしました":"軽量モードをOFFにしました")}},true);
 /* 自分でONにした軽量モードは、次に開いた時もONのまま */
 try{if(G&&G.liteOn&&!R.lite){R.lite=1;try{fitCv()}catch(_){}}}catch(e){}
 
@@ -7805,9 +7805,24 @@ function pfmShow(){if(PFM.el)PFM.el.remove();PFM.el=null;clearInterval(PFM.iv);P
 const e=document.createElement("div");e.id="pfm";e.style.cssText="position:fixed;left:6px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);z-index:95;background:rgba(0,0,0,.72);color:#9ef59e;font:11px/1.45 monospace;padding:5px 8px;border-radius:8px;pointer-events:none;white-space:pre";document.body.appendChild(e);PFM.el=e;
 PFM.t0=performance.now();PFM.fills=0;PFM.imgs=0;PFM.fr=0;PFM.ms=0;
 PFM.iv=setInterval(()=>{const n=performance.now(),s=(n-PFM.t0)/1000,f=PFM.fr||1;let mb=0;try{mb=(typeof DSCB!=="undefined"?DSCB.b||DSCB:0)/1048576}catch(_){}
-e.textContent=`コマ数   ${(PFM.fr/s).toFixed(0)} /秒\n描く時間 ${(PFM.ms/f).toFixed(1)} ms\n塗り     ${Math.round(PFM.fills/f)} /コマ\n絵を貼る ${Math.round((PFM.imgs||0)/f)} /コマ\n絵の保存 ${DSC.size}枚 ${isFinite(mb)?mb.toFixed(0):"?"}MB\n解像度   ${dpr}倍 ${R.lite?"軽量ON":""}`;
+e.textContent=`コマ数   ${(PFM.fr/s).toFixed(0)} /秒\n描く時間 ${(PFM.ms/f).toFixed(1)} ms\n塗り     ${Math.round(PFM.fills/f)} /コマ\n絵を貼る ${Math.round((PFM.imgs||0)/f)} /コマ\n絵の保存 ${DSC.size}枚 ${isFinite(mb)?mb.toFixed(0):"?"}MB\n解像度   ${dpr}倍 ${R.lite?(R.liteLo?"軽量ON+":"軽量ON"):""}`;
 PFM.t0=n;PFM.fills=0;PFM.imgs=0;PFM.fr=0;PFM.ms=0},1000)}
 setTimeout(()=>{try{pfmShow()}catch(e){}},1500);
+
+/* ===== 軽量化④：店内の煙（もや）は、1/6の大きさの下書き用キャンバスに描いてから、画面に1回だけ引き伸ばして貼る。下書きの描き直しは0.1秒ごと（ぼやけた煙なので見た目はほぼ同じ） ===== */
+const SMKC={c:null,g:null,t:-9,k:""};
+drawSmoke=function(T){const s=Math.max(0,Math.min(1,(R.smoke||0)/100));if(s<.12)return;const h=Math.pow((s-.12)/.88,1.4);
+cx.fillStyle="rgba(214,214,228,"+(h*.45).toFixed(3)+")";cx.fillRect(0,0,W,CH);const p=puff();if(!p)return;const n=Math.round(4+h*34);
+try{const q=1/6,w=Math.max(1,Math.ceil(W*q)),hh=Math.max(1,Math.ceil(CH*q));if(!SMKC.c){SMKC.c=document.createElement("canvas");SMKC.g=SMKC.c.getContext("2d")}
+const c=SMKC.c,g=SMKC.g;if(!g)throw 0;const kk=w+"x"+hh+"|"+n+"|"+h.toFixed(2);if(kk!==SMKC.k||Math.abs(T-SMKC.t)>.1){SMKC.k=kk;SMKC.t=T;if(c.width!==w||c.height!==hh){c.width=w;c.height=hh}g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,hh);g.setTransform(q,0,0,q,0,0);
+for(let i=0;i<n;i++){const sp=4+(i%4)*3,x=((i*97.3+T*sp)%(W+260))-130,y=((i*61.7)%(CH+120))-60+Math.sin(T*.35+i)*18,r=(70+(i%5)*28)*(.7+h*.9);g.globalAlpha=Math.min(1,.1+h*.42);g.drawImage(p,x-r,y-r,r*2,r*2)}
+g.globalAlpha=1}cx.save();cx.imageSmoothingEnabled=true;cx.drawImage(c,0,0,w,hh,0,0,w/q,hh/q);cx.restore()}
+catch(e){cx.save();for(let i=0;i<n;i++){const sp=4+(i%4)*3,x=((i*97.3+T*sp)%(W+260))-130,y=((i*61.7)%(CH+120))-60+Math.sin(T*.35+i)*18,r=(70+(i%5)*28)*(.7+h*.9);cx.globalAlpha=Math.min(1,.1+h*.42);cx.drawImage(p,x-r,y-r,r*2,r*2)}cx.restore()}};
+
+/* ===== 軽量化⑤：軽量モードでも営業中に1秒18コマを下回り続ける端末は、解像度を1倍まで下げる ===== */
+const LLO={bad:0,last:0,fi:16};
+{const _ld2=liteDraw;liteDraw=function(now){const r=_ld2.apply(this,arguments);try{const raw=now-(LLO.last||now),dt=Math.min(200,raw);LLO.last=now;if(raw>0&&raw<400)LLO.fi+=(raw-LLO.fi)*.05;const sh=document.getElementById("sheet");
+if(R.lite&&!R.liteLo&&R.phase==="run"&&!(sh&&sh.classList.contains("open"))&&document.visibilityState==="visible"){if(LLO.fi>55)LLO.bad+=dt;else LLO.bad=Math.max(0,LLO.bad-dt*2);if(LLO.bad>8000){R.liteLo=1;try{fitCv()}catch(e){}}}}catch(e){}return r}}
 </script></body></html>
 
 </body></html>
