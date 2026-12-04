@@ -57,6 +57,7 @@ const x=WP.find(q=>q.id===d.id);if(x){(G.inv=G.inv||[]).push({t:"w",id:d.id});lo
 G.wall.forEach(d=>{const x=WP.find(q=>q.id===d.id);if(!x||!x.pt)return;const[tx,ty,s]=d.k.split(",").map(Number),X=tx*6,Y=ty*6;
 const up=d.k.endsWith(",u");x.pt.forEach((row,r)=>[...row].forEach((ch,c)=>{const col=x.pal[ch]||x.pal["."],z=(up?19:11.5)-(r+1)*.5;
 const p=s===1?[X+1+c*.5,Y,z]:s===3?[X+4.5-c*.5,Y+5.5,z]:s===2?[X,Y+4.5-c*.5,z]:[X+5.5,Y+1+c*.5,z];a.push([p[0],p[1],p[2],col,s,.5])}))});
+try{if(typeof wvAdd==="function")wvAdd(a)}catch(e){}
 furnDraw(a);
 /* フリードリンク冷蔵庫（最奥列の右端に自動配置）。扉の中身は dyn() で在庫に応じて描く */
 const fb="#e9eef1",F=FR.x,Y=FR.y;box(a,F,Y,0,5,4,17,fb);box(a,F,Y+4,0,5,1,3,"#90a4ae");box(a,F,Y+4,15,5,1,1,"#2ecc71");box(a,F,Y+4,16,5,1,1,fb);box(a,F,Y+4,3,1,1,12,fb);box(a,F+4,Y+4,3,1,1,12,fb);box(a,F+4,Y+5,7,1,1,3,"#90a4ae");

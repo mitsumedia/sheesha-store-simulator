@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🗑 データをリセットする</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.290</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.291</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -1790,6 +1790,7 @@ const x=WP.find(q=>q.id===d.id);if(x){(G.inv=G.inv||[]).push({t:"w",id:d.id});lo
 G.wall.forEach(d=>{const x=WP.find(q=>q.id===d.id);if(!x||!x.pt)return;const[tx,ty,s]=d.k.split(",").map(Number),X=tx*6,Y=ty*6;
 const up=d.k.endsWith(",u");x.pt.forEach((row,r)=>[...row].forEach((ch,c)=>{const col=x.pal[ch]||x.pal["."],z=(up?19:11.5)-(r+1)*.5;
 const p=s===1?[X+1+c*.5,Y,z]:s===3?[X+4.5-c*.5,Y+5.5,z]:s===2?[X,Y+4.5-c*.5,z]:[X+5.5,Y+1+c*.5,z];a.push([p[0],p[1],p[2],col,s,.5])}))});
+try{if(typeof wvAdd==="function")wvAdd(a)}catch(e){}
 furnDraw(a);
 /* フリードリンク冷蔵庫（最奥列の右端に自動配置）。扉の中身は dyn() で在庫に応じて描く */
 const fb="#e9eef1",F=FR.x,Y=FR.y;box(a,F,Y,0,5,4,17,fb);box(a,F,Y+4,0,5,1,3,"#90a4ae");box(a,F,Y+4,15,5,1,1,"#2ecc71");box(a,F,Y+4,16,5,1,1,fb);box(a,F,Y+4,3,1,1,12,fb);box(a,F+4,Y+4,3,1,1,12,fb);box(a,F+4,Y+5,7,1,1,3,"#90a4ae");
@@ -3686,7 +3687,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="1.0.290";
+const GVER="1.0.291";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -9030,6 +9031,27 @@ function plmLeafVox(x,r){const key=x.id+"|"+r;if(PLMV[key])return PLMV[key];cons
  return PLMV[key]=out}
 {const _u2=glUpload;glUpload=function(name,L0,nomask,bx){if(name==="scn"&&typeof SVEC!=="undefined"){try{const add=[];for(const dd of(G.decor||[])){if(!SVEC[dd.id])continue;const x=DEC.find(q=>q.id===dd.id);if(!x)continue;const ox=dd.tx*6,oy=dd.ty*6;for(const v of plmLeafVox(x,(dd.r||0)&3))add.push([v[0]+ox,v[1]+oy,v[2],v[3],undefined,v[5]])}if(add.length)L0=L0.concat(add)}catch(e){}}return _u2.call(this,name,L0,nomask,bx)}}
 glVecDraw=function(){};
+/* 壁アイテムの立体化：絵（画像）で平らに描いていた壁アイテムを、ボクセルの立体（壁から少し出っ張る）にする。
+   ポスター・額・掛け軸なども、ドット絵のポスターと同じく壁から出っ張る形にそろえる */
+const WVX={},WVL={};
+function wvOn(x){return!!(x&&x.img&&!x.pt&&!x.fl)}
+function wvModel(x){if(WVX[x.id])return WVX[x.id];const im=wpImg(x);if(!im){if(!WVL[x.id]){WVL[x.id]=1;const t=setInterval(()=>{if(wpImg(x)){clearInterval(t);try{if(!R.vis)build()}catch(e){}}},150);setTimeout(()=>clearInterval(t),15000)}return null}
+ const bw=(x.w2||x.b2)?10:4,bh=x.w2?7:(x.h2||x.b2)?12.5:5,sc=Math.min(bw/x.iw,bh/x.ih),w=x.iw*sc,h=x.ih*sc,cs=sc>=.45?.5:sc>=.2?.25:.125;
+ const cols=Math.max(1,Math.round(w/cs)),rows=Math.max(1,Math.round(h/cs)),c=document.createElement("canvas");c.width=cols;c.height=rows;const g=c.getContext("2d");g.imageSmoothingEnabled=cs<sc*.99;try{g.imageSmoothingQuality="high"}catch(e){}g.drawImage(im,0,0,cols,rows);
+ let d;try{d=g.getImageData(0,0,cols,rows).data}catch(e){return null}
+ const hx=(r,gg,b)=>"#"+((1<<24)|(r<<16)|(gg<<8)|b).toString(16).slice(1),F=[];
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const p=(j*cols+i)*4;if(d[p+3]<110)continue;F.push([i,j,hx(d[p],d[p+1],d[p+2])])}
+ /* 裏打ち：細かい絵は .25 の板を後ろに（側面が見えても厚みがあるように） */
+ const B=[];if(cs<.25){const k=Math.round(.25/cs),m=new Map();for(const[i,j,col]of F){const key=Math.floor(i/k)+","+Math.floor(j/k);if(!m.has(key))m.set(key,col)}for(const[key,col]of m){const[bi,bj]=key.split(",").map(Number);B.push([bi,bj,col])}}
+ return WVX[x.id]={cs,cols,rows,w:cols*cs,h:rows*cs,bw,bh,F,B}}
+function wvAdd(a){for(const d of(G.wall||[])){const x=WP.find(q=>q.id===d.id);if(!wvOn(x))continue;const M=wvModel(x);if(!M)continue;const[tx,ty,s]=d.k.split(",").map(Number),X=tx*6,Y=ty*6;
+ const top=(x.h2||x.b2)?19:(d.k.endsWith(",u")?19:11.5)+(x.w2?2:0),sn=v=>Math.round(v*8)/8,off=sn((M.bw-M.w)/2),zt=sn(top-(M.bh-M.h)/2),dk=c=>{const n=parseInt(c.slice(1),16),f=v=>Math.round(v*.8);return"#"+((1<<24)|(f(n>>16&255)<<16)|(f(n>>8&255)<<8)|f(n&255)).toString(16).slice(1)};
+ const put=(a0,z,d0,sz,col)=>{let p;if(s===1)p=[X+1+a0,Y+d0,z];else if(s===3)p=[X+5-a0-sz,Y+6-d0-sz,z];else if(s===2)p=[X+d0,Y+5-a0-sz,z];else p=[X+6-d0-sz,Y+1+a0,z];a.push([p[0],p[1],p[2],col,s,sz])};
+ if(M.cs>=.5){for(const[i,j,col]of M.F)put(off+i*.5,zt-(j+1)*.5,0,.5,col)}
+ else if(M.cs===.25){for(const[i,j,col]of M.F){put(off+i*.25,zt-(j+1)*.25,.25,.25,col);put(off+i*.25,zt-(j+1)*.25,0,.25,dk(col))}}
+ else{for(const[i,j,col]of M.F)put(off+i*M.cs,zt-(j+1)*M.cs,.5-M.cs,M.cs,col);for(const[bi,bj,col]of M.B){const z=zt-(bj+1)*.25;if(z<zt-M.h-1e-6)continue;put(off+bi*.25,z,.125,.25,dk(col))}}}}
+/* 立体にした物は、絵で上から描かない */
+{const _wi=wallImgs;wallImgs=function(k,fl){const sv=G.wall;try{G.wall=(sv||[]).filter(d=>{const x=WP.find(q=>q.id===d.id);return!(wvOn(x)&&WVX[x.id])});return _wi.apply(this,arguments)}finally{G.wall=sv}}}
 </script></body></html>
 
 </body></html>
