@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🛠 開発用：最初からやり直す</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 不思議な贈り物</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.257</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 不思議な贈り物</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.258</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -3683,7 +3683,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="1.0.257";
+const GVER="1.0.258";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -8531,6 +8531,19 @@ const TOPHD={};for(let i=1;i<=20;i++)TOPHD[i]=1;
    if(!below&&k===0)col=dkHex(col,.82);if(!above&&k===1&&Z>=11)col=dkHex(v[3],1.08);
    a.push([X,Y,Z,col,undefined,S])}}
  }catch(e){a.push(...T)}return r}}
+/* 髪型の作り直し：オールバック（おでこを出して後ろへなでつけ）・角刈り（横と後ろは地肌が見えるほど短く、上は平らな四角） */
+{const _ox=OWXD;OWXD=function(c,o){const h=c.h2|0;if(h!==2&&h!==13)return _ox.apply(this,arguments);
+ try{_ox.call(this,Object.assign({},c,{h2:0}),o)}catch(e){}
+ const{H,hr,sk,top,back}=o,dk=dkHex(hr,.72),lt=dkHex(hr,1.3);
+ const mix=(a,b,t)=>{const A=parseInt(String(a).slice(1),16),B=parseInt(String(b).slice(1),16),f=s=>Math.round(((A>>s)&255)*(1-t)+((B>>s)&255)*t);return"#"+((1<<24)+(f(16)<<16)+(f(8)<<8)+f(0)).toString(16).slice(1)};
+ if(h===2){/* オールバック */
+  top();H(1,2,8,6,4,1,hr);H(2,3,9,4,2,1,hr);for(let x=1;x<7;x+=2)H(x,2,8,1,4,1,lt);
+  back(1,6);H(0,-1,2,8,1,5,hr);H(1,-1,1,6,1,1,dk);
+  for(const sx of[0,7]){H(sx,0,4,1,5,2,hr);H(sx,0,4,1,5,1,dk)}
+ }else{/* 角刈り */
+  const bz=mix(sk,hr,.55);H(0,0,2,1,5,4,bz);H(7,0,2,1,5,4,bz);H(0,0,1,8,1,5,bz);
+  H(0,0,6,8,6,2,hr);H(0,0,8,8,6,1,hr);H(0,0,8,8,1,1,dk);H(0,5,8,8,1,1,lt);H(0,5,6,8,1,1,dk)}
+}}
 </script></body></html>
 
 </body></html>
