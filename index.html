@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🛠 開発用：最初からやり直す</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 不思議な贈り物</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.252</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 不思議な贈り物</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.253</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -3683,7 +3683,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="1.0.252";
+const GVER="1.0.253";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -8412,6 +8412,25 @@ const GACHA_SOON=1;
 {const _xr=xrow;xrow=function(){const r=_xr.apply(this,arguments);try{if(GACHA_SOON){const b=document.getElementById("gachab");if(b){b.dataset.l="近日公開";b.classList.remove("gon");b.classList.add("gsoon")}}}catch(_){}return r}}
 {const _gp=gachaPanel;gachaPanel=function(){if(GACHA_SOON){toast("🎰 ガチャは近日公開！お楽しみに",2600);return}return _gp.apply(this,arguments)}}
 try{const st=document.createElement("style");st.textContent="#gachab.gsoon{filter:grayscale(1);opacity:.6}";document.head.appendChild(st)}catch(_){}
+/* 店長の服を細かいブロック（0.25）で描く：襟・ボタン・胸ポケット・ベルト・スニーカーなど。
+   いまは基本の服（着せ替えなし・着ぐるみなし・立ち姿）のときだけ。色は店長の服の色から作る */
+function ownHDParts(c){const q=.25,P=[],sh=c.shirt||"#2b2b3a",pa=c.pants||"#3b3b4a",SH=c.shoe||"#2b2b2b",sk=c.skin||"#f1c7a0",
+ cl=dkHex(sh,1.38),hm=dkHex(sh,.82),pk=dkHex(sh,1.18),pc=dkHex(sh,1.3),sd=dkHex(sh,.9),pl=dkHex(pa,.8),pc2=dkHex(pa,1.16),fg=dkHex(sk,.88);
+ const shell=(x0,x1,y0,y1,z0,z1,col)=>{for(let x=x0;x<x1-1e-6;x+=q)for(let y=y0;y<y1-1e-6;y+=q)for(let z=z0;z<z1-1e-6;z+=q){const e=x<x0+1e-6||x>x1-q-1e-6||y<y0+1e-6||y>y1-q-1e-6||z<z0+1e-6||z>z1-q-1e-6;if(!e)continue;const k=col(x,y,z,y>y1-q-1e-6);if(k)P.push([x,y,z,k])}};
+ shell(1,3,1,3,4,8,(x,y,z,f)=>{if(z>=7.5&&f&&x>=1.75&&x<2.25)return sk;if(z>=7.5&&z<7.75&&f&&x>=1.5&&x<2.5)return sk;if(z>=7.5)return cl;if(z<4.25)return hm;if(f){if(x>=2&&x<2.25)return(z>=5&&z<5.25)||(z>=6&&z<6.25)||(z>=7&&z<7.25)?"#c8c8d8":pk;if(x>=2.5&&x<2.75&&z>=6.25&&z<7)return pc}if(x<1.25||x>=2.75)return sd;return sh});
+ shell(1,3,1,3,1,4,(x,y,z,f)=>{if(z>=3.75)return f&&x>=1.75&&x<2.25?"#d4b046":"#2a1f18";if(f&&x>=2&&x<2.25&&z<3.5)return pl;if(f&&(x>=1.25&&x<1.5||x>=2.5&&x<2.75)&&z<3.5)return pc2;return pa});
+ shell(1,3,1,3.25,0,1,(x,y,z,f)=>{if(x>=1.875&&x<2.125)return null;if(z<.25)return"#e6e6e6";if(f&&z>=.5&&z<.75&&(x>=1.25&&x<1.5||x>=2.5&&x<2.75))return"#d8d8d8";if(y>=3)return z<.75?dkHex(SH,.8):null;return SH});
+ for(const ax of[0,3]){shell(ax,ax+1,1,3,6,8,(x,y,z)=>z<6.25?cl:sh);shell(ax,ax+1,1,3,5,6,(x,y,z,f)=>f&&z<5.25&&((x*4|0)%2)?fg:sk)}
+ return P}
+const OHDC={k:"",p:null};
+{const _pv=pv;pv=function(a,ox,Y0,f,c,sit,dr,hd,nh){
+ const ok=c&&(c===OW.c||c.i===99)&&!sit&&!c.sp&&!c.kg&&!c.t2&&!c.b2&&!(c.top|0)&&!(c.bot|0)&&!G.ownHDOff;
+ if(!ok)return _pv.apply(this,arguments);
+ const n0=a.length,r=_pv.apply(this,arguments);try{
+  const keep=[];for(let i=n0;i<a.length;i++){const v=a[i];if(!(v[2]<8&&(v[5]==null||v[5]===1)))keep.push(v)}a.length=n0;a.push(...keep);
+  const key=[c.shirt,c.pants,c.shoe,c.skin].join("|");if(OHDC.k!==key){OHDC.k=key;OHDC.p=ownHDParts(c)}
+  const q=.25;for(const[x,y,z,col]of OHDC.p){let X=x,Y=y;if(dr===2){X=4-x-q;Y=3-y-q}else if(dr===1){X=y;Y=4-x-q}else if(dr===3){X=3-y-q;Y=x}a.push([ox+X,Y0+Y,z,col,undefined,q])}
+ }catch(e){}return r}}
 </script></body></html>
 
 </body></html>
