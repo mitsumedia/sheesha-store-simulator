@@ -167,7 +167,7 @@ const xsC=FLT.map(t=>t[0]),ysC=FLT.map(t=>t[1]),hwC=Math.max((Math.max(...xsC)-M
 const b=GLSC.b;if(b&&b.n){glBind(b);gl.drawElements(gl.TRIANGLES,b.n,gl.UNSIGNED_INT,0)}
 try{if(F&&F.b&&F.b.n){fogOn();glBind(F.b);gl.drawElements(gl.TRIANGLES,F.b.n,gl.UNSIGNED_INT,0);gl.uniform4f(GLR.loc.FG,0,0,0,0)}}catch(e){}gl.uniform4f(GLR.loc.CU,0,0,0,0);
 cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(c,0,0);cx.restore();
-if(WG){glScnGlow(k);const g2=GLSC.g;gl.clear(gl.COLOR_BUFFER_BIT);cuOn();if(g2&&g2.n){glBind(g2);gl.drawElements(gl.TRIANGLES,g2.n,gl.UNSIGNED_INT,0)}gl.uniform4f(GLR.loc.CU,0,0,0,0);WG.save();WG.setTransform(1,0,0,1,0,0);WG.drawImage(c,0,0);WG.restore()}}
+if(WG){glScnGlow(k);const g2=GLSC.g;gl.clear(gl.COLOR_BUFFER_BIT);cuOn();if(g2&&g2.n){gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(-2,-8);gl.depthMask(false);glBind(g2);gl.drawElements(gl.TRIANGLES,g2.n,gl.UNSIGNED_INT,0);gl.depthMask(true);gl.disable(gl.POLYGON_OFFSET_FILL)}gl.uniform4f(GLR.loc.CU,0,0,0,0);WG.save();WG.setTransform(1,0,0,1,0,0);WG.drawImage(c,0,0);WG.restore()}}
 catch(e){GLR.fail=1;try{console.error("GL",e)}catch(_){}return _ds0.apply(this,arguments)}}}
 
 /* ===== GL描画⑤：街並みを遠くまで広げる（GLの時だけ）。遠いほど空の色に溶ける ===== */
