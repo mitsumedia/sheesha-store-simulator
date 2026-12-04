@@ -26,22 +26,16 @@ const RANCH={on:0};
 /* 動物と働く人（ゆっくり歩きまわる） */
 {const _dy=dyn;dyn=function(){const a=_dy.apply(this,arguments);try{if(!RANCH.on||typeof areaZ!=="function"||areaZ()!==5)return a;const t=performance.now()/1000,K=camVec();
  const P=(x,y,z,c,s)=>a.push([x,y,z,c,undefined,s]);
- const walk=(box,i,sp)=>{const[x0,y0,x1,y1]=box,w=x1-x0-8,d=y1-y0-8,ph=i*1.7,u=(Math.sin(t*sp*.13+ph)*.5+.5),v=(Math.sin(t*sp*.09+ph*2.3)*.5+.5),du=Math.cos(t*sp*.13+ph)*w,dv=Math.cos(t*sp*.09+ph*2.3)*d;return{x:x0+4+u*w,y:y0+4+v*d,f:Math.abs(du)>Math.abs(dv)?(du>0?0:2):(dv>0?1:3),mv:Math.abs(du)+Math.abs(dv)>4}};
+ const walk=(box,i,sp,m)=>{m=m||4;const[x0,y0,x1,y1]=box,w=x1-x0-2*m,d=y1-y0-2*m,ph=i*1.7,u=(Math.sin(t*sp*.13+ph)*.5+.5),v=(Math.sin(t*sp*.09+ph*2.3)*.5+.5),du=Math.cos(t*sp*.13+ph)*w,dv=Math.cos(t*sp*.09+ph*2.3)*d;return{x:x0+m+u*w,y:y0+m+v*d,f:Math.abs(du)>Math.abs(dv)?(du>0?0:2):(dv>0?1:3),mv:Math.abs(du)+Math.abs(dv)>4}};
  /* 向き付きで小さなブロック体を置く（f:0=+x,1=+y,2=-x,3=-y） */
  const body=(x,y,f,parts,S,bob)=>{for(const[dx,dy,dz,w,d,h,c]of parts){let X,Y,W,D;if(f===0){X=dx;Y=dy;W=w;D=d}else if(f===2){X=-dx-w;Y=-dy-d;W=w;D=d}else if(f===1){X=-dy-d;Y=dx;W=d;D=w}else{X=dy;Y=-dx-w;W=d;D=w}
   const n=Math.max(1,Math.round(Math.max(W,D,h)*S/1.2));const s=Math.max(W,D,h)*S/n;for(let i=0;i<W*S-1e-6;i+=s)for(let j=0;j<D*S-1e-6;j+=s)for(let k=0;k<h*S-1e-6;k+=s)if(i<s||j<s||k<s||i+s>=W*S-1e-6||j+s>=D*S-1e-6||k+s>=h*S-1e-6)P(x+X*S+i,y+Y*S+j,dz*S+k+bob,c,s)}};
- const COW=[[-1.2,-.55,1.1,2.4,1.1,1.1,"#fafafa"],[-.5,-.56,1.5,.8,1.12,.6,"#212121"],[.5,-.56,1.2,.5,1.12,.5,"#212121"],[-1.1,-.45,0,.3,.3,1.1,"#eeeeee"],[.8,-.45,0,.3,.3,1.1,"#eeeeee"],[-1.1,.15,0,.3,.3,1.1,"#eeeeee"],[.8,.15,0,.3,.3,1.1,"#eeeeee"],[1.2,-.35,1.6,.8,.7,.7,"#fafafa"],[1.85,-.2,1.7,.2,.4,.3,"#f8bbd0"]];
- const PIG=[[-1,-.5,.5,2,1,1,"#f48fb1"],[-.9,-.4,0,.3,.3,.5,"#f06292"],[.6,-.4,0,.3,.3,.5,"#f06292"],[-.9,.1,0,.3,.3,.5,"#f06292"],[.6,.1,0,.3,.3,.5,"#f06292"],[1,-.35,.7,.6,.7,.7,"#f48fb1"],[1.55,-.2,.8,.15,.4,.3,"#ec407a"]];
- const SHP=[[-.9,-.6,.6,1.8,1.2,1.1,"#f5f5f5"],[-.7,-.4,0,.25,.25,.6,"#424242"],[.4,-.4,0,.25,.25,.6,"#424242"],[-.7,.15,0,.25,.25,.6,"#424242"],[.4,.15,0,.25,.25,.6,"#424242"],[.8,-.3,1.1,.6,.6,.6,"#424242"]];
- const HEN=[[-.4,-.3,.4,.8,.6,.6,"#fafafa"],[.3,-.2,.8,.4,.4,.4,"#fafafa"],[.6,-.1,.85,.2,.2,.15,"#ffa000"],[.4,-.1,1.2,.2,.2,.2,"#e53935"],[-.1,-.1,0,.15,.15,.4,"#ffa000"]];
- for(let i=0;i<5;i++){const m=walk(RANCH.cowP,i,1.2);body(m.x,m.y,m.f,COW,2.4,0)}
- for(let i=0;i<4;i++){const m=walk(RANCH.pigP,i+7,1.6);body(m.x,m.y,m.f,PIG,2,m.mv?Math.abs(Math.sin(t*6+i))*.2:0)}
- for(let i=0;i<4;i++){const m=walk(RANCH.shP,i+13,1.1);body(m.x,m.y,m.f,SHP,2.2,0)}
- for(let i=0;i<6;i++){const m=walk(RANCH.chP,i+21,3.5);body(m.x,m.y,m.f,HEN,1.6,Math.abs(Math.sin(t*9+i))*.25)}
- /* 働く人：牛舎と放牧地のあいだを行ったり来たり（バケツ・フォーク）、豚小屋でエサやり */
- const ppl=[[RANCH.barn[0]+RANCH.barn[2]+2,RANCH.barn[1]+9,RANCH.cowP[0]-2,RANCH.cowP[1]+20,"#1565c0","bucket"],[RANCH.pigP[2]+2,RANCH.pigP[1]+6,RANCH.pigP[2]+2,RANCH.pigP[3]-4,"#6d4c41","fork"],[RANCH.chP[0]-2,RANCH.chP[1]+2,RANCH.shP[2]+2,RANCH.shP[1]+6,"#2e7d32","basket"]];
- ppl.forEach(([ax,ay,bx2,by2,col,tool],i)=>{const u=(Math.sin(t*.18+i*2)*.5+.5),x=ax+(bx2-ax)*u,y=ay+(by2-ay)*u,du=Math.cos(t*.18+i*2)*(bx2-ax),dv=Math.cos(t*.18+i*2)*(by2-ay),f=Math.abs(du)>Math.abs(dv)?(du>0?0:2):(dv>0?1:3),st=Math.sin(t*5+i)*.3;
-  const H=[[-.5,-.5,0+0,.45,.45,1.6+st*0,"#3e2723"],[0,-.5,0,.45,.45,1.6,"#3e2723"],[-.5,-.5,1.6,1,1,1.6,col],[-.5,-.5,3.2,1,1,1,"#f1c7a0"],[-.6,-.6,4.1,1.2,1.2,.3,"#f9a825"],[-.3,-.75,4.4,.6,.6,.3,"#f9a825"],[-.75,-.4,1.8,.25,.8,1.2,"#f1c7a0"],[.5,-.4,1.8,.25,.8,1.2,"#f1c7a0"]];
-  if(tool==="bucket")H.push([.55,-.3,1.2,.5,.5,.5,"#90a4ae"]);else if(tool==="fork")H.push([.6,-.1,1,.12,.12,3.2,"#8d6e63"],[.5,-.2,4.1,.35,.35,.15,"#9e9e9e"]);else H.push([.55,-.35,1.3,.6,.6,.4,"#d7a86e"]);
-  body(x,y,f,H,2.4,Math.abs(Math.sin(t*5+i))*.15)})
+ for(let i=0;i<5;i++){const m=walk(RANCH.cowP,i,1.2,8);anmPush(a,"cow",m.x,m.y,m.f,0)}
+ for(let i=0;i<4;i++){const m=walk(RANCH.pigP,i+7,1.6,5);anmPush(a,"pig",m.x,m.y,m.f,m.mv?Math.abs(Math.sin(t*6+i))*.2:0)}
+ for(let i=0;i<4;i++){const m=walk(RANCH.shP,i+13,1.1,5);anmPush(a,"sheep",m.x,m.y,m.f,0)}
+ for(let i=0;i<6;i++){const m=walk(RANCH.chP,i+21,3.5,2.5);anmPush(a,"hen",m.x,m.y,m.f,Math.abs(Math.sin(t*9+i))*.2)}
+ const ppl=[[RANCH.barn[0]+RANCH.barn[2]+2,RANCH.barn[1]+9,RANCH.cowP[0]-2,RANCH.cowP[1]+20,"#1565c0"],[RANCH.pigP[2]+2,RANCH.pigP[1]+6,RANCH.pigP[2]+2,RANCH.pigP[3]-4,"#6d4c41"],[RANCH.chP[0]-2,RANCH.chP[1]+2,RANCH.shP[2]+2,RANCH.shP[1]+6,"#2e7d32"]];
+ ppl.forEach(([ax,ay,bx2,by2,col],i)=>{const u=(Math.sin(t*.18+i*2)*.5+.5),x=ax+(bx2-ax)*u,y=ay+(by2-ay)*u,du=Math.cos(t*.18+i*2)*(bx2-ax),dv=Math.cos(t*.18+i*2)*(by2-ay),dr=Math.abs(du)>Math.abs(dv)?(du>0?1:3):(dv>0?0:2);
+  const c=RANCH.ppl&&RANCH.ppl[i]||(RANCH.ppl=RANCH.ppl||[],RANCH.ppl[i]={i:500+i,skin:["#f1c7a0","#d9a77a","#c58a5c"][i],hair:["#3e2723","#9e9e9e","#212121"][i],shirt:["#e57373","#fff8e1","#90caf9"][i],pants:col,shoe:"#37474f",hs:[2,0,1][i],acc:2,accC:"#e8c66a"});
+  try{pv(a,x-2,y-1.5,1,c,0,dr,0,0)}catch(e){}});
 }catch(e){}return a}}

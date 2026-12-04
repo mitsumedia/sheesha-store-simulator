@@ -1,0 +1,55 @@
+/* 牧場の動物と働く人のボクセルモデル（前が +x。形を関数で決めて細かいマスで作る） */
+const ANM={};
+function anmBuild(name,g,bx,fn){const[x0,x1,y0,y1,z0,z1]=bx,S=new Map(),L=[];const k=(i,j,l)=>i+","+j+","+l;
+ for(let x=x0;x<x1-1e-6;x+=g)for(let y=y0;y<y1-1e-6;y+=g)for(let z=z0;z<z1-1e-6;z+=g){const c=fn(x+g/2,y+g/2,z+g/2);if(c)S.set(k(Math.round(x/g),Math.round(y/g),Math.round(z/g)),[x,y,z,c])}
+ for(const[key,v]of S){const[i,j,l]=key.split(",").map(Number);if(S.has(k(i+1,j,l))&&S.has(k(i-1,j,l))&&S.has(k(i,j+1,l))&&S.has(k(i,j-1,l))&&S.has(k(i,j,l+1))&&S.has(k(i,j,l-1)))continue;L.push([v[0],v[1],v[2],v[3],g])}
+ return ANM[name]=L}
+{const E=(x,y,z,cx,cy,cz,rx,ry,rz)=>((x-cx)/rx)**2+((y-cy)/ry)**2+((z-cz)/rz)**2<=1,B=(x,y,z,a,b,c,d,e,f)=>x>=a&&x<=b&&y>=c&&y<=d&&z>=e&&z<=f,h=(x,y,z)=>{let v=Math.sin(x*12.9898+y*78.233+z*37.719)*43758.5;return v-Math.floor(v)};
+/* 牛（ホルスタイン） */
+anmBuild("cow",.25,[-3.4,4.0,-1.5,1.5,0,4.6],(x,y,z)=>{
+ if(E(x,y,z,-.1,0,2.75,2.75,1.25,1.05)){if(z<1.95&&x>-1.9&&x<-.6&&Math.abs(y)<.6)return"#f8bbd0";for(const[px,py,pz,r]of[[-1.6,-1,3.2,.9],[.4,-1.1,2.4,.8],[1.4,.9,3.3,.75],[-.8,1.1,2.2,.85],[-.2,0,3.8,.7],[1.9,-.6,2.9,.5],[-2.4,.4,2.9,.6]])if(E(x,y,z,px,py,pz,r,r*1.2,r))return"#1f1f1f";return"#fafafa"}
+ for(const[lx,ly]of[[-1.9,-.65],[-1.9,.65],[1.6,-.65],[1.6,.65]])if(E(x,y,z,lx,ly,1,.32,.32,1.3)&&z<2)return z<.3?"#3e2723":"#f5f5f5";
+ if(E(x,y,z,3.05,0,3.15,.85,.7,.72)){if(x>3.55&&z<3.0)return x>3.75&&Math.abs(y)>.18&&Math.abs(y)<.32&&z<2.8?"#5d4037":"#f4a3b5";if(Math.abs(y)>.45&&x>3.05&&x<3.45&&z>3.2&&z<3.55)return"#111";return z>3.5&&x<3.3?"#1f1f1f":"#fafafa"}
+ if(E(x,y,z,2.5,0,3.05,.55,.5,.5))return"#fafafa";
+ if(B(x,y,z,2.6,2.9,-1.05,1.05,3.25,3.55)&&Math.abs(y)>.55)return Math.abs(y)>.85?"#ffccbc":"#1f1f1f";
+ if(B(x,y,z,2.75,2.95,-.55,.55,3.6,3.85)&&Math.abs(y)>.3)return"#efe3c8";
+ if(B(x,y,z,-3.1,-2.8,-.15,.15,1,3.3))return z<1.4?"#1f1f1f":"#f5f5f5";return null});
+/* 豚 */
+anmBuild("pig",.25,[-2.4,2.8,-1.1,1.1,0,2.8],(x,y,z)=>{
+ if(E(x,y,z,0,0,1.45,2,1,.95)){return h(x*3|0,y*3|0,z*3|0)<.1?"#f48fb1":"#f8a5c2"}
+ for(const[lx,ly]of[[-1.2,-.5],[-1.2,.5],[1.1,-.5],[1.1,.5]])if(B(x,y,z,lx-.22,lx+.22,ly-.22,ly+.22,0,.8))return z<.2?"#ad5a74":"#f48fb1";
+ if(E(x,y,z,2.2,0,1.75,.25,.42,.32))return Math.abs(y)>.1&&Math.abs(y)<.25&&x>2.35?"#ad1457":"#f06292";
+ if(B(x,y,z,1.55,1.75,-.75,.75,2.2,2.45)&&Math.abs(y)>.45)return"#111";
+ if(B(x,y,z,1.1,1.6,-.85,.85,2.35,2.75)&&Math.abs(y)>.35&&z<2.75-(Math.abs(y)-.35)*.5)return"#f06292";
+ if(E(x,y,z,-2.05,0,1.9,.15,.3,.3)&&!E(x,y,z,-2.05,0,1.9,.15,.15,.15))return"#f06292";return null});
+/* 羊 */
+anmBuild("sheep",.25,[-2.2,2.6,-1.3,1.3,0,3.4],(x,y,z)=>{
+ const w=E(x,y,z,-.1,0,1.9,1.75,1.05,.95)||E(x,y,z,-.6,0,2.35,.9,.8,.6)||E(x,y,z,.6,0,2.3,.8,.8,.6);if(w)return h(x*4|0,y*4|0,z*4|0)<.35?"#eeeeee":"#fafafa";
+ for(const[lx,ly]of[[-1.1,-.45],[-1.1,.45],[.9,-.45],[.9,.45]])if(B(x,y,z,lx-.15,lx+.15,ly-.15,ly+.15,0,1.2))return"#2b2b2b";
+ if(E(x,y,z,1.95,0,2.35,.5,.42,.48)){if(Math.abs(y)>.25&&x>1.95&&x<2.25&&z>2.4&&z<2.65)return"#f5f5f5";return"#2b2b2b"}
+ if(E(x,y,z,1.65,0,2.85,.38,.5,.25))return"#fafafa";
+ if(B(x,y,z,1.65,1.9,-.85,.85,2.25,2.5)&&Math.abs(y)>.45)return"#2b2b2b";return null});
+/* ニワトリ */
+anmBuild("hen",.15,[-.9,1.1,-.5,.5,0,1.9],(x,y,z)=>{
+ if(E(x,y,z,0,0,.75,.55,.38,.4))return Math.abs(y)>.28&&z>.6&&z<.95&&x<.25?"#e0e0e0":"#fafafa";
+ if(E(x,y,z,-.55,0,1.05,.2,.12,.42)&&x<-.35)return"#fafafa";
+ if(E(x,y,z,.45,0,1.25,.24,.2,.27)){if(Math.abs(y)>.12&&x>.5&&z>1.25&&z<1.38)return"#111";return"#fafafa"}
+ if(B(x,y,z,.62,.85,-.06,.06,1.14,1.26))return"#ffa000";
+ if(B(x,y,z,.3,.6,-.06,.06,1.48,1.72)&&z<1.72-Math.abs(x-.45)*1.2)return"#e53935";
+ if(B(x,y,z,.62,.74,-.06,.06,.95,1.14))return"#e53935";
+ if(B(x,y,z,-.12,.02,-.2,.2,0,.38)&&Math.abs(y)>.08)return"#ffa000";return null});
+/* 働く人（麦わら帽子・オーバーオール・長ぐつ） */
+const farmer=(col)=>(x,y,z)=>{
+ for(const ly of[-.45,.45])if(B(x,y,z,-.4,.4,ly-.4,ly+.4,0,3.6))return z<1.2?"#37474f":col;
+ if(B(x,y,z,-.5,.5,-.95,.95,3.6,6.6)){if(x>.4&&Math.abs(y)<.55&&z<6.2)return col;if(x>.4&&Math.abs(y-.0)<.95&&z>5.9&&Math.abs(Math.abs(y)-.45)<.12)return col;return z>3.6&&(x<=.4)&&z>5.2&&Math.abs(y)>.55?"#e57373":(x>.4?"#e57373":col)}
+ for(const ly of[-1.25,1.25])if(B(x,y,z,-.3,.3,ly-.3,ly+.3,3.9,6.6))return z<4.4?"#f1c7a0":"#e57373";
+ if(B(x,y,z,-.6,.6,-.65,.65,6.6,8)){if(x>.55&&z>7.1&&z<7.4&&Math.abs(y)>.15&&Math.abs(y)<.4)return"#222";return"#f1c7a0"}
+ if(B(x,y,z,-1.2,1.2,-1.2,1.2,7.8,8.1))return"#e8c66a";if(B(x,y,z,-.65,.65,-.65,.65,8.1,8.8))return z<8.35?"#c62828":"#e8c66a";return null};
+anmBuild("farmerB",.3,[-1.3,1.3,-1.6,1.6,0,8.9],farmer("#1565c0"));anmBuild("farmerG",.3,[-1.3,1.3,-1.6,1.6,0,8.9],farmer("#2e7d32"));anmBuild("farmerR",.3,[-1.3,1.3,-1.6,1.6,0,8.9],farmer("#6d4c41"));
+}
+/* 向きをつけて置く（f:0=+x,1=+y,2=-x,3=-y） */
+const ANMR={},ANMS={cow:2.1,pig:1.5,sheep:1.6,hen:1.3};
+function anmRot(name,f){const k=name+f;if(ANMR[k])return ANMR[k];const L=ANM[name];if(!L)return null;const S=ANMS[name]||1;return ANMR[k]=L.map(([vx,vy,vz,c,s0])=>{vx*=S;vy*=S;vz*=S;const s=s0*S;let X,Y;if(f===0){X=vx;Y=vy}else if(f===2){X=-vx-s;Y=-vy-s}else if(f===1){X=-vy-s;Y=vx}else{X=vy;Y=-vx-s}return[X,Y,vz,c,undefined,s]})}
+function anmPush(a,name,x,y,f,bob){const L=anmRot(name,f);if(!L)return;bob=bob||0;
+ if(typeof GLD!=="undefined"&&GLD.on){GLD.objs.push({L,o:[x,y,bob],s:1});return}
+ for(const v of L)a.push([x+v[0],y+v[1],v[2]+bob,v[3],undefined,v[5]])}
