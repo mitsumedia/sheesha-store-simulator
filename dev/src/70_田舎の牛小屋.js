@@ -37,5 +37,5 @@ const RANCH={on:0};
  const ppl=[[RANCH.barn[0]+RANCH.barn[2]+2,RANCH.barn[1]+9,RANCH.cowP[0]-2,RANCH.cowP[1]+20,"#1565c0"],[RANCH.pigP[2]+2,RANCH.pigP[1]+6,RANCH.pigP[2]+2,RANCH.pigP[3]-4,"#6d4c41"],[RANCH.chP[0]-2,RANCH.chP[1]+2,RANCH.shP[2]+2,RANCH.shP[1]+6,"#2e7d32"]];
  ppl.forEach(([ax,ay,bx2,by2,col],i)=>{const u=(Math.sin(t*.18+i*2)*.5+.5),x=ax+(bx2-ax)*u,y=ay+(by2-ay)*u,du=Math.cos(t*.18+i*2)*(bx2-ax),dv=Math.cos(t*.18+i*2)*(by2-ay),dr=Math.abs(du)>Math.abs(dv)?(du>0?1:3):(dv>0?0:2);
   const c=RANCH.ppl&&RANCH.ppl[i]||(RANCH.ppl=RANCH.ppl||[],RANCH.ppl[i]={i:500+i,skin:["#f1c7a0","#d9a77a","#c58a5c"][i],hair:["#3e2723","#9e9e9e","#212121"][i],shirt:["#e57373","#fff8e1","#90caf9"][i],pants:col,shoe:"#37474f",hs:[2,0,1][i],acc:2,accC:"#e8c66a"});
-  try{pv(a,x-2,y-1.5,1,c,0,dr,0,0)}catch(e){}});
+  try{if(!(typeof cutHid==='function'&&cutHid(x,y,K))&&!shopHid(x,y,2,K)&&!shopHid(x,y,9,K))pv(a,x-2,y-1.5,1,c,0,dr,0,0)}catch(e){}});
 }catch(e){}return a}}

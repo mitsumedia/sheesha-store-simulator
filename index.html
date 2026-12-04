@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🗑 データをリセットする</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.282</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.283</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -3684,7 +3684,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="1.0.282";
+const GVER="1.0.283";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -8750,7 +8750,7 @@ const RANCH={on:0};
  const ppl=[[RANCH.barn[0]+RANCH.barn[2]+2,RANCH.barn[1]+9,RANCH.cowP[0]-2,RANCH.cowP[1]+20,"#1565c0"],[RANCH.pigP[2]+2,RANCH.pigP[1]+6,RANCH.pigP[2]+2,RANCH.pigP[3]-4,"#6d4c41"],[RANCH.chP[0]-2,RANCH.chP[1]+2,RANCH.shP[2]+2,RANCH.shP[1]+6,"#2e7d32"]];
  ppl.forEach(([ax,ay,bx2,by2,col],i)=>{const u=(Math.sin(t*.18+i*2)*.5+.5),x=ax+(bx2-ax)*u,y=ay+(by2-ay)*u,du=Math.cos(t*.18+i*2)*(bx2-ax),dv=Math.cos(t*.18+i*2)*(by2-ay),dr=Math.abs(du)>Math.abs(dv)?(du>0?1:3):(dv>0?0:2);
   const c=RANCH.ppl&&RANCH.ppl[i]||(RANCH.ppl=RANCH.ppl||[],RANCH.ppl[i]={i:500+i,skin:["#f1c7a0","#d9a77a","#c58a5c"][i],hair:["#3e2723","#9e9e9e","#212121"][i],shirt:["#e57373","#fff8e1","#90caf9"][i],pants:col,shoe:"#37474f",hs:[2,0,1][i],acc:2,accC:"#e8c66a"});
-  try{pv(a,x-2,y-1.5,1,c,0,dr,0,0)}catch(e){}});
+  try{if(!(typeof cutHid==='function'&&cutHid(x,y,K))&&!shopHid(x,y,2,K)&&!shopHid(x,y,9,K))pv(a,x-2,y-1.5,1,c,0,dr,0,0)}catch(e){}});
 }catch(e){}return a}}
 /* 牧場の動物と働く人のボクセルモデル（前が +x。形を関数で決めて細かいマスで作る） */
 const ANM={};
@@ -8802,9 +8802,11 @@ const farmer=(col)=>(x,y,z)=>{
 anmBuild("farmerB",.3,[-1.3,1.3,-1.6,1.6,0,8.9],farmer("#1565c0"));anmBuild("farmerG",.3,[-1.3,1.3,-1.6,1.6,0,8.9],farmer("#2e7d32"));anmBuild("farmerR",.3,[-1.3,1.3,-1.6,1.6,0,8.9],farmer("#6d4c41"));
 }
 /* 向きをつけて置く（f:0=+x,1=+y,2=-x,3=-y） */
-const ANMR={},ANMS={cow:2.1,pig:1.6,sheep:1.6,hen:1.4};
+/* お店の陰（カメラから見てお店の向こう側）にいるものは描かない：お店の壁やガラスの枠の上に出ないように */
+function shopHid(x,y,z,k){const xs=FLT.map(t=>t[0]),ys=FLT.map(t=>t[1]),SB=[Math.min(...xs)*6-1,(Math.max(...xs)+1)*6+1,Math.min(...ys)*6-1,(Math.max(...ys)+1)*6+1,0,30],d=[k.cx,k.cy,k.cz],P=[x,y,z];let t0=0,t1=1e4;const mn=[SB[0],SB[2],SB[4]],mx=[SB[1],SB[3],SB[5]];for(let i=0;i<3;i++){if(Math.abs(d[i])<1e-6){if(P[i]<mn[i]||P[i]>mx[i])return false;continue}let a=(mn[i]-P[i])/d[i],b=(mx[i]-P[i])/d[i];if(a>b){const q=a;a=b;b=q}if(a>t0)t0=a;if(b<t1)t1=b;if(t0>t1)return false}return true}
+const ANMR={},ANMS={cow:2,pig:1.5,sheep:1.5,hen:2};
 function anmRot(name,f){const k=name+f;if(ANMR[k])return ANMR[k];const L=ANM[name];if(!L)return null;const S=ANMS[name]||1;return ANMR[k]=L.map(([vx,vy,vz,c,s0])=>{vx*=S;vy*=S;vz*=S;const s=s0*S;let X,Y;if(f===0){X=vx;Y=vy}else if(f===2){X=-vx-s;Y=-vy-s}else if(f===1){X=-vy-s;Y=vx}else{X=vy;Y=-vx-s}return[X,Y,vz,c,undefined,s]})}
-function anmPush(a,name,x,y,f,bob){const L=anmRot(name,f);if(!L)return;bob=bob||0;
+function anmPush(a,name,x,y,f,bob){const L=anmRot(name,f);if(!L)return;bob=Math.round((bob||0)*8)/8;x=Math.round(x*8)/8;y=Math.round(y*8)/8;try{const K=camVec();if((typeof cutHid==='function'&&cutHid(x,y,K))||shopHid(x,y,1.5,K)||shopHid(x,y,5,K))return}catch(e){}
  if(typeof GLD!=="undefined"&&GLD.on){GLD.objs.push({L,o:[x,y,bob],s:1});return}
  for(const v of L)a.push([x+v[0],y+v[1],v[2]+bob,v[3],undefined,v[5]])}
 /* 四角ベースの動物（ゲームのキャラと同じく直方体の組み合わせ、0.25の細かさで模様） */

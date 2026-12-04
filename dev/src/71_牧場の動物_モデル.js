@@ -48,9 +48,11 @@ const farmer=(col)=>(x,y,z)=>{
 anmBuild("farmerB",.3,[-1.3,1.3,-1.6,1.6,0,8.9],farmer("#1565c0"));anmBuild("farmerG",.3,[-1.3,1.3,-1.6,1.6,0,8.9],farmer("#2e7d32"));anmBuild("farmerR",.3,[-1.3,1.3,-1.6,1.6,0,8.9],farmer("#6d4c41"));
 }
 /* 向きをつけて置く（f:0=+x,1=+y,2=-x,3=-y） */
-const ANMR={},ANMS={cow:2.1,pig:1.6,sheep:1.6,hen:1.4};
+/* お店の陰（カメラから見てお店の向こう側）にいるものは描かない：お店の壁やガラスの枠の上に出ないように */
+function shopHid(x,y,z,k){const xs=FLT.map(t=>t[0]),ys=FLT.map(t=>t[1]),SB=[Math.min(...xs)*6-1,(Math.max(...xs)+1)*6+1,Math.min(...ys)*6-1,(Math.max(...ys)+1)*6+1,0,30],d=[k.cx,k.cy,k.cz],P=[x,y,z];let t0=0,t1=1e4;const mn=[SB[0],SB[2],SB[4]],mx=[SB[1],SB[3],SB[5]];for(let i=0;i<3;i++){if(Math.abs(d[i])<1e-6){if(P[i]<mn[i]||P[i]>mx[i])return false;continue}let a=(mn[i]-P[i])/d[i],b=(mx[i]-P[i])/d[i];if(a>b){const q=a;a=b;b=q}if(a>t0)t0=a;if(b<t1)t1=b;if(t0>t1)return false}return true}
+const ANMR={},ANMS={cow:2,pig:1.5,sheep:1.5,hen:2};
 function anmRot(name,f){const k=name+f;if(ANMR[k])return ANMR[k];const L=ANM[name];if(!L)return null;const S=ANMS[name]||1;return ANMR[k]=L.map(([vx,vy,vz,c,s0])=>{vx*=S;vy*=S;vz*=S;const s=s0*S;let X,Y;if(f===0){X=vx;Y=vy}else if(f===2){X=-vx-s;Y=-vy-s}else if(f===1){X=-vy-s;Y=vx}else{X=vy;Y=-vx-s}return[X,Y,vz,c,undefined,s]})}
-function anmPush(a,name,x,y,f,bob){const L=anmRot(name,f);if(!L)return;bob=bob||0;
+function anmPush(a,name,x,y,f,bob){const L=anmRot(name,f);if(!L)return;bob=Math.round((bob||0)*8)/8;x=Math.round(x*8)/8;y=Math.round(y*8)/8;try{const K=camVec();if((typeof cutHid==='function'&&cutHid(x,y,K))||shopHid(x,y,1.5,K)||shopHid(x,y,5,K))return}catch(e){}
  if(typeof GLD!=="undefined"&&GLD.on){GLD.objs.push({L,o:[x,y,bob],s:1});return}
  for(const v of L)a.push([x+v[0],y+v[1],v[2]+bob,v[3],undefined,v[5]])}
 /* 四角ベースの動物（ゲームのキャラと同じく直方体の組み合わせ、0.25の細かさで模様） */
