@@ -206,7 +206,7 @@ const j=await api({a:"gift",uid:c.uid,token:c.token,pass:v});G.money+=j.money||0
 const t=[j.money?yen(j.money):"",j.tix?"🎟 招待チケット×"+j.tix:""].concat(rx).filter(Boolean).join("・");log("🎁 あいことば「"+(j.title||"")+"」を受け取った！ "+t);
 sysM(`<div style="text-align:center"><div style="font-size:44px">🎁</div><b>${esc(j.title||"あいことば")}</b><div style="font-size:18px;font-weight:700;margin:10px 0">${esc(t)}</div>${j.msg?`<div class="m" style="font-size:13px;line-height:1.6">${esc(j.msg)}</div>`:""}<button data-sx class="on" style="width:100%;margin-top:12px">受け取った</button></div>`);cloudSave()}catch(er){b.disabled=false;sysMsg("gfm",esc(er.message),1)}return}
 if(id==="polb"){sysM(`<b>📄 規約・プライバシー・お問い合わせ</b><div style="display:flex;flex-direction:column;gap:6px;margin-top:10px"><a href="privacy.html" target="_blank" rel="noopener"><button style="width:100%">🔒 プライバシーポリシー</button></a><a href="terms.html" target="_blank" rel="noopener"><button style="width:100%">📜 利用規約</button></a><a href="about.html" target="_blank" rel="noopener"><button style="width:100%">🏢 運営者情報・お問い合わせ</button></a></div><div class="m" style="font-size:11px;margin-top:10px;text-align:center">運営：ミツメディア／info@mitsumedia.xyz</div>`);return}
-if(id==="verl"){R.vtap=(R.vtap||[]).filter(t=>t>Date.now()-3000);R.vtap.push(Date.now());if(R.vtap.length>=5){R.vtap=[];admUI()}return}
+
 });
 function giftUI(){const c=cl();if(false){sysM(`<b>🎁 あいことば</b><div style="font-size:13px;line-height:1.7;margin:8px 0">あいことばを使うには、先に<b>引き継ぎコード</b>の発行が必要です（1人1回ずつ受け取れるようにするため）。</div><button id="cdb" class="on" style="width:100%">🔑 引き継ぎコードを発行する</button>`);return}
 sysM(`<b>🎁 あいことば</b><div class="m" style="font-size:12px;margin:6px 0">運営からのお知らせなどで届いた「あいことば」を入れてください</div><input id="gfin" ${INP} placeholder="あいことば" autocomplete="off"><button id="gfok" class="on" style="width:100%">受け取る</button><div id="gfm" style="font-size:12px;margin-top:4px"></div>`)}
@@ -214,7 +214,7 @@ sysM(`<b>🎁 あいことば</b><div class="m" style="font-size:12px;margin:6px
 {const _st=settle;settle=function(){const r=_st.apply(this,arguments);try{if(cl())setTimeout(cloudSave,50)}catch(e){}return r}}
 /* 最初の精算が終わって翌月へ進んだら、自動でコードを発行して表示 */
 {const _nm=nextMonth;nextMonth=function(){const r=_nm.apply(this,arguments);try{if(G.setup&&!G.cdAsk2&&!cl()&&!G.over&&/^https?:/.test(location.protocol)){G.cdAsk2=1;save();setTimeout(async()=>{try{const j=await api({a:"issue",...cmeta(),...(await cpack())});clSet({uid:j.uid,token:j.token,code:j.code,at:j.at});log("🔑 引き継ぎコードを発行しました（"+j.code+"）");codeUI(true)}catch(e){toast("🔑 データが消えたときのために、☰ →「データ・お知らせ」から<b>引き継ぎコード</b>を発行しておこう",6000)}},600)}}catch(e){}return r}}
-/* ===== 管理ページ（バージョン表記を5回タップ） ===== */
+/* ===== 管理ページ（URLの最後に #admin をつけて開くとログイン画面） ===== */
 let AP="";
 const aapi=o=>api({...o,apass:AP});
 function admUI(){sysM(`<b>🛠 管理ページ</b><input id="apin" type="password" ${INP} placeholder="管理パスワード" autocomplete="current-password"><button id="apok" class="on" style="width:100%">ログイン</button><div id="apm" style="font-size:12px;margin-top:4px"></div>`)}
@@ -446,3 +446,6 @@ g.lineWidth=fs*.34;g.strokeStyle="rgba(0,0,0,.25)";g.strokeText(t,3,4);g.lineWid
 try{document.head.insertAdjacentHTML("beforeend","<style>.taxn,.taxn *{color:#3b2a12!important;opacity:1!important}.taxn>b:first-child{color:#b5520e!important}</style>")}catch(e){}
 {const P=n=>(CKP.find(q=>q[0].includes(n))||CKP[0])[1];CKP.push(["📷 カメラ目線",{front:1}],["✌️ 正面ピース",Object.assign({},P("ピース"),{front:1,arms:[["L","peace"],["R","down"]],arms2:[["L","down"],["R","peace"]]})],["💕 正面ハート",(()=>{const q=P("ハート"),lw=A=>A.map(e=>typeof e[2]==="function"?[e[0],e[1],(a,x,y,z,o)=>e[2](a,x,y,z-2.2,o)].concat(e.slice(3)):e);return Object.assign({},q,{front:1,arms:lw(q.arms),arms2:lw(q.arms2||[])})})()])}
 
+
+/* #admin で開いたら管理ページのログインを出す */
+{const go=()=>{if(/^#admin$/i.test(location.hash)||/[?&]admin\b/i.test(location.search))setTimeout(()=>{try{admUI()}catch(e){}},600)};window.addEventListener("load",go);window.addEventListener("hashchange",go)}
