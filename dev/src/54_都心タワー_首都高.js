@@ -1,8 +1,8 @@
 /* 都心：お店の奥に建設中の電波塔（都心で営業した日数で育つ。84日＝1年で完成）と首都高・ビルのバリエーション */
-const TKDAYS=84;
+const TKDAYS=84;const HWY={on:0};
 function tkP(){return Math.max(0,Math.min(1,(G.tkD|0)/TKDAYS))}
 function tkStage(){const p=tkP();return p>=1?5:Math.floor(p*5)}
-{const _asx=areaScn;areaScn=function(z){const r=_asx.apply(this,arguments);if(z!==0)return r;try{
+{const _asx=areaScn;areaScn=function(z){const r=_asx.apply(this,arguments);HWY.on=0;if(z!==0)return r;try{
 const xs=FLT.map(t=>t[0]),ys=FLT.map(t=>t[1]),L=Math.min(...xs)*6,Rr=(Math.max(...xs)+1)*6,T=Math.min(...ys)*6,B=(Math.max(...ys)+1)*6,Y0=T-70,Y1=B+60;
 let sd=977+((G.loc&&G.loc.v)|0)*31;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},pick=a=>a[Math.floor(rn()*a.length)];
 const n0=SCN.length,bx=(x,y,z2,w,d,h,c,win,ne)=>SCN.push({x,y,z:z2,w,d,h,c,t:2,win,ne}),gr=(x,y,w,d,c)=>GRD.push({x,y,w,d,c});
@@ -36,7 +36,7 @@ bx(HX,Y0-40,HZ,HW,Y1-Y0+80,2.4,"#bdbdbd");bx(HX,Y0-40,HZ+2.4,HW,Y1-Y0+80,.3,"#61
 for(let y=Y0-40;y<Y1+40;y+=8)bx(HX+HW/2-.2,y,HZ+2.7,.4,4,.05,"#fafafa");
 for(let y=Y0-38;y<Y1+40;y+=40)bx(HX+HW-1.4,y,HZ+2.4,.5,.5,12,"#757575"),bx(HX+HW-4,y-.3,HZ+14,3,1,1,"#fff59d",0,1);
 const car=(x,y,c)=>{bx(x,y,HZ+3.4,6.6,18,2.6,c);bx(x+.4,y+4,HZ+6,5.8,9,2,"#263238");for(const yy of[y+2,y+13])for(const xx of[x-.2,x+5.8])bx(xx,yy,HZ+2.7,1,2.6,1.6,"#212121")};
-for(let i=0;i<5;i++)car(HX+(i%2?2:HW-9),Y0-20+i*38+rn()*10,pick(["#eceff1","#212121","#c62828","#1565c0","#9e9e9e"]));
+HWY.on=1;HWY.x=HX;HWY.w=HW;HWY.z=HZ;HWY.y0=Y0-40;HWY.y1=Y1+40;
 bx(HX+2,T-6,HZ+2.7,14,.6,6,"#2e7d32");bx(HX+2.3,T-6.1,HZ+3,13.4,.2,5.4,"#43a047",0,1);
 SCN.slice(n1).forEach(b=>{b.hs=1;b.keep=1;b.t=0});
 /* ── ビルのバリエーション：ガラスの色・王冠・段々 ── */
@@ -45,3 +45,11 @@ SCN.slice(0,n0).filter(b=>b.t===2&&b.h>30&&!b.keep&&!b.hs).forEach((b,i)=>{const
  if(i%4===1&&b.w>8&&b.d>8)bx(b.x+2,b.y+2,b.z+b.h,b.w-4,b.d-4,b.h*.12,b.c,b.win);
  if(i%6===3)bx(b.x+b.w/2-2,b.y+b.d/2-2,b.z+b.h,4,4,5,"#ffca28",0,1)})
 }catch(e){try{console.error("tower",e)}catch(_){}}return r}}
+
+/* 首都高の車を走らせる（2車線・反対向き） */
+{const _dy=dyn;dyn=function(){const a=_dy.apply(this,arguments);try{if(!HWY.on||typeof areaZ!=="function"||areaZ()!==0)return a;const t=performance.now()/1000,L=HWY.y1-HWY.y0,C=["#eceff1","#212121","#c62828","#1565c0","#9e9e9e","#f9a825"],q=1.1;
+ for(let i=0;i<6;i++){const dir=i%2?1:-1,sp=16+(i*7)%9,ph=(i*67)%L;let y=((t*sp*dir+ph)%L+L)%L+HWY.y0;const x=HWY.x+(dir>0?2:HWY.w-8.6),z=HWY.z+2.7,col=C[i%C.length];
+  for(let xx=0;xx<6;xx+=q)for(let yy=0;yy<16;yy+=q){a.push([x+xx,y+yy,z+.6,col,undefined,q]);if(yy>=4&&yy<12)a.push([x+xx,y+yy,z+.6+q,yy>=5&&yy<11&&xx>.5&&xx<5?"#263238":col,undefined,q])}
+  for(const yy of[1.5,12.5])for(const xx of[-.2,5.4])a.push([x+xx,y+yy,z,"#212121",undefined,.9]);
+  const fy=dir>0?y+16-.6:y;a.push([x+.6,fy,z+1.1,dir>0?"#fff8c0":"#ff3d3d",undefined,.6],[x+4.8,fy,z+1.1,dir>0?"#fff8c0":"#ff3d3d",undefined,.6])}
+}catch(e){}return a}}
