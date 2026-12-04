@@ -380,7 +380,6 @@ const XEV=[
  {id:"gomihiroi",n:"ゴミ拾いボランティア",r:3,dur:60,d:1,talk:["外でゴミ拾いしてる人たちがいましたね"],parts:[...[-8,-3,2,7,12].map((y,i)=>XPp(-10-(i%2)*3,y,i%2?0:2,LK(null,["#cddc39"],5,["#3b3b4a"],{acc:2}),["tongs"]))]},
  {id:"tissue",n:"ティッシュ配り",r:3,dur:120,only:[0,1,2],parts:[XPp(-8,-4,3,LK(null,["#e53935","#1e88e5"],5,["#212121"],{acc:2}),["tissue"]),XPp(-8,8,3,LK(null,["#e53935","#1e88e5"],5,["#212121"],{acc:2}),["tissue"])]},
  {id:"anketo",n:"街頭アンケート",r:3,dur:60,d:1,parts:[XPp(-9,0,3,LK(null,["#fafafa"],2,["#263238"]),["clip"]),XPp(-12,2,1,null)]},
- {id:"kaiten",n:"向かいの店の開店祝い",r:4,dur:180,d:1,talk:["向かいのお店、新しくオープンしたみたいですね"],parts:[XOb("hanawa",-40,-8,{col:"#f48fb1"}),XOb("hanawa",-40,-2,{col:"#fff59d"}),XOb("hanawa",-40,4,{col:"#ce93d8"}),XOb("arch",-41,-14),XPp(-37,10,1,LK(null,["#212121"],2,["#212121"]),["tissue"])]},
  {id:"jaf",n:"車の故障（ロードサービス待ち）",r:4,dur:120,lane:1,talk:["前で車が止まってましたね、故障かな"],parts:[XOb("hazard",-28,-6,{lane:1}),XPp(-34,0,1,null,["phone"]),XC("wrecker",1,-36,{in:.5,fl:1}),XOb("cone",-28,-14)]},
  {id:"panku",n:"タイヤのパンク",r:3,dur:60,lane:-1,parts:[XC("comp",-1,-4),XPp(-14,-2,3,null,["phone"]),XOb("cone",-20,-14)]},
  {id:"maigo",n:"迷子の犬さがし",r:3,dur:60,parts:[XPp(-9,-2,3,null,["sign:#fafafa"]),XPp(-36,4,1,null,["sign:#fafafa"])]},
