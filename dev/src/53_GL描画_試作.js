@@ -20,6 +20,7 @@ const GLCOL={};
 function glRGBA(c){let r=GLCOL[c];if(r)return r;let a=[200,200,200,255];try{const h=hx6(c);if(typeof h==="string"&&h[0]==="#"){const n=parseInt(h.slice(1,7),16);a=[n>>16&255,n>>8&255,n&255,h.length>=9?parseInt(h.slice(7,9),16):255]}
 else if(typeof h==="string"&&/^rgba?\(/.test(h)){const m=h.match(/[\d.]+/g).map(Number);a=[m[0],m[1],m[2],m.length>3?Math.round(m[3]*255):255]}}catch(e){}return GLCOL[c]=a}
 /* ブロックの一覧 → 面のデータ（隣に隠れた面は作らない）。上の面は明るさ1、x向きの面は0.62、y向きの面は0.82（今の描き方と同じ） */
+let GLSNOW=0;const glSnowC=c=>{const t=GLSNOW>=1?.95:.85;return[Math.round(c[0]+(243-c[0])*t),Math.round(c[1]+(246-c[1])*t),Math.round(c[2]+(250-c[2])*t),c[3]]};
 function glGeom(L,nomask,BX){BX=BX||[];if(!nomask)fcMask(L);else for(const v of L)v.m=0;let nf=0;for(const b of BX)nf+=b.q?1:5;for(const v of L){const m=v.m|0;nf+=5-((m&1?1:0)+(m&2?1:0)+(m&4?1:0)+(m&8?1:0)+(m&16?1:0))}
 const P=new Float32Array(nf*12),Cc=new Uint8Array(nf*16),I=new Uint32Array(nf*6),CT=new Float32Array(nf*8);let f=0,dmin=1e9,dmax=-1e9,KX=0,KY=0;
 const face=(x0,y0,z0,ax,ay,az,bx,by,bz,rgb,sh)=>{const pi=f*12;P[pi]=x0;P[pi+1]=y0;P[pi+2]=z0;P[pi+3]=x0+ax;P[pi+4]=y0+ay;P[pi+5]=z0+az;P[pi+6]=x0+ax+bx;P[pi+7]=y0+ay+by;P[pi+8]=z0+az+bz;P[pi+9]=x0+bx;P[pi+10]=y0+by;P[pi+11]=z0+bz;
@@ -29,7 +30,7 @@ for(const v of L){const s=v[5]||1,x=v[0],y=v[1],z=v[2],m=v.m|0,rgb=glRGBA(v[3]);
 if(!(m&16))face(x,y,z+s,s,0,0,0,s,0,rgb,1);if(!(m&1))face(x+s,y,z,0,s,0,0,0,s,rgb,.62);if(!(m&2))face(x,y,z,0,s,0,0,0,s,rgb,.62);if(!(m&4))face(x,y+s,z,s,0,0,0,0,s,rgb,.82);if(!(m&8))face(x,y,z,s,0,0,0,0,s,rgb,.82)}
 for(const b of BX){const rgb=glRGBA(b.c),sa=b.fl?1:.62,sb=b.fl?1:.82;let x=b.x,y=b.y,z=b.z,w=b.w,d=b.d,h=b.h;
 /* 大きな建物の面にぴったり付いた小さな部品（看板・帯・窓など）がちらつかないよう、小さい部品ほどほんの少しだけ外へふくらませる */
-if(!b.q){const mn=Math.min(w,d,h),e=mn<1?.05:mn<4?.035:mn<10?.015:0;if(e){x-=e;y-=e;w+=2*e;d+=2*e;h+=e}}KX=b.kx!=null?b.kx:x+w/2;KY=b.ky!=null?b.ky:y+d/2;if(b.q){if(b.q==="x")face(x,y,z,0,d,0,0,0,h,rgb,1);else if(b.q==="y")face(x,y,z,w,0,0,0,0,h,rgb,1);else face(x,y,z,w,0,0,0,d,0,rgb,1);continue}face(x,y,z+h,w,0,0,0,d,0,rgb,1);face(x+w,y,z,0,d,0,0,0,h,rgb,sa);face(x,y,z,0,d,0,0,0,h,rgb,sa);face(x,y+d,z,w,0,0,0,0,h,rgb,sb);face(x,y,z,w,0,0,0,0,h,rgb,sb)}
+if(!b.q){const mn=Math.min(w,d,h),e=mn<1?.05:mn<4?.035:mn<10?.015:0;if(e){x-=e;y-=e;w+=2*e;d+=2*e;h+=e}}KX=b.kx!=null?b.kx:x+w/2;KY=b.ky!=null?b.ky:y+d/2;if(b.q){if(b.q==="x")face(x,y,z,0,d,0,0,0,h,rgb,1);else if(b.q==="y")face(x,y,z,w,0,0,0,0,h,rgb,1);else face(x,y,z,w,0,0,0,d,0,rgb,1);continue}face(x,y,z+h,w,0,0,0,d,0,(GLSNOW>0&&!b.fl&&!b.ne&&h>.3&&z+h>.5&&w>.6&&d>.6)?glSnowC(rgb):rgb,1);face(x+w,y,z,0,d,0,0,0,h,rgb,sa);face(x,y,z,0,d,0,0,0,h,rgb,sa);face(x,y+d,z,w,0,0,0,0,h,rgb,sb);face(x,y,z,w,0,0,0,0,h,rgb,sb)}
 return{P,C:Cc,I,CT,n:f*6}}
 function glUpload(name,L0,nomask,bx){const gl=GLR.gl,L=L0.map(v=>[v[0],v[1],v[2],v[3],v[4],v[5]||1]);let b=typeof name==="object"?name:GLR.bufs[name];if(!b){b={};GLR.bufs[name]=b}if(!b.p){b.p=gl.createBuffer();b.c=gl.createBuffer();b.i=gl.createBuffer();b.n=0}
 const op=L.filter(v=>glRGBA(v[3])[3]>=250),tr=L.filter(v=>glRGBA(v[3])[3]<250);const a=glGeom(op,nomask,bx),t=glGeom(tr,nomask);
@@ -173,7 +174,7 @@ catch(e){GLR.fail=1;try{console.error("GL",e)}catch(_){}return _ds0.apply(this,a
 /* ===== GL描画⑤：街並みを遠くまで広げる（GLの時だけ）。遠いほど空の色に溶ける ===== */
 const FAR={k:"",b:null,ne:[],glow:[]};
 function farGen(){const xs=FLT.map(t=>t[0]),ys=FLT.map(t=>t[1]),L=Math.min(...xs)*6,Rr=(Math.max(...xs)+1)*6,T=Math.min(...ys)*6,B=(Math.max(...ys)+1)*6,MY=(T+B)/2;
-const z=typeof areaZ==="function"?areaZ():0,vv=((G.loc&&G.loc.v)|0),key=[z,vv,L,Rr,T,B,SCN.length,GRD.length].join();if(FAR.k===key&&FAR.b)return FAR;FAR.k=key;
+const z=typeof areaZ==="function"?areaZ():0,vv=((G.loc&&G.loc.v)|0),key=[z,vv,L,Rr,T,B,SCN.length,GRD.length,GLSNOW].join();if(FAR.k===key&&FAR.b)return FAR;FAR.k=key;
 let sd=91+z*577+vv*33;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},pick=a=>a[Math.floor(rn()*a.length)];
 const BX=[],NE=[],GW=[],box=(x,y,z2,w,d,h,c,o)=>{const b=Object.assign({x,y,z:z2,w,d,h,c},o||{});BX.push(b);return b};
 /* 近くの景色（建物・地面の模様）と重なる区画には何も足さない */
@@ -314,7 +315,7 @@ if(z===6){for(let i=0;i<5;i++){const x=FX0+30+rn()*(sea-FX0-60),y=FY0+40+rn()*(F
 try{lampGrid();landmark();if(z===6){for(let y=T-60;y<B+50;y+=16)parasol(L-56+((y/16|0)%2)*8,y+7);umi(L-61,MY+34);const by=L-140;for(let y=T-120;y<B+120;y+=40){hb(sea-60,y,0,8,30,3,"#9e9e9e");for(let i=0;i<5;i++)hb(sea-63+rn()*2,y+i*6,0,4,4,3,"#bdbdbd")}hb(sea-60,T-40,0,60,8,3,"#9e9e9e");for(let i=0;i<4;i++)boat(sea-90-rn()*60,T-120+rn()*240,pick(["#ffffff","#ef5350","#42a5f5","#fdd835"]))}}catch(e){try{console.error("far+",e)}catch(_){}}
 const SC=z<=2?1.6:2.2;for(const b of BX){if(b.hs||b.q==="z")continue;b.z*=SC;b.h*=SC}for(const g of GW){g.z*=SC;g.h*=SC}
 CITY.C=C;CITY.RW=RW;CITY.SW=SWW;CITY.area=z;FAR.city=CITY;FAR.occ=BX.filter(b=>b.h>4&&!b.q);
-FAR.b=FAR.b||{};glUpload(FAR.b,[],true,BX);FAR.g=FAR.g||{};glUpload(FAR.g,[],true,GQ);FAR.ne=NE;FAR.glow=GW;GLSC.gk="";return FAR}
+FAR.b=FAR.b||{};glUpload(FAR.b,[],true,BX);FAR.g=FAR.g||{};glUpload(FAR.g,[],true,GLSNOW>0?GQ.map(q=>{const c=glRGBA(q.c),n=(c[0]+c[1]+c[2])/3,t=n<110?(GLSNOW>=1?.82:.5):(GLSNOW>=1?.95:.85),h=x=>("0"+Math.round(x).toString(16)).slice(-2);return Object.assign({},q,{c:"#"+h(c[0]+(243-c[0])*t)+h(c[1]+(246-c[1])*t)+h(c[2]+(250-c[2])*t)})}):GQ);FAR.ne=NE;FAR.glow=GW;GLSC.gk="";return FAR}
 
 /* ===== 近くの景色の追加：駅前のロータリー、商店街の正面のお店 ===== */
 {const _asx=areaScn;areaScn=function(z){const r=_asx.apply(this,arguments);try{
