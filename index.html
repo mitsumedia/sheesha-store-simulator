@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🛠 開発用：最初からやり直す</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 不思議な贈り物</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.253</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 不思議な贈り物</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.254</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -3683,7 +3683,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="1.0.253";
+const GVER="1.0.254";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -8413,24 +8413,76 @@ const GACHA_SOON=1;
 {const _gp=gachaPanel;gachaPanel=function(){if(GACHA_SOON){toast("🎰 ガチャは近日公開！お楽しみに",2600);return}return _gp.apply(this,arguments)}}
 try{const st=document.createElement("style");st.textContent="#gachab.gsoon{filter:grayscale(1);opacity:.6}";document.head.appendChild(st)}catch(_){}
 /* 店長の服を細かいブロック（0.25）で描く：襟・ボタン・胸ポケット・ベルト・スニーカーなど。
-   いまは基本の服（着せ替えなし・着ぐるみなし・立ち姿）のときだけ。色は店長の服の色から作る */
-function ownHDParts(c){const q=.25,P=[],sh=c.shirt||"#2b2b3a",pa=c.pants||"#3b3b4a",SH=c.shoe||"#2b2b2b",sk=c.skin||"#f1c7a0",
+   上の服を着せ替えているときは胴体の陰影だけ、ショート丈・スカートのときは足はそのまま。着ぐるみ・座り姿は対象外。色は店長の服の色から作る */
+function ownHDParts(c,full,legsOn){const q=.25,P=[],sh=c.shirt||"#2b2b3a",pa=c.pants||"#3b3b4a",SH=c.shoe||"#2b2b2b",sk=c.skin||"#f1c7a0",
  cl=dkHex(sh,1.38),hm=dkHex(sh,.82),pk=dkHex(sh,1.18),pc=dkHex(sh,1.3),sd=dkHex(sh,.9),pl=dkHex(pa,.8),pc2=dkHex(pa,1.16),fg=dkHex(sk,.88);
  const shell=(x0,x1,y0,y1,z0,z1,col)=>{for(let x=x0;x<x1-1e-6;x+=q)for(let y=y0;y<y1-1e-6;y+=q)for(let z=z0;z<z1-1e-6;z+=q){const e=x<x0+1e-6||x>x1-q-1e-6||y<y0+1e-6||y>y1-q-1e-6||z<z0+1e-6||z>z1-q-1e-6;if(!e)continue;const k=col(x,y,z,y>y1-q-1e-6);if(k)P.push([x,y,z,k])}};
- shell(1,3,1,3,4,8,(x,y,z,f)=>{if(z>=7.5&&f&&x>=1.75&&x<2.25)return sk;if(z>=7.5&&z<7.75&&f&&x>=1.5&&x<2.5)return sk;if(z>=7.5)return cl;if(z<4.25)return hm;if(f){if(x>=2&&x<2.25)return(z>=5&&z<5.25)||(z>=6&&z<6.25)||(z>=7&&z<7.25)?"#c8c8d8":pk;if(x>=2.5&&x<2.75&&z>=6.25&&z<7)return pc}if(x<1.25||x>=2.75)return sd;return sh});
- shell(1,3,1,3,1,4,(x,y,z,f)=>{if(z>=3.75)return f&&x>=1.75&&x<2.25?"#d4b046":"#2a1f18";if(f&&x>=2&&x<2.25&&z<3.5)return pl;if(f&&(x>=1.25&&x<1.5||x>=2.5&&x<2.75)&&z<3.5)return pc2;return pa});
- shell(1,3,1,3.25,0,1,(x,y,z,f)=>{if(x>=1.875&&x<2.125)return null;if(z<.25)return"#e6e6e6";if(f&&z>=.5&&z<.75&&(x>=1.25&&x<1.5||x>=2.5&&x<2.75))return"#d8d8d8";if(y>=3)return z<.75?dkHex(SH,.8):null;return SH});
+ shell(1,3,1,3,4,8,(x,y,z,f)=>{if(!full){if(z<4.25)return hm;if(x<1.25||x>=2.75)return sd;return sh}if(z>=7.5&&f&&x>=1.75&&x<2.25)return sk;if(z>=7.5&&z<7.75&&f&&x>=1.5&&x<2.5)return sk;if(z>=7.5)return cl;if(z<4.25)return hm;if(f){if(x>=2&&x<2.25)return(z>=5&&z<5.25)||(z>=6&&z<6.25)||(z>=7&&z<7.25)?"#c8c8d8":pk;if(x>=2.5&&x<2.75&&z>=6.25&&z<7)return pc}if(x<1.25||x>=2.75)return sd;return sh});
+ if(legsOn)shell(1,3,1,3,1,4,(x,y,z,f)=>{if(z>=3.75)return f&&x>=1.75&&x<2.25?"#d4b046":"#2a1f18";if(f&&x>=2&&x<2.25&&z<3.5)return pl;if(f&&(x>=1.25&&x<1.5||x>=2.5&&x<2.75)&&z<3.5)return pc2;return pa});
+ if(legsOn)shell(1,3,1,3.25,0,1,(x,y,z,f)=>{if(x>=1.875&&x<2.125)return null;if(z<.25)return"#e6e6e6";if(f&&z>=.5&&z<.75&&(x>=1.25&&x<1.5||x>=2.5&&x<2.75))return"#d8d8d8";if(y>=3)return z<.75?dkHex(SH,.8):null;return SH});
  for(const ax of[0,3]){shell(ax,ax+1,1,3,6,8,(x,y,z)=>z<6.25?cl:sh);shell(ax,ax+1,1,3,5,6,(x,y,z,f)=>f&&z<5.25&&((x*4|0)%2)?fg:sk)}
  return P}
 const OHDC={k:"",p:null};
 {const _pv=pv;pv=function(a,ox,Y0,f,c,sit,dr,hd,nh){
- const ok=c&&(c===OW.c||c.i===99)&&!sit&&!c.sp&&!c.kg&&!c.t2&&!c.b2&&!(c.top|0)&&!(c.bot|0)&&!G.ownHDOff;
+ const ok=c&&(c===OW.c||c.i===99)&&!sit&&!c.sp&&!c.kg&&!(c.top|0)&&!(c.bot|0)&&!G.ownHDOff;
  if(!ok)return _pv.apply(this,arguments);
  const n0=a.length,r=_pv.apply(this,arguments);try{
-  const keep=[];for(let i=n0;i<a.length;i++){const v=a[i];if(!(v[2]<8&&(v[5]==null||v[5]===1)))keep.push(v)}a.length=n0;a.push(...keep);
-  const key=[c.shirt,c.pants,c.shoe,c.skin].join("|");if(OHDC.k!==key){OHDC.k=key;OHDC.p=ownHDParts(c)}
+  const full=!c.t2,BT=c.b2?[0,0,0,1,0,0,2,0,0,0][c.b2-1]:0,legsOn=!BT;
+  const keep=[];for(let i=n0;i<a.length;i++){const v=a[i];const body=v[2]<8&&(v[5]==null||v[5]===1);if(!body||(!legsOn&&v[2]<4))keep.push(v)}a.length=n0;a.push(...keep);
+  const key=[c.shirt,c.pants,c.shoe,c.skin,full,legsOn].join("|");if(OHDC.k!==key){OHDC.k=key;OHDC.p=ownHDParts(c,full,legsOn)}
   const q=.25;for(const[x,y,z,col]of OHDC.p){let X=x,Y=y;if(dr===2){X=4-x-q;Y=3-y-q}else if(dr===1){X=y;Y=4-x-q}else if(dr===3){X=3-y-q;Y=x}a.push([ox+X,Y0+Y,z,col,undefined,q])}
  }catch(e){}return r}}
+/* 上の服を細かく（0.125のブロックで模様・パーツを足す）。上の服20着すべて */
+const TOPHD={};for(let i=1;i<=20;i++)TOPHD[i]=1;
+{const _ox=OWXD;OWXD=function(c,o){const t=c.t2|0;if(!TOPHD[t]||G.ownHDOff)return _ox.apply(this,arguments);
+ const{Q4,sh,sit}=o,FY=3.04,W="#f4f4f4",sd=dkHex(sh,.72),sl=dkHex(sh,1.3),s9=dkHex(sh,.88),q=.125;
+ const F=(x0,x1,z0,z1,fn,y,sz)=>{sz=sz||q;for(let x=x0;x<x1-1e-6;x+=sz)for(let z=z0;z<z1-1e-6;z+=sz){const col=fn(x,z);if(col)Q4(x,y==null?FY:y,z,col,sz)}};
+ const BK=(x0,x1,z0,z1,fn,y)=>F(x0,x1,z0,z1,fn,y==null?1-q-.01:y);
+ const SD=(z0,z1,fn)=>{for(const xx of[1-q-.01,3.01])for(let y=1;y<3-1e-6;y+=q)for(let z=z0;z<z1-1e-6;z+=q){const col=fn(y,z,xx);if(col)Q4(xx,y,z,col,q)}};
+ const SL=fn=>{for(const ax of[0,3]){for(let x=ax;x<ax+1-1e-6;x+=q)for(let z=6;z<8-1e-6;z+=q){const col=fn(x-ax,z,"f");if(col)Q4(x,FY,z,col,q)}for(let y=1;y<3-1e-6;y+=q)for(let z=6;z<8-1e-6;z+=q){const col=fn(y,z,"s");if(col)Q4(ax===0?-q-.01:4.01,y,z,col,q)}}};
+ const rib=(x,c1,c2)=>((x*8+1e-6|0)%2)?c1:c2;
+ if(t===1){_ox.call(this,Object.assign({},c,{t2:0}),o);/* パーカー：フード・ひも・カンガルーポケット・リブ */
+  F(1,3,4,4.5,(x)=>rib(x,sd,s9));BK(1,3,4,4.5,(x)=>rib(x,sd,s9));SL((x,z)=>z<6.375?rib(x,sd,s9):null);
+  F(1.25,2.75,4.625,5.625,(x,z)=>(z>=5.5||x<1.375||x>=2.625)?sd:(z<4.75?null:((x<1.5||x>=2.5)&&z>5.0?sd:s9)));
+  F(1.25,2.75,7.5,8,(x,z)=>(x>=1.75&&x<2.25&&z<7.875)?null:sl,FY+.01);
+  for(const xx of[1.75,2.125]){F(xx,xx+q,6.125,7.5,()=>W,FY+.02);F(xx,xx+q,6,6.125,()=>"#9e9e9e",FY+.02)}
+  for(let x=1;x<3;x+=.25)for(let z=7;z<8.25;z+=.25){const ed=x<1.25||x>=2.75||z>=8;Q4(x,.75,z,ed?sl:sh);if(z<7.75)Q4(x,.5,z,sd)}}
+ else if(t===2){_ox.call(this,Object.assign({},c,{t2:0}),o);/* ニット：ケーブル編み・リブ・クルーネック */
+  const cab=(x,z)=>{const cs=[1.25,1.875,2.5];for(const c0 of cs)if(x>=c0&&x<c0+.375){const k=((z-4.5)*8|0),u=((x-c0)*8|0);return((k+u)%4<2)?sl:s9}return((x*8|0)+(z*8|0))%4===0?sd:null};
+  F(1,3,4.5,7.75,cab);BK(1,3,4.5,7.75,cab);F(1,3,4,4.5,(x)=>rib(x,sd,sh));BK(1,3,4,4.5,(x)=>rib(x,sd,sh));
+  F(1.375,2.625,7.625,8,(x,z)=>(z>=7.875||x<1.5||x>=2.5)?sl:null,FY+.01);SL((x,z)=>z<6.5?rib(x,sd,sh):(((x*8|0)+(z*8|0))%4===0?sd:null))}
+ else if(t===6){_ox.apply(this,arguments);/* レザー：ベルト・ジップポケット・肩章・スタッズ */
+  const S="#c8c8d0",LJ="#1d1b1f";F(1,3,4,4.375,(x)=>x>=1.25&&x<1.5?S:"#2a272c",FY+.05);F(1.375,1.5,4.06,4.31,()=>LJ,FY+.07);
+  for(let i=0;i<4;i++)Q4(2.375+i*q,FY+.05,6.75-i*q,S,q);for(let i=0;i<4;i++)Q4(1.25+i*q,FY+.05,5.125,S,q);
+  for(const ax of[0,3])F(ax+.125,ax+.875,7.875,8,()=>"#2a272c",null,q),Q4(ax+.5,2,8.05,S,q);
+  for(const[x,z]of[[1.125,7.25],[1.375,7.125],[2.5,7.125],[2.75,7.25]])Q4(x,FY+.08,z,S,q)}
+ else if(t===13){_ox.apply(this,arguments);/* スーツ：ポケットチーフ・ラペルの線・腰ポケット・ネクタイ柄・そでボタン */
+  const J="#2b2f3a",JL="#4a5064";F(2.5,2.875,6.75,7,(x,z)=>(z-6.75)*2+(x-2.5)<.4?W:null,FY+.03);F(2.375,2.875,6.625,6.75,()=>JL,FY+.03);
+  for(let z=5.75;z<7.75;z+=q){const w=(z-5.6)*.45;Q4(2-w-q,FY+.03,z,JL,q);Q4(2+w,FY+.03,z,JL,q)}
+  F(1.125,1.75,4.75,4.875,()=>JL,FY+.03);F(2.25,2.875,4.75,4.875,()=>JL,FY+.03);
+  for(let z=5.75;z<7.5;z+=q)if(((z*8|0)%3)===0)Q4(1.9375,FY+.04,z,"#e57373",q);Q4(1.9375,FY+.04,7.5,"#7f1d1d",q);
+  SL((x,z,s)=>s==="f"&&z<6.25&&(x>=.5&&x<.625||x>=.75&&x<.875)?"#888":null)}
+ else if(t===20){_ox.apply(this,arguments);/* ジャージ：スタンドカラー・ジッパーの引き手・胸のエンブレム・すそとそで口 */
+  F(1.25,2.75,7.75,8.125,(x)=>(x>=1.875&&x<2.125)?null:sl,FY+.03);F(1.875,2.125,6.75,7.125,()=>"#c0c0c8",FY+.05);
+  F(2.375,2.75,6.5,6.875,(x,z)=>((x-2.5)**2+(z-6.69)**2<.04)?"#ffd54f":null,FY+.03);
+  F(1,3,4,4.375,()=>sd,FY+.03);BK(1,3,4,4.375,()=>sd);SL((x,z)=>z<6.375?sd:null)}
+ else{_ox.apply(this,arguments);const neck=(cc)=>F(1.375,2.625,7.75,8,(x,z)=>(x<1.5||x>=2.5||z>=7.875)?cc:null,FY+.03),hem=(cc)=>{F(1,3,4,4.25,()=>cc,FY+.03);BK(1,3,4,4.25,()=>cc)},cuff=(cc)=>SL((x,z)=>z<6.25?cc:null);
+  if(t===3){/* タイダイ：背中にもうず巻き・首のリブ・そで口 */const C=["#ff5c8a","#ffd84a","#5ac8fa","#7bd389","#b28bff","#ff9f43"];BK(1,3,4.25,8,(x,z)=>{const d=Math.hypot(x-2,z-6);return C[Math.floor(d*4+Math.atan2(z-6,x-2)*.9+12)%6]},1-.125-.01);neck("#f4f4f4");cuff("#f4f4f4")}
+  else if(t===4){/* ポロ：えりの羽根・胸の刺しゅう・そで口リブ・すそのスリット */F(1.25,1.875,7.5,8,(x,z)=>z>=7.5+(x-1.25)*.6?sl:null,FY+.05);F(2.125,2.75,7.5,8,(x,z)=>z>=7.5+(2.75-x)*.6?sl:null,FY+.05);F(2.5,2.75,6.625,6.875,(x,z)=>((x*8+z*8)|0)%2?"#ffd54f":"#e53935",FY+.03);SL((x,z)=>z<6.25?rib(x,sl,sh):null);for(const xx of[1,2.875])F(xx,xx+.125,4,4.5,()=>sd,FY+.03)}
+  else if(t===5){/* 甚平：織り目・えりの縁取り・ひも */F(1,3,4.25,7.5,(x,z)=>((x*8|0)+(z*8|0)*3)%5===0?s9:null,FY+.01);for(let z=4.25;z<8;z+=.125){const x=1+(8-z)*.4;if(x<2.875)Q4(Math.min(2.875,x+.125),FY+.04,z,sl,.125)}for(const[xx,zz]of[[2.75,5.5],[1.125,5.375]]){Q4(xx,FY+.05,zz,"#f4f4f4",.125);Q4(xx+.125,FY+.05,zz-.125,"#f4f4f4",.125);Q4(xx-.125,FY+.05,zz-.125,"#f4f4f4",.125)}cuff(sd)}
+  else if(t===7){/* ベスト：腰ポケット・時計のチェーン・シャツのえり先・背中のサテン */F(1.25,1.625,5,5.125,()=>sd,FY+.04);F(2.375,2.75,5,5.125,()=>sd,FY+.04);for(let i=0;i<5;i++)Q4(2.0+i*.125,FY+.05,5.0+Math.sin(i/4*Math.PI)*-.2,"#d4b046",.125);F(1.5,1.875,7.75,8,(x,z)=>z>=7.75+(x-1.5)*.5?"#f4f4f4":null,FY+.06);F(2.125,2.5,7.75,8,(x,z)=>z>=7.75+(2.5-x)*.5?"#f4f4f4":null,FY+.06);BK(1,3,4.25,7.5,(x,z)=>z>=5&&z<5.25?sd:(x>=1.25&&x<2.75&&z<7?dkHex(sh,.6):null))}
+  else if(t===8){/* ミリタリー：肩章・名前テープ・腕のワッペン・まくったそで */for(const ax of[0,3])F(ax+.125,ax+.875,7.875,8,()=>sd),Q4(ax+.5,2.3,8.05,"#3b3420",.125);F(1.25,1.875,7,7.125,()=>"#3b3420",FY+.04);for(let y=1.5;y<2.5;y+=.125)for(let z=7.125;z<7.625;z+=.125)Q4(-.135,y,z,(z>=7.375)?(y<1.875?"#1f3a93":"#f4f4f4"):"#c62828",.125);cuff(sl)}
+  else if(t===9||t===10){/* Tシャツ：首のリブ・そで口・背中のワンポイント */neck(sl);cuff(sd);BK(1.75,2.25,7,7.5,(x,z)=>((x*8|0)+(z*8|0))%2?"#f4f4f4":sl)}
+  else if(t===11){/* アロハ：開きえり・胸ポケット・すそ */F(1.375,1.875,7.375,8,(x,z)=>z>=7.375+(x-1.375)*.9?sl:null,FY+.06);F(2.125,2.625,7.375,8,(x,z)=>z>=7.375+(2.625-x)*.9?sl:null,FY+.06);F(2.375,2.875,6.125,6.875,(x,z)=>(z>=6.75||x<2.5||x>=2.75)?sd:null,FY+.05);hem(sd)}
+  else if(t===12){/* ボーダー：ボートネック・すそのリブ */F(1.25,2.75,7.75,8,()=>"#f4f4f4",FY+.03);F(1,3,4,4.25,(x)=>rib(x,sd,sh),FY+.03)}
+  else if(t===14){/* スカジャン：胸の刺しゅう・リブの縞・そで口 */const G2="#c9a227";for(let i=0;i<8;i++)Q4(2.375+Math.sin(i*.9)*.2,FY+.05,7.25-i*.125,i%2?G2:"#e8714a",.125);F(1,3,7.75,8,(x)=>rib(x,"#1d1b1f",G2),FY+.05);SL((x,z)=>z<6.375?(((z*8)|0)%2?"#1d1b1f":G2):null)}
+  else if(t===15){/* エプロン：首ひも・胸ポケットとペン・腰ひものリボン・シーシャのマーク */const A="#3b3b3b";F(1.375,1.5,7.25,8,()=>A,FY+.05);F(2.5,2.625,7.25,8,()=>A,FY+.05);F(1.5,2.0,6.25,6.75,(x,z)=>(z>=6.625||x<1.625||x>=1.875)?"#555":null,FY+.05);F(1.625,1.75,6.625,7.0,()=>"#e53935",FY+.06);F(2.125,2.375,4.5,5.0,(x,z)=>(Math.abs(x-2.25)<.07)||(z<4.625)||(z>=4.875&&Math.abs(x-2.25)<.13)?"#d4b046":null,FY+.05);BK(1.5,2.5,4.25,4.75,(x,z)=>Math.abs(x-2)<.07||Math.abs(Math.abs(x-2)-(z-4.25))<.13?A:null,.6)}
+  else if(t===16){/* 白衣：名札・前ボタン・腰ポケット・背中のスリット */F(1.25,1.75,6.375,6.75,(x,z)=>z>=6.625?"#1565c0":"#ffffff",FY+.05);F(1.25,1.75,6.375,6.75,()=>null);for(const z of[6.75,6,5.25,4.5])Q4(1.8,FY+.05,z,"#cfcfcf",.125);F(1.25,1.75,3.5,3.625,()=>"#cfcfcf",FY+.05);F(2.25,2.75,3.5,3.625,()=>"#cfcfcf",FY+.05);BK(1.9375,2.0625,2.5,3.5,()=>"#dcdcdc",.6)}
+  else if(t===17){/* チェック：えり先・胸ポケットのふた・すそ */F(1.5,1.875,7.625,8,(x,z)=>z>=7.625+(x-1.5)*.6?sd:null,FY+.05);F(2.125,2.5,7.625,8,(x,z)=>z>=7.625+(2.5-x)*.6?sd:null,FY+.05);F(2.375,2.875,6.75,6.875,()=>sd,FY+.05);Q4(2.5625,FY+.06,6.6875,"#f4f4f4",.125);hem(sd)}
+  else if(t===18){/* 法被：えりの文字の縞・帯・すそ */F(1.5,1.75,4.5,7.75,(x,z)=>((z*8|0)%4===0)?sd:null,FY+.03);F(2.25,2.5,4.5,7.75,(x,z)=>((z*8|0)%4===0)?sd:null,FY+.03);F(1,3,4.5,4.875,(x)=>((x*8|0)%3===0)?"#ffd54f":"#c62828",FY+.06);BK(1,3,4.5,4.875,(x)=>((x*8|0)%3===0)?"#ffd54f":"#c62828")}
+  else if(t===19){/* ダウン：引き手・腰ポケット・腕のロゴ */F(1.875,2.125,6.5,6.875,()=>"#9e9e9e",FY+.12);for(const xx of[1.25,2.5])F(xx,xx+.375,4.75,4.875,()=>sd,FY+.08);for(let y=1.625;y<2.375;y+=.125)for(let z=7.25;z<7.625;z+=.125)Q4(-.135,y,z,((y*8+z*8)|0)%2?"#f4f4f4":"#ef5350",.125)}
+ }
+}}
 </script></body></html>
 
 </body></html>
