@@ -312,7 +312,7 @@ if(z===5){for(let a=0;a<14;a++){const t=a/14*Math.PI*2,r=240+rn()*20;mount((L+Rr
 if(z===6){for(let i=0;i<5;i++){const x=FX0+30+rn()*(sea-FX0-60),y=FY0+40+rn()*(FY1-FY0-80);CITY.boats.push({x,y,c:pick(["#ffffff","#ef5350","#42a5f5"]),x0:FX0+20,x1:sea-20,y0:FY0+30,y1:FY1-30})}}
 try{lampGrid();landmark();if(z===6){for(let y=T-60;y<B+50;y+=16)parasol(L-56+((y/16|0)%2)*8,y+7);umi(L-61,MY+34);const by=L-140;for(let y=T-120;y<B+120;y+=40){hb(sea-60,y,0,8,30,3,"#9e9e9e");for(let i=0;i<5;i++)hb(sea-63+rn()*2,y+i*6,0,4,4,3,"#bdbdbd")}hb(sea-60,T-40,0,60,8,3,"#9e9e9e");for(let i=0;i<4;i++)boat(sea-90-rn()*60,T-120+rn()*240,pick(["#ffffff","#ef5350","#42a5f5","#fdd835"]))}}catch(e){try{console.error("far+",e)}catch(_){}}
 const SC=z<=2?1.6:2.2;for(const b of BX){if(b.hs||b.q==="z")continue;b.z*=SC;b.h*=SC}for(const g of GW){g.z*=SC;g.h*=SC}
-CITY.C=C;CITY.RW=RW;CITY.SW=SWW;CITY.area=z;FAR.city=CITY;
+CITY.C=C;CITY.RW=RW;CITY.SW=SWW;CITY.area=z;FAR.city=CITY;FAR.occ=BX.filter(b=>b.h>4&&!b.q);
 FAR.b=FAR.b||{};glUpload(FAR.b,[],true,BX);FAR.g=FAR.g||{};glUpload(FAR.g,[],true,GQ);FAR.ne=NE;FAR.glow=GW;GLSC.gk="";return FAR}
 
 /* ===== 近くの景色の追加：駅前のロータリー、商店街の正面のお店 ===== */

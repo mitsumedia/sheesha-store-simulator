@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🗑 データをリセットする</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.267</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.268</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -3684,7 +3684,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="1.0.267";
+const GVER="1.0.268";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -8225,7 +8225,7 @@ if(z===5){for(let a=0;a<14;a++){const t=a/14*Math.PI*2,r=240+rn()*20;mount((L+Rr
 if(z===6){for(let i=0;i<5;i++){const x=FX0+30+rn()*(sea-FX0-60),y=FY0+40+rn()*(FY1-FY0-80);CITY.boats.push({x,y,c:pick(["#ffffff","#ef5350","#42a5f5"]),x0:FX0+20,x1:sea-20,y0:FY0+30,y1:FY1-30})}}
 try{lampGrid();landmark();if(z===6){for(let y=T-60;y<B+50;y+=16)parasol(L-56+((y/16|0)%2)*8,y+7);umi(L-61,MY+34);const by=L-140;for(let y=T-120;y<B+120;y+=40){hb(sea-60,y,0,8,30,3,"#9e9e9e");for(let i=0;i<5;i++)hb(sea-63+rn()*2,y+i*6,0,4,4,3,"#bdbdbd")}hb(sea-60,T-40,0,60,8,3,"#9e9e9e");for(let i=0;i<4;i++)boat(sea-90-rn()*60,T-120+rn()*240,pick(["#ffffff","#ef5350","#42a5f5","#fdd835"]))}}catch(e){try{console.error("far+",e)}catch(_){}}
 const SC=z<=2?1.6:2.2;for(const b of BX){if(b.hs||b.q==="z")continue;b.z*=SC;b.h*=SC}for(const g of GW){g.z*=SC;g.h*=SC}
-CITY.C=C;CITY.RW=RW;CITY.SW=SWW;CITY.area=z;FAR.city=CITY;
+CITY.C=C;CITY.RW=RW;CITY.SW=SWW;CITY.area=z;FAR.city=CITY;FAR.occ=BX.filter(b=>b.h>4&&!b.q);
 FAR.b=FAR.b||{};glUpload(FAR.b,[],true,BX);FAR.g=FAR.g||{};glUpload(FAR.g,[],true,GQ);FAR.ne=NE;FAR.glow=GW;GLSC.gk="";return FAR}
 
 /* ===== 近くの景色の追加：駅前のロータリー、商店街の正面のお店 ===== */
@@ -8323,7 +8323,7 @@ SCN.slice(0,n0).filter(b=>b.t===2&&b.h>30&&!b.keep&&!b.hs).forEach((b,i)=>{const
 
 /* 首都高の車を走らせる（2車線・反対向き） */
 {const _dy=dyn;dyn=function(){const a=_dy.apply(this,arguments);try{if(!HWY.on||typeof areaZ!=="function"||areaZ()!==0)return a;const t=performance.now()/1000,L=HWY.y1-HWY.y0,C=["#eceff1","#212121","#c62828","#1565c0","#9e9e9e","#f9a825"],q=1.1;
- for(let i=0;i<6;i++){const dir=i%2?1:-1,sp=16+(i*7)%9,ph=(i*67)%L;let y=((t*sp*dir+ph)%L+L)%L+HWY.y0;const x=HWY.x+(dir>0?2:HWY.w-8.6),z=HWY.z+2.7,col=C[i%C.length];
+ const K=camVec();try{farCars()}catch(_){}for(let i=0;i<6;i++){const dir=i%2?1:-1,sp=16+(i*7)%9,ph=(i*67)%L;let y=((t*sp*dir+ph)%L+L)%L+HWY.y0;const x=HWY.x+(dir>0?2:HWY.w-8.6),z=HWY.z+2.7,col=C[i%C.length];if(typeof cutHid==="function"&&(cutHid(x+3,y+8,K)||farHid(x+3,y+8,z+1.5,K)))continue;
   for(let xx=0;xx<6;xx+=q)for(let yy=0;yy<16;yy+=q){a.push([x+xx,y+yy,z+.6,col,undefined,q]);if(yy>=4&&yy<12)a.push([x+xx,y+yy,z+.6+q,yy>=5&&yy<11&&xx>.5&&xx<5?"#263238":col,undefined,q])}
   for(const yy of[1.5,12.5])for(const xx of[-.2,5.4])a.push([x+xx,y+yy,z,"#212121",undefined,.9]);
   const fy=dir>0?y+16-.6:y;a.push([x+.6,fy,z+1.1,dir>0?"#fff8c0":"#ff3d3d",undefined,.6],[x+4.8,fy,z+1.1,dir>0?"#fff8c0":"#ff3d3d",undefined,.6])}
@@ -8662,10 +8662,15 @@ function farCars(){const F=typeof FAR!=="undefined"&&FAR.city;if(!F||!F.roads)re
  const C=["#eceff1","#212121","#c62828","#1565c0","#9e9e9e","#f9a825","#2e7d32","#6d4c41"],near=lines.filter(l=>{const m=(l[0]+l[1])/2,px=l.v?l.at:m,py=l.v?m:l.at;return Math.hypot(px-cx,py-cy)<230&&l[1]-l[0]>40});
  const cars=[];let sd=(F.area+3)*977;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};const busy=[1,1,.9,.7,.6,.35,.55][F.area]||.7;
  near.forEach(l=>{const n=Math.min(3,Math.floor((l[1]-l[0])/110*busy*(.6+rn())+rn()));for(let i=0;i<n;i++){const dir=rn()<.5?1:-1;cars.push({l,dir,sp:9+rn()*8,ph:rn()*(l[1]-l[0]),c:C[Math.floor(rn()*C.length)]})}});
- const OG=new Set();for(const b of SCN){if(b.h<2.5)continue;for(let x=Math.floor(b.x/4);x<=Math.floor((b.x+b.w)/4);x++)for(let y=Math.floor(b.y/4);y<=Math.floor((b.y+b.d)/4);y++)OG.add(x+","+y)}FARV.og=OG;FARV.cx=cx;FARV.cy=cy;FARV.hw=Math.max(Math.max(...xs)-Math.min(...xs)+1,Math.max(...ys)-Math.min(...ys)+1)*3+70;return FARV.cars=cars}
-{const _dy=dyn;dyn=function(){const a=_dy.apply(this,arguments);try{if(G.glOff||(typeof GLR!=="undefined"&&GLR.fail)||G.farOff)return a;const F=typeof FAR!=="undefined"&&FAR.city;if(!F)return a;const t=performance.now()/1000,q=1.1;
+ const OG=new Set();for(const b of SCN){if(b.h<2.5)continue;for(let x=Math.floor(b.x/4);x<=Math.floor((b.x+b.w)/4);x++)for(let y=Math.floor(b.y/4);y<=Math.floor((b.y+b.d)/4);y++)OG.add(x+","+y)}FARV.og=OG;FARV.occ=(FAR.occ||[]).concat(SCN.filter(b=>b.h>4)).map(b=>[b.x,b.x+b.w,b.y,b.y+b.d,b.z||0,(b.z||0)+b.h]);FARV.cx=cx;FARV.cy=cy;FARV.hw=Math.max(Math.max(...xs)-Math.min(...xs)+1,Math.max(...ys)-Math.min(...ys)+1)*3+70;return FARV.cars=cars}
+/* 車がビルの陰にかくれているか（車からカメラの方へのばした線がビルに当たるか） */
+/* お店の手前を消す（カットアウェイ）範囲にいる車は描かない */
+function cutHid(x,y,k){const xs=FLT.map(t=>t[0]),ys=FLT.map(t=>t[1]),hw=Math.max((Math.max(...xs)-Math.min(...xs)+1)*3,(Math.max(...ys)-Math.min(...ys)+1)*3),n=Math.hypot(k.cx,k.cy)||1,m=Math.hypot(k.rx,k.ry)||1,dx=x-TX,dy=y-TY;return (dx*k.cx+dy*k.cy)/n>hw+3&&Math.abs((dx*k.rx+dy*k.ry)/m)<hw+26}
+function farHid(x,y,z,k){if(!FARV.occ)return false;const d=[k.cx,k.cy,k.cz];for(const o of FARV.occ){let t0=0,t1=1e4;const P=[x,y,z],mn=[o[0],o[2],o[4]],mx=[o[1],o[3],o[5]];let ok=true;
+ for(let i=0;i<3;i++){if(Math.abs(d[i])<1e-6){if(P[i]<mn[i]||P[i]>mx[i]){ok=false;break}continue}let a=(mn[i]-P[i])/d[i],b=(mx[i]-P[i])/d[i];if(a>b){const q=a;a=b;b=q}if(a>t0)t0=a;if(b<t1)t1=b;if(t0>t1){ok=false;break}}if(ok&&t1>.5)return true}return false}
+{const _dy=dyn;dyn=function(){const a=_dy.apply(this,arguments);try{if(G.glOff||(typeof GLR!=="undefined"&&GLR.fail)||G.farOff)return a;const F=typeof FAR!=="undefined"&&FAR.city;if(!F)return a;const t=performance.now()/1000,q=1.1,K=camVec(),now=performance.now();
  for(const c of farCars()){const l=c.l,len=l[1]-l[0]-16;if(len<=0)continue;const s=l[0]+((t*c.sp*c.dir+c.ph)%len+len)%len,off=c.dir>0?2.2:-2.2-6;
-  const along=s,lat=l.at+off,X=l.v?lat:along,Y=l.v?along:lat,W=l.v?6:16,D=l.v?16:6;if(Math.abs(X+W/2-FARV.cx)<FARV.hw&&Math.abs(Y+D/2-FARV.cy)<FARV.hw)continue;if(FARV.og.has(Math.floor((X+W/2)/4)+","+Math.floor((Y+D/2)/4))||FARV.og.has(Math.floor(X/4)+","+Math.floor(Y/4))||FARV.og.has(Math.floor((X+W)/4)+","+Math.floor((Y+D)/4)))continue;
+  if(!c.vt||now-c.vt>180||c.vk!==R.camVer){c.vt=now;c.vk=R.camVer;const s0=s,la=l.at+(c.dir>0?5:-5),hx=l.v?la:s0+8,hy=l.v?s0+8:la;c.hid=cutHid(hx,hy,K)||farHid(hx,hy,1.5,K)}if(c.hid)continue;const along=s,lat=l.at+off,X=l.v?lat:along,Y=l.v?along:lat,W=l.v?6:16,D=l.v?16:6;if(Math.abs(X+W/2-FARV.cx)<FARV.hw&&Math.abs(Y+D/2-FARV.cy)<FARV.hw)continue;if(FARV.og.has(Math.floor((X+W/2)/4)+","+Math.floor((Y+D/2)/4))||FARV.og.has(Math.floor(X/4)+","+Math.floor(Y/4))||FARV.og.has(Math.floor((X+W)/4)+","+Math.floor((Y+D)/4)))continue;
   for(let u=0;u<W;u+=q)for(let w=0;w<D;w+=q){a.push([X+u,Y+w,.5,c.c,undefined,q]);const al=l.v?w:u;if(al>=4&&al<12)a.push([X+u,Y+w,.5+q,(al>=5&&al<11)?"#263238":c.c,undefined,q])}}
  for(const b of F.boats||[]){const span=b.x1-b.x0;if(span<=0)continue;const x=b.x0+((b.x-b.x0+t*2.2)%span+span)%span,y=b.y+Math.sin(t*.3+b.x)*3,bob=Math.sin(t*1.6+b.y)*.25;
   for(let u=0;u<10;u+=1)for(let w=0;w<4;w+=1)a.push([x+u,y+w,bob,b.c,undefined,1]);a.push([x+10,y+1,bob,b.c,undefined,1],[x+10,y+2,bob,b.c,undefined,1]);for(let u=2;u<6;u++)for(let w=1;w<3;w++)a.push([x+u,y+w,1+bob,"#eceff1",undefined,1]);
