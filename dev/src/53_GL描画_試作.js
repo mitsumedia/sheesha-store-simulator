@@ -302,7 +302,7 @@ const SWW=3,CUR={b:null,n:0};const C=z<=2?52:56,RW=12;for(let cx0=Math.floor((FX
  else if(z===1)nightCell(x0,y0,x1,y1);
  else if(z===2){if(rn()<.7){tower(x0,y0,bw,bd/2-1,24,60);neonB(x0,y0+bd/2,bw/2-1,bd/2)}else{mansion(x0,y0,bw/2-1,bd);mansion(x0+bw/2,y0,bw/2,bd)}}
  else if(z===3)shopCell(x0,y0,x1,y1,cy0);
- else if(z===4||z===6){const r=rn();if(r<.12)mansion(x0+2,y0+2,bw-4,bd-4);else if(r<.2)playground(x0,y0,x1,y1);else if(r<.26)konbini(x0,y0,x1,y1);else if(r<.31)parking(x0,y0,x1,y1);else if(r<.35&&z===4)school(x0,y0,x1,y1);else{for(let i=0;i<2;i++)for(let j=0;j<2;j++)homeLot(x0+i*bw/2+1,y0+j*bd/2+1,bw/2-3,bd/2-3);if(z===6&&rn()<.5)palm(x1-2,y0+2)}}
+ else if(z===4||z===6){const r=rn();if(r<(z===4?.07:.12))mansion(x0+2,y0+2,bw-4,bd-4);else if(r<.2)playground(x0,y0,x1,y1);else if(r<.26)konbini(x0,y0,x1,y1);else if(r<.31)parking(x0,y0,x1,y1);else if(r<.35&&z===4)school(x0,y0,x1,y1);else{for(let i=0;i<2;i++)for(let j=0;j<2;j++)homeLot(x0+i*bw/2+1,y0+j*bd/2+1,bw/2-3,bd/2-3);if(z===6&&rn()<.5)palm(x1-2,y0+2)}}
  else if(z===5)farmCell(x0,y0,x1,y1,cx0,cy0);
  cityLots()}
 /* 田舎は小川と小さな橋 */

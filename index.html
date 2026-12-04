@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🗑 データをリセットする</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.275</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.276</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -3684,7 +3684,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="1.0.275";
+const GVER="1.0.276";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -8215,7 +8215,7 @@ const SWW=3,CUR={b:null,n:0};const C=z<=2?52:56,RW=12;for(let cx0=Math.floor((FX
  else if(z===1)nightCell(x0,y0,x1,y1);
  else if(z===2){if(rn()<.7){tower(x0,y0,bw,bd/2-1,24,60);neonB(x0,y0+bd/2,bw/2-1,bd/2)}else{mansion(x0,y0,bw/2-1,bd);mansion(x0+bw/2,y0,bw/2,bd)}}
  else if(z===3)shopCell(x0,y0,x1,y1,cy0);
- else if(z===4||z===6){const r=rn();if(r<.12)mansion(x0+2,y0+2,bw-4,bd-4);else if(r<.2)playground(x0,y0,x1,y1);else if(r<.26)konbini(x0,y0,x1,y1);else if(r<.31)parking(x0,y0,x1,y1);else if(r<.35&&z===4)school(x0,y0,x1,y1);else{for(let i=0;i<2;i++)for(let j=0;j<2;j++)homeLot(x0+i*bw/2+1,y0+j*bd/2+1,bw/2-3,bd/2-3);if(z===6&&rn()<.5)palm(x1-2,y0+2)}}
+ else if(z===4||z===6){const r=rn();if(r<(z===4?.07:.12))mansion(x0+2,y0+2,bw-4,bd-4);else if(r<.2)playground(x0,y0,x1,y1);else if(r<.26)konbini(x0,y0,x1,y1);else if(r<.31)parking(x0,y0,x1,y1);else if(r<.35&&z===4)school(x0,y0,x1,y1);else{for(let i=0;i<2;i++)for(let j=0;j<2;j++)homeLot(x0+i*bw/2+1,y0+j*bd/2+1,bw/2-3,bd/2-3);if(z===6&&rn()<.5)palm(x1-2,y0+2)}}
  else if(z===5)farmCell(x0,y0,x1,y1,cx0,cy0);
  cityLots()}
 /* 田舎は小川と小さな橋 */
@@ -8694,6 +8694,14 @@ function farHid(x,y,z,k){if(!FARV.occ)return false;const d=[k.cx,k.cy,k.cz];for(
   for(let i=0;i<10;i++){const ph=(t*.05+i*.173)%1,d=50*(1-ph)+4,side=i%3;const u=((i*37)%100)/100;let x,y;if(side===0){x=a0+u*(a1-a0);y=b0-d}else if(side===1){x=a0+u*(a1-a0);y=b1+d}else{x=a1+d;y=b0+u*(b1-b0)}for(let j=0;j<4;j++)push(side===2?[x,y+j*1.2,.03,"#e6f7fb",undefined,1]:[x+j*1.2,y,.03,"#e6f7fb",undefined,1])}}
  for(let i=0;i<14;i++){const ph=((t*.06+i*.137)%1),x=L-250+ph*175,y=T-70+((i*53)%170);for(let j=0;j<4;j++)push([x,y+j*1.2,.03,ph>.8?"#ffffff":"#d9f3fa",undefined,1])}
 }catch(e){}return a}}
+/* 住宅街：近くの高い建物（マンション）を半分ほど減らして、空いた所は庭と小さな家に */
+{const _a=areaScn;areaScn=function(z){const r=_a.apply(this,arguments);if(z!==4)return r;try{
+ const tall=SCN.filter(b=>!b.keep&&b.h>25&&b.w>6&&b.d>6).sort((a,b)=>a.x-b.x||a.y-b.y);
+ tall.forEach((t,i)=>{if(i%2)return;const x0=t.x-.5,x1=t.x+t.w+.5,y0=t.y-.5,y1=t.y+t.d+.5;
+  for(let k=SCN.length-1;k>=0;k--){const b=SCN[k];if(b.keep)continue;const cx=b.x+b.w/2,cy=b.y+b.d/2;if(cx>x0&&cx<x1&&cy>y0&&cy<y1)SCN.splice(k,1)}
+  GRD.push({x:t.x,y:t.y,w:t.w,d:t.d,c:"#9ccc65"});const hw=Math.min(10,t.w-2),hd=Math.min(9,t.d-2),hx=t.x+(t.w-hw)/2,hy=t.y+(t.d-hd)/2;
+  SCN.push({x:hx,y:hy,z:0,w:hw,d:hd,h:5,c:pick(["#fff8e1","#f3e5f5","#e3f2fd","#fbe9e7"]),t:2,win:"#9fc3d9"},{x:hx-.4,y:hy-.4,z:5,w:hw+.8,d:hd+.8,h:1.4,c:pick(["#d84315","#1565c0","#2e7d32","#6d4c41"]),t:2})})
+}catch(e){}return r}}
 </script></body></html>
 
 </body></html>
