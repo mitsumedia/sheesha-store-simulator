@@ -5,7 +5,7 @@ function lmD(z){return z===0?(G.tkD|0):((G.lmD||{})[z]|0)}
 function lmP(z){return Math.max(0,Math.min(1,lmD(z)/TKDAYS))}
 function lmSeason(){const m=MN[G.month%12];return m>=3&&m<=5?0:m<=8&&m>=6?1:m>=9&&m<=11?2:3}
 const LMX={z:-1};
-{const _a=areaScn;areaScn=function(z){const r=_a.apply(this,arguments);if(!(z>=1&&z<=6))return r;LMX.z=-1;try{
+{const _a=areaScn;areaScn=function(z){const r=_a.apply(this,arguments);LMX.sea=null;if(!(z>=1&&z<=6))return r;LMX.z=-1;try{
 const xs=FLT.map(t=>t[0]),ys=FLT.map(t=>t[1]),L=Math.min(...xs)*6,Rr=(Math.max(...xs)+1)*6,T=Math.min(...ys)*6,B=(Math.max(...ys)+1)*6,Y0=T-70,Y1=B+60,MY=(T+B)/2;
 let sd=531+z*97+((G.loc&&G.loc.v)|0)*17;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},pick=a=>a[Math.floor(rn()*a.length)];
 const n0=SCN.length,bx=(x,y,z2,w,d,h,c,win,ne)=>SCN.push({x,y,z:z2,w,d,h,c,t:2,win,ne}),gr=(x,y,w,d,c)=>GRD.push({x,y,w,d,c});
@@ -67,8 +67,13 @@ else if(z===5){/* 田舎：田んぼ4枚と果樹園（完成後は季節で色�
  if(p>=.5){bx(x1-6,y1-6,0,5,4,4,"#8d6e63");bx(x1-6.4,y1-6.4,4,5.8,4.8,.8,"#5d4037")}
  if(done){const kx=CX-12,ky=CY-10;bx(kx,ky,0,.4,.4,6,"#6d4c41");bx(kx-2,ky,4,4.4,.4,.4,"#6d4c41");bx(kx-.6,ky-.2,4,1.6,.8,2,"#1565c0");bx(kx-.5,ky-.3,6,1.4,1.4,1.4,"#ffe0b2");bx(kx-1.2,ky-1,7.2,2.8,2.8,.4,"#fbc02d")}}
 else if(z===6){/* 海沿い：お店の奥まで入り江を引き込み、灯台と桟橋 */
- const y0=CY-14,y1=CY+14,xe=CX+24;GRD.unshift({x:L-10,y:y0-30,w:Rr+80-L,d:B+90-y0,c:"#d9cfa6"});clear(L-62,y0,xe,y1);for(let i=SCN.length-1;i>=0;i--){const b=SCN[i];if(!b.keep&&b.x<L-27&&b.x>L-62&&b.y<y1+2&&b.y+b.d>y0-2)SCN.splice(i,1)}
- gr(L-63,y0,36,y1-y0,"#2f8fcf");gr(L+1,y0,xe-L-1,y1-y0,"#2f8fcf");for(let x=L-60;x<xe;x+=6)if(x<L-28||x>L+2)gr(x,y0+2+((x/6|0)%3)*7,2.5,.5,"#56aee0");
+ const y0=CY-14,y1=CY+14,xe=CX+24;/* お店のまわりだけ砂浜にして、その外は海（岸に近いほど明るい） */const SX0=L-10,SY0=T-20,SX1=Rr+20,SY1=B+22,EX0=L-10,EY0=y0-140,EX1=Rr+200,EY1=B+200;
+ for(let i=SCN.length-1;i>=0;i--){const b=SCN[i];if(b.keep)continue;const cx2=b.x+b.w/2,cy2=b.y+b.d/2;if(cx2>EX0&&cx2<EX1&&cy2>EY0&&cy2<EY1&&!(cx2>SX0-2&&cx2<SX1+2&&cy2>SY0-2&&cy2<SY1+2))SCN.splice(i,1)}
+ const SEA=[];[[60,"#1565b4"],[34,"#1e88d0"],[16,"#2fb3d6"],[6,"#5fd3d8"]].forEach(([m,c])=>SEA.push({x:SX0-0,y:SY0-m,w:SX1-SX0+m,d:SY1-SY0+2*m,c}));
+ GRD.unshift({x:EX0,y:EY0,w:EX1-EX0,d:EY1-EY0,c:"#0f5aa0"},...SEA,{x:SX0,y:SY0,w:SX1-SX0,d:SY1-SY0,c:"#e6d8a8"});
+ for(let x=EX0+3;x<EX1;x+=8)for(let y=EY0+((x*7)%11);y<EY1;y+=13+((x*5)%7)){if(x>SX0-8&&x<SX1+8&&y>SY0-8&&y<SY1+8)continue;const nr=x<SX1+30&&y>SY0-30&&y<SY1+30;GRD.push({x,y,w:1,d:nr?4.5:3.2,c:nr?"#bff0f5":"#7fc4ec"})}
+ LMX.sea=[SX0,SY0,SX1,SY1];clear(L-62,y0,xe,y1);for(let i=SCN.length-1;i>=0;i--){const b=SCN[i];if(!b.keep&&b.x<L-27&&b.x>L-62&&b.y<y1+2&&b.y+b.d>y0-2)SCN.splice(i,1)}
+ gr(L-63,y0,36,y1-y0,"#2fb3d6");gr(L+1,y0,xe-L-1,y1-y0,"#2fb3d6");for(let x=L-60;x<xe;x+=6)if(x<L-28||x>L+2)gr(x,y0+2+((x/6|0)%3)*7,2.5,.5,"#56aee0");
  gr(L-27,y0,28,y1-y0,"#9e9e9e");for(const yy of[y0,y1-.6])bx(L-27,yy,0,28,.6,1.6,"#eceff1");
  for(const yy of[y0-1,y1])gr(L-63,yy,xe-L+63,1,"#bdbdbd");
  const lx=L+9,ly=CY-6,lh=40*f01(0,.85);bx(lx-5,ly-5,0,10,10,2,"#78909c");bx(lx-4,ly-4,2,8,8,1.2,"#90a4ae");

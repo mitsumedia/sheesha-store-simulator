@@ -187,7 +187,8 @@ const OB=2000;gq(FX0-OB,FY0-OB,FX1+OB,FY0,base);gq(FX0-OB,FY1,FX1+OB,FY1+OB,base
 /* 店の前の道を遠くまでのばす */
 let ny0=T-70,ny1=B+60;for(const g of GRD){if(g.d>=100&&g.w<=30&&g.x>L-40&&g.x<L){ny0=Math.min(ny0,g.y);ny1=Math.max(ny1,g.y+g.d)}}
 for(const g of GRD){if(g.d>=100&&g.w<=30&&g.x>L-40&&g.x<L){gq(g.x,FY0,g.x+g.w,ny0,g.c);gq(g.x,ny1,g.x+g.w,FY1,g.c)}}
-const sea=z===6?L-62:-1e9;if(z===6){gq(FX0,FY0,Math.min(sea,FX1),FY1,"#2f8fcf");for(let x=FX0;x<sea;x+=7)gq(x,FY0,x+1.4,ny0,"#56aee0"),gq(x,ny1,x+1.4,FY1,"#56aee0")}
+const sea=z===6?L-62:-1e9;if(z===6){const sx=Math.min(sea,FX1);gq(FX0,FY0,sx,FY1,"#0d4f8f");gq(sx-160,FY0,sx,FY1,"#1565b4");gq(sx-80,FY0,sx,FY1,"#1e88d0");gq(sx-30,FY0,sx,FY1,"#2fb3d6");gq(sx-10,FY0,sx,FY1,"#5fd3d8");gq(sx-2.5,FY0,sx,FY1,"#f2fbff");
+ for(let x=FX0+4;x<sx-12;x+=9)for(let y=FY0+((x*7)%13);y<FY1;y+=17+((x*3)%9)){if(y>ny0&&y<ny1&&x>sx-60)continue;const w=x>sx-90?5:3.5;gq(x,y,x+1,y+w,x>sx-40?"#bff0f5":"#7fc4ec")}}
 /* 建物の作り方 */
 const WC=z===0?"#e3f0ff":z===1?"#ffc46b":"#ffe9a8";const win=(b,lit,step)=>{const st=step||1;for(let zz=2;zz+2<=b.h-1;zz+=3.5*st){const row=Math.floor(zz);for(let s2=1.2;s2+1.4<=b.d-1;s2+=3*st){if(!lit||((Math.floor(s2)*7+row*13+Math.floor(b.x+b.y))%5)>=lit)continue;for(const fx of[b.x-.02,b.x+b.w+.02]){const q={x:fx,y:b.y+s2,z:b.z+zz,w:0,d:1.4,h:2,c:WC,q:"x"};BX.push(q);GW.push(Object.assign({},q,{c:"#ffd98a",h2:rn()}))}}
  for(let s2=1.2;s2+1.4<=b.w-1;s2+=3*st){if(!lit||((Math.floor(s2)*7+row*13+Math.floor(b.x+b.y))%5)>=lit)continue;for(const fy of[b.y-.02,b.y+b.d+.02]){const q={x:b.x+s2,y:fy,z:b.z+zz,w:1.4,d:0,h:2,c:WC,q:"y"};BX.push(q);GW.push(Object.assign({},q,{c:"#ffd98a",h2:rn()}))}}}};
