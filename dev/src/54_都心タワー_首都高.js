@@ -28,7 +28,7 @@ else{/* 工事中：上の方は緑のシート、てっぺんにクレーン、
  bx(CX-.2,CY-36,cz+mh-6,.4,.4,9,"#424242");bx(CX-1,CY-36.8,cz+mh-8,2,2,2,"#ff7043");bx(CX-.6,CY-.6,cz+mh+3,1.2,1.2,1,"#ff1744",0,1);
  for(let a=-26;a<26;a+=3.5)for(const s of[-1,1]){bx(CX+a,CY+s*26-(s>0?.3:0),0,3.3,.3,4,a%7<3.5?"#eeeeee":"#cfd8dc");bx(CX+s*26-(s>0?.3:0),CY+a,0,.3,3.3,4,a%7<3.5?"#eeeeee":"#cfd8dc")}
  bx(CX+14,CY+17,0,9,5,5,"#e0e0e0","#9fc3d9");bx(CX-22,CY+14,0,6,6,2,"#78909c");for(let i=0;i<3;i++)bx(CX-21,CY-22+i*4,0,10,1.2,1.2,"#b0bec5")}
-SCN.slice(n0).forEach(b=>{b.hs=1;b.keep=1;b.tk=1});
+SCN.slice(n0).forEach(b=>{b.hs=1;b.keep=1;b.tk=1;b.t=0});
 /* ── 首都高：お店の前の道の上を通る高架（高さ30）── */
 const n1=SCN.length,HX=L-27,HW=18,HZ=30;
 for(let y=Y0-30;y<Y1+30;y+=34){bx(L-20,y,0,4,4,HZ,"#9e9e9e");bx(HX+1,y-.5,HZ-3,HW-2,5,3,"#a8a8a8")}
@@ -38,7 +38,7 @@ for(let y=Y0-38;y<Y1+40;y+=40)bx(HX+HW-1.4,y,HZ+2.4,.5,.5,12,"#757575"),bx(HX+HW
 const car=(x,y,c)=>{bx(x,y,HZ+3.4,6.6,18,2.6,c);bx(x+.4,y+4,HZ+6,5.8,9,2,"#263238");for(const yy of[y+2,y+13])for(const xx of[x-.2,x+5.8])bx(xx,yy,HZ+2.7,1,2.6,1.6,"#212121")};
 for(let i=0;i<5;i++)car(HX+(i%2?2:HW-9),Y0-20+i*38+rn()*10,pick(["#eceff1","#212121","#c62828","#1565c0","#9e9e9e"]));
 bx(HX+2,T-6,HZ+2.7,14,.6,6,"#2e7d32");bx(HX+2.3,T-6.1,HZ+3,13.4,.2,5.4,"#43a047",0,1);
-SCN.slice(n1).forEach(b=>{b.hs=1;b.keep=1});
+SCN.slice(n1).forEach(b=>{b.hs=1;b.keep=1;b.t=0});
 /* ── ビルのバリエーション：ガラスの色・王冠・段々 ── */
 SCN.slice(0,n0).filter(b=>b.t===2&&b.h>30&&!b.keep&&!b.hs).forEach((b,i)=>{const k=i%5;
  if(k===0){b.c="#1a237e";b.win="#5c6bc0"}else if(k===1){b.c="#263238";b.win="#ffd54f"}else if(k===2)b.c="#b0bec5";

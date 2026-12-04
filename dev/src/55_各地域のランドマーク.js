@@ -77,7 +77,7 @@ else if(z===6){/* 海沿い：お店の奥まで入り江を引き込み、灯�
  if(done){const tz=43.2;bx(lx-2.6,ly-2.6,tz,5.2,5.2,1,"#37474f");bx(lx-2,ly-2,tz+1,4,4,3.4,"#fff59d",0,1);bx(lx-2.4,ly-2.4,tz+4.4,4.8,4.8,1.2,"#37474f");bx(lx-.4,ly-.4,tz+5.6,.8,.8,2,"#37474f");Object.assign(LMX,{z:6,lx,ly,lz:tz+2.6})}
  const pl=24*f01(.4,1);if(pl>0){const px=CX+8;bx(px,y1-pl,.6,6,pl,.6,"#a1887f");for(let y=y1-2;y>y1-pl;y-=5)for(const xx of[px,px+5.4])bx(xx,y,0,.6,.6,.6,"#6d4c41");for(let y=y1-pl;y<y1;y+=1.4)bx(px,y,1.2,6,.3,.05,"#8d6e63")}
  if(done){const bx0=CX+16,by0=y1-20;bx(bx0,by0,0,5,12,1.8,"#fafafa");bx(bx0+.3,by0+1,1.8,4.4,10,.4,"#1565c0");bx(bx0+1,by0+4,2.2,3,4,2.4,"#eceff1");bx(bx0+1.2,by0+4.2,3,2.6,.2,1,"#90caf9")}}
-SCN.slice(n0).forEach(b=>{b.hs=1;b.keep=1})
+SCN.slice(n0).forEach(b=>{b.hs=1;b.keep=1;b.t=0})
 }catch(e){try{console.error("landmark",e)}catch(_){}}return r}}
 /* 動くもの：観覧車のゴンドラ・噴水・灯台の光 */
 {const _dy=dyn;dyn=function(){const a=_dy.apply(this,arguments);try{const z=typeof areaZ==="function"?areaZ():-1;if(LMX.z!==z||z<0)return a;const t=performance.now()/1000;
