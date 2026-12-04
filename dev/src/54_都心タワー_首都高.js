@@ -45,6 +45,3 @@ SCN.slice(0,n0).filter(b=>b.t===2&&b.h>30&&!b.keep&&!b.hs).forEach((b,i)=>{const
  if(i%4===1&&b.w>8&&b.d>8)bx(b.x+2,b.y+2,b.z+b.h,b.w-4,b.d-4,b.h*.12,b.c,b.win);
  if(i%6===3)bx(b.x+b.w/2-2,b.y+b.d/2-2,b.z+b.h,4,4,5,"#ffca28",0,1)})
 }catch(e){try{console.error("tower",e)}catch(_){}}return r}}
-/* 都心で1日営業するたびに1日進む。区切りでお知らせ、84日で完成 */
-{const _e=endDay;endDay=function(){try{if(!R.clA&&typeof areaZ==="function"&&areaZ()===0&&(G.tkD|0)<TKDAYS){const s0=tkStage();G.tkD=(G.tkD|0)+1;const s1=tkStage();
- if(s1!==s0){if(s1>=5){log("🗼 都心の電波塔がついに完成しました！夜はライトアップされます");toast("🗼 電波塔が完成しました！",4200)}else{log("🏗️ 電波塔の工事が進みました（"+Math.round(tkP()*100)+"%）");toast("🏗️ 電波塔の工事 "+Math.round(tkP()*100)+"%",3000)}try{genScn();build();BGK=""}catch(_){}}}}catch(_){}return _e.apply(this,arguments)}}
