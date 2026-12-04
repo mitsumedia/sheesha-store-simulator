@@ -316,7 +316,7 @@ function owEdRender(){const po=$("#p-own2");if(!po)return;if(!OWD)OWD=owDraft();
 const sw=(k,l)=>`<div class="owr"><div class="owl">${l}<input type="color" data-owc="${k}" value="${d[k]}"></div><div class="owsw">${OWPAL[k].map(c=>`<button data-ows="${k}" data-v="${c}" class="${String(d[k]).toLowerCase()===c?"on":""}" style="background:${c}" aria-label="${c}"></button>`).join("")}</div></div>`;
 const pa=(k,l,ids)=>`<div class="owr"><div class="owl">${l}</div><div class="owpl">${ids.filter(i=>accOwn(i)).map(i=>`<button data-owp="${k}" data-v="${i}" class="${+d[k]===i?"on":""}" ${k==="accE"&&+d.accH===8&&i?"disabled style=\"opacity:.35\"":""}>${esc(i?ACCN[i]:"なし")}</button>`).join("")}</div></div>`;
 const pl=(k,l,arr)=>`<div class="owr"><div class="owl">${l}</div><div class="owpl">${arr.map((n,i)=>`<button data-owp="${k}" data-v="${i}" class="${+d[k]===i?"on":""}">${esc(n)}</button>`).join("")}</div></div>`;
-po.innerHTML=`<div id="owcat">${Object.entries(OWCAT).map(([k,c])=>`<button data-owk="${k}">${c[4]} ${c[0]}</button>`).join("")}<button data-owk="edit" class="on">🎨 色・名前</button></div>
+po.innerHTML=`<div id="owcat">${Object.entries(OWCAT).filter(([k])=>k!=="kg"||(G.kgH||[]).length).map(([k,c])=>`<button data-owk="${k}">${c[4]} ${c[0]}</button>`).join("")}<button data-owk="edit" class="on">🎨 色・名前</button></div>
 <div id="owed"><div class="owr"><div class="owl">名前</div><input type="text" data-owt="name" maxlength="8" value="${esc(d.name)}" placeholder="店長"></div>
 <div class="owr"><div class="owl">店名</div><input type="text" data-owt="shop" maxlength="10" value="${esc(d.shop)}" placeholder="シーシャ屋さん"></div>
 <div class="owr"><div class="owl">年齢</div><input type="number" data-owt="age" min="18" max="80" value="${d.age}"></div>
