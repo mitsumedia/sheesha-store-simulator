@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🗑 データをリセットする</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.281</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.282</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -3684,7 +3684,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="1.0.281";
+const GVER="1.0.282";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -8802,11 +8802,24 @@ const farmer=(col)=>(x,y,z)=>{
 anmBuild("farmerB",.3,[-1.3,1.3,-1.6,1.6,0,8.9],farmer("#1565c0"));anmBuild("farmerG",.3,[-1.3,1.3,-1.6,1.6,0,8.9],farmer("#2e7d32"));anmBuild("farmerR",.3,[-1.3,1.3,-1.6,1.6,0,8.9],farmer("#6d4c41"));
 }
 /* 向きをつけて置く（f:0=+x,1=+y,2=-x,3=-y） */
-const ANMR={},ANMS={cow:2.1,pig:1.5,sheep:1.6,hen:1.3};
+const ANMR={},ANMS={cow:2.1,pig:1.6,sheep:1.6,hen:1.4};
 function anmRot(name,f){const k=name+f;if(ANMR[k])return ANMR[k];const L=ANM[name];if(!L)return null;const S=ANMS[name]||1;return ANMR[k]=L.map(([vx,vy,vz,c,s0])=>{vx*=S;vy*=S;vz*=S;const s=s0*S;let X,Y;if(f===0){X=vx;Y=vy}else if(f===2){X=-vx-s;Y=-vy-s}else if(f===1){X=-vy-s;Y=vx}else{X=vy;Y=-vx-s}return[X,Y,vz,c,undefined,s]})}
 function anmPush(a,name,x,y,f,bob){const L=anmRot(name,f);if(!L)return;bob=bob||0;
  if(typeof GLD!=="undefined"&&GLD.on){GLD.objs.push({L,o:[x,y,bob],s:1});return}
  for(const v of L)a.push([x+v[0],y+v[1],v[2]+bob,v[3],undefined,v[5]])}
+/* 四角ベースの動物（ゲームのキャラと同じく直方体の組み合わせ、0.25の細かさで模様） */
+{const BB=(name,g,parts)=>{const S=new Map();for(const[x0,y0,z0,w,d,h,col]of parts)for(let x=x0;x<x0+w-1e-6;x+=g)for(let y=y0;y<y0+d-1e-6;y+=g)for(let z=z0;z<z0+h-1e-6;z+=g){const c=typeof col==="function"?col(x+g/2,y+g/2,z+g/2):col;S.set(Math.round(x/g)+","+Math.round(y/g)+","+Math.round(z/g),[x,y,z,c])}
+ const k=(i,j,l)=>i+","+j+","+l,L=[];for(const[key,v]of S){const[i,j,l]=key.split(",").map(Number);if(S.has(k(i+1,j,l))&&S.has(k(i-1,j,l))&&S.has(k(i,j+1,l))&&S.has(k(i,j-1,l))&&S.has(k(i,j,l+1))&&S.has(k(i,j,l-1)))continue;L.push([v[0],v[1],v[2],v[3],g])}ANM[name]=L;try{for(const f of[0,1,2,3])delete ANMR[name+f]}catch(e){}};
+ const spot=(x,y,z)=>{for(const[px,py,pz,r]of[[-1.3,-.9,2.6,.7],[.4,-1,2.1,.6],[1,.8,2.7,.65],[-.6,1,2,.6],[-.2,0,3.1,.55],[-1.8,.3,2.3,.5]])if(Math.abs(x-px)<r&&Math.abs(y-py)<r*1.1&&Math.abs(z-pz)<r*.9)return"#1f1f1f";return"#fafafa"};
+ BB("cow",.25,[[-2.25,-1,1.25,4.5,2,2,spot],[-2,-.9,0,.75,.75,1.25,"#f5f5f5"],[1.25,-.9,0,.75,.75,1.25,"#f5f5f5"],[-2,.15,0,.75,.75,1.25,"#f5f5f5"],[1.25,.15,0,.75,.75,1.25,"#f5f5f5"],[-2,-.9,0,.75,.75,.25,"#3e2723"],[1.25,-.9,0,.75,.75,.25,"#3e2723"],[-2,.15,0,.75,.75,.25,"#3e2723"],[1.25,.15,0,.75,.75,.25,"#3e2723"],[-1,-.5,1,1,1,.25,"#f8bbd0"],
+  [2.25,-.75,2,1.5,1.5,1.5,(x,y,z)=>z>3.1&&x<2.9?"#1f1f1f":"#fafafa"],[3.75,-.5,2,.5,1,.75,"#f4a3b5"],[3.95,-.35,2.25,.3,.2,.25,"#5d4037"],[3.95,.15,2.25,.3,.2,.25,"#5d4037"],[3.5,-.75,2.75,.25,.25,.25,"#111"],[3.5,.5,2.75,.25,.25,.25,"#111"],
+  [2.5,-1.25,3,.5,.5,.25,"#1f1f1f"],[2.5,.75,3,.5,.5,.25,"#1f1f1f"],[2.75,-.5,3.5,.25,.25,.5,"#efe3c8"],[2.75,.25,3.5,.25,.25,.5,"#efe3c8"],[-2.5,-.125,1.5,.25,.25,1.75,(x,y,z)=>z<1.9?"#1f1f1f":"#f5f5f5"]]);
+ BB("pig",.25,[[-1.75,-.75,.75,3.5,1.5,1.5,"#f8a5c2"],[-1.5,-.6,0,.5,.5,.75,"#f48fb1"],[1,-.6,0,.5,.5,.75,"#f48fb1"],[-1.5,.1,0,.5,.5,.75,"#f48fb1"],[1,.1,0,.5,.5,.75,"#f48fb1"],[-1.5,-.6,0,.5,.5,.2,"#ad5a74"],[1,-.6,0,.5,.5,.2,"#ad5a74"],[-1.5,.1,0,.5,.5,.2,"#ad5a74"],[1,.1,0,.5,.5,.2,"#ad5a74"],
+  [1.75,-.75,1,.75,1.5,1.25,"#f8a5c2"],[2.5,-.5,1.25,.25,1,.75,"#f06292"],[2.6,-.3,1.5,.2,.2,.25,"#ad1457"],[2.6,.1,1.5,.2,.2,.25,"#ad1457"],[2.25,-.75,1.75,.25,.25,.25,"#111"],[2.25,.5,1.75,.25,.25,.25,"#111"],[1.75,-1,2,.5,.5,.5,"#f06292"],[1.75,.5,2,.5,.5,.5,"#f06292"],[-2,-.125,1.75,.25,.25,.25,"#f06292"],[-2.25,-.125,2,.25,.25,.25,"#f06292"],[-2,-.125,2.25,.25,.25,.25,"#f06292"]]);
+ BB("sheep",.25,[[-1.75,-1,.75,3.25,2,1.75,(x,y,z)=>((x*4|0)+(y*4|0)+(z*4|0))%3?"#fafafa":"#ececec"],[-1.25,-.75,2.5,2.25,1.5,.25,"#fafafa"],[-1.5,-.7,0,.4,.4,.75,"#2b2b2b"],[.9,-.7,0,.4,.4,.75,"#2b2b2b"],[-1.5,.3,0,.4,.4,.75,"#2b2b2b"],[.9,.3,0,.4,.4,.75,"#2b2b2b"],
+  [1.5,-.5,1.5,1,1,1,"#2b2b2b"],[1.5,-.6,2.5,.75,1.2,.35,"#fafafa"],[2.25,-.5,2,.25,.25,.25,"#f5f5f5"],[2.25,.25,2,.25,.25,.25,"#f5f5f5"],[1.5,-1,2,.5,.5,.25,"#2b2b2b"],[1.5,.5,2,.5,.5,.25,"#2b2b2b"]]);
+ BB("hen",.125,[[-.5,-.375,.375,1,.75,.75,"#fafafa"],[-.75,-.25,.75,.375,.5,.75,"#fafafa"],[.25,-.25,1,.5,.5,.5,"#fafafa"],[.75,-.0625,1.125,.25,.125,.125,"#ffa000"],[.375,-.0625,1.5,.375,.125,.25,"#e53935"],[.625,-.0625,.875,.125,.125,.25,"#e53935"],[.5,-.25,1.25,.125,.125,.125,"#111"],[.5,.125,1.25,.125,.125,.125,"#111"],[-.125,-.25,0,.125,.125,.375,"#ffa000"],[-.125,.125,0,.125,.125,.375,"#ffa000"],[-.5,-.5,.5,.75,.125,.375,"#eeeeee"],[-.5,.375,.5,.75,.125,.375,"#eeeeee"]]);
+}
 </script></body></html>
 
 </body></html>
