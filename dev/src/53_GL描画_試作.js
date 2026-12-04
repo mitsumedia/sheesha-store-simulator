@@ -161,7 +161,7 @@ const ext=k.s*200;cx.fillStyle=GRD.base||"#8d8d8d";cx.fillRect(-ext,-ext,ext*3,e
 glScnGeom(k);const gl=GLR.gl,c=GLR.cv;if(c.width!==cv.width||c.height!==cv.height){c.width=cv.width;c.height=cv.height}
 gl.viewport(0,0,c.width,c.height);gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(GLR.pr);glCam(k,[TX-400,TX+400,TY-400,TY+400,-5,120]);
 gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.BLEND);gl.depthMask(true);gl.uniform4f(GLR.loc.O,0,0,0,1);
-let F=null;const fogOn=()=>{const bg=glRGBA(hx6((LTN&&LTN.bg)||"#e6dccf"));gl.uniform4f(GLR.loc.FG,bg[0]/255,bg[1]/255,bg[2]/255,.9);gl.uniform2f(GLR.loc.FR,110,300)};
+let F=null;const fogOn=()=>{const bg=glRGBA(hx6((LTN&&LTN.bg)||"#e6dccf"));const sz=typeof areaZ==="function"&&areaZ()===6;gl.uniform4f(GLR.loc.FG,bg[0]/255,bg[1]/255,bg[2]/255,sz?.55:.9);gl.uniform2f(GLR.loc.FR,sz?220:110,sz?700:300)};
 try{if(!G.farOff){F=farGen();if(F.g&&F.g.n){fogOn();gl.disable(gl.DEPTH_TEST);gl.depthMask(false);glBind(F.g);gl.drawElements(gl.TRIANGLES,F.g.n,gl.UNSIGNED_INT,0);gl.depthMask(true);gl.enable(gl.DEPTH_TEST);gl.uniform4f(GLR.loc.FG,0,0,0,0)}}}catch(e){F=null;try{console.error("far",e)}catch(_){}}
 const xsC=FLT.map(t=>t[0]),ysC=FLT.map(t=>t[1]),hwC=Math.max((Math.max(...xsC)-Math.min(...xsC)+1)*3,(Math.max(...ysC)-Math.min(...ysC)+1)*3),cuOn=()=>gl.uniform4f(GLR.loc.CU,TX,TY,hwC+3,hwC+26);cuOn();
 const b=GLSC.b;if(b&&b.n){glBind(b);gl.drawElements(gl.TRIANGLES,b.n,gl.UNSIGNED_INT,0)}
