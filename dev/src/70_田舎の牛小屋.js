@@ -24,7 +24,7 @@ const RANCH={on:0};
  Object.assign(RANCH,{on:1,cowP,pigP,shP,chP,barn:[bx0,by0,BW,BD]})
 }catch(e){try{console.error("ranch",e)}catch(_){}}return r}}
 /* 動物と働く人（ゆっくり歩きまわる） */
-{const _dy=dyn;dyn=function(){const a=_dy.apply(this,arguments);try{if(!RANCH.on||typeof areaZ!=="function"||areaZ()!==5)return a;const t=performance.now()/1000,K=camVec();
+function ranchFill(a){const t=performance.now()/1000,K=camVec();
  const P=(x,y,z,c,s)=>a.push([x,y,z,c,undefined,s]);
  const walk=(box,i,sp,m)=>{m=m||4;const[x0,y0,x1,y1]=box,w=x1-x0-2*m,d=y1-y0-2*m,ph=i*1.7,u=(Math.sin(t*sp*.13+ph)*.5+.5),v=(Math.sin(t*sp*.09+ph*2.3)*.5+.5),du=Math.cos(t*sp*.13+ph)*w,dv=Math.cos(t*sp*.09+ph*2.3)*d;return{x:x0+m+u*w,y:y0+m+v*d,f:Math.abs(du)>Math.abs(dv)?(du>0?0:2):(dv>0?1:3),mv:Math.abs(du)+Math.abs(dv)>4}};
  /* 向き付きで小さなブロック体を置く（f:0=+x,1=+y,2=-x,3=-y） */
@@ -37,5 +37,6 @@ const RANCH={on:0};
  const ppl=[[RANCH.barn[0]+RANCH.barn[2]+2,RANCH.barn[1]+9,RANCH.cowP[0]-2,RANCH.cowP[1]+20,"#1565c0"],[RANCH.pigP[2]+2,RANCH.pigP[1]+6,RANCH.pigP[2]+2,RANCH.pigP[3]-4,"#6d4c41"],[RANCH.chP[0]-2,RANCH.chP[1]+2,RANCH.shP[2]+2,RANCH.shP[1]+6,"#2e7d32"]];
  ppl.forEach(([ax,ay,bx2,by2,col],i)=>{const u=(Math.sin(t*.18+i*2)*.5+.5),x=ax+(bx2-ax)*u,y=ay+(by2-ay)*u,du=Math.cos(t*.18+i*2)*(bx2-ax),dv=Math.cos(t*.18+i*2)*(by2-ay),dr=Math.abs(du)>Math.abs(dv)?(du>0?1:3):(dv>0?0:2);
   const c=RANCH.ppl&&RANCH.ppl[i]||(RANCH.ppl=RANCH.ppl||[],RANCH.ppl[i]={i:500+i,skin:["#f1c7a0","#d9a77a","#c58a5c"][i],hair:["#3e2723","#9e9e9e","#212121"][i],shirt:["#e57373","#fff8e1","#90caf9"][i],pants:col,shoe:"#37474f",hs:[2,0,1][i],acc:2,accC:"#e8c66a"});
-  try{if(!(typeof cutHid==='function'&&cutHid(x,y,K))&&!shopHid(x,y,2,K)&&!shopHid(x,y,9,K))pv(a,x-2,y-1.5,1,c,0,dr,0,0)}catch(e){}});
-}catch(e){}return a}}
+  try{if(!(typeof cutHid==='function'&&cutHid(x,y,K)))pv(a,x-2,y-1.5,1,c,0,dr,0,0)}catch(e){}});
+}
+{const _dy=dyn;dyn=function(){const a=_dy.apply(this,arguments);try{if(!RANCH.on||typeof areaZ!=="function"||areaZ()!==5)return a;if(typeof glOn==="function"&&glOn()&&!GLR.fail)return a;RANCH.lst=null;ranchFill(a)}catch(e){}return a}}

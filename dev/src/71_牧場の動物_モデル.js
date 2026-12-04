@@ -52,7 +52,8 @@ anmBuild("farmerB",.3,[-1.3,1.3,-1.6,1.6,0,8.9],farmer("#1565c0"));anmBuild("far
 function shopHid(x,y,z,k){const xs=FLT.map(t=>t[0]),ys=FLT.map(t=>t[1]),SB=[Math.min(...xs)*6-1,(Math.max(...xs)+1)*6+1,Math.min(...ys)*6-1,(Math.max(...ys)+1)*6+1,0,30],d=[k.cx,k.cy,k.cz],P=[x,y,z];let t0=0,t1=1e4;const mn=[SB[0],SB[2],SB[4]],mx=[SB[1],SB[3],SB[5]];for(let i=0;i<3;i++){if(Math.abs(d[i])<1e-6){if(P[i]<mn[i]||P[i]>mx[i])return false;continue}let a=(mn[i]-P[i])/d[i],b=(mx[i]-P[i])/d[i];if(a>b){const q=a;a=b;b=q}if(a>t0)t0=a;if(b<t1)t1=b;if(t0>t1)return false}return true}
 const ANMR={},ANMS={cow:2,pig:1.5,sheep:1.5,hen:2};
 function anmRot(name,f){const k=name+f;if(ANMR[k])return ANMR[k];const L=ANM[name];if(!L)return null;const S=ANMS[name]||1;return ANMR[k]=L.map(([vx,vy,vz,c,s0])=>{vx*=S;vy*=S;vz*=S;const s=s0*S;let X,Y;if(f===0){X=vx;Y=vy}else if(f===2){X=-vx-s;Y=-vy-s}else if(f===1){X=-vy-s;Y=vx}else{X=vy;Y=-vx-s}return[X,Y,vz,c,undefined,s]})}
-function anmPush(a,name,x,y,f,bob){const L=anmRot(name,f);if(!L)return;bob=Math.round((bob||0)*8)/8;x=Math.round(x*8)/8;y=Math.round(y*8)/8;try{const K=camVec();if((typeof cutHid==='function'&&cutHid(x,y,K))||shopHid(x,y,1.5,K)||shopHid(x,y,5,K))return}catch(e){}
+function anmPush(a,name,x,y,f,bob){const L=anmRot(name,f);if(!L)return;bob=Math.round((bob||0)*8)/8;x=Math.round(x*8)/8;y=Math.round(y*8)/8;try{const K=camVec();if(typeof cutHid==='function'&&cutHid(x,y,K))return}catch(e){}
+ if(RANCH.col){RANCH.col.push({L,o:[x,y,bob]});return}
  if(typeof GLD!=="undefined"&&GLD.on){GLD.objs.push({L,o:[x,y,bob],s:1});return}
  for(const v of L)a.push([x+v[0],y+v[1],v[2]+bob,v[3],undefined,v[5]])}
 /* 四角ベースの動物（ゲームのキャラと同じく直方体の組み合わせ、0.25の細かさで模様） */
@@ -68,3 +69,15 @@ function anmPush(a,name,x,y,f,bob){const L=anmRot(name,f);if(!L)return;bob=Math.
   [1.5,-.5,1.5,1,1,1,"#2b2b2b"],[1.5,-.6,2.5,.75,1.2,.35,"#fafafa"],[2.25,-.5,2,.25,.25,.25,"#f5f5f5"],[2.25,.25,2,.25,.25,.25,"#f5f5f5"],[1.5,-1,2,.5,.5,.25,"#2b2b2b"],[1.5,.5,2,.5,.5,.25,"#2b2b2b"]]);
  BB("hen",.125,[[-.5,-.375,.375,1,.75,.75,"#fafafa"],[-.75,-.25,.75,.375,.5,.75,"#fafafa"],[.25,-.25,1,.5,.5,.5,"#fafafa"],[.75,-.0625,1.125,.25,.125,.125,"#ffa000"],[.375,-.0625,1.5,.375,.125,.25,"#e53935"],[.625,-.0625,.875,.125,.125,.25,"#e53935"],[.5,-.25,1.25,.125,.125,.125,"#111"],[.5,.125,1.25,.125,.125,.125,"#111"],[-.125,-.25,0,.125,.125,.375,"#ffa000"],[-.125,.125,0,.125,.125,.375,"#ffa000"],[-.5,-.5,.5,.75,.125,.375,"#eeeeee"],[-.5,.375,.5,.75,.125,.375,"#eeeeee"]]);
 }
+
+/* 牧場はGLの別の描き方：まわりの建物・柵の奥行きで正しく隠れるように、背景の後・お店の前に描く */
+function ranchPass(k){if(!RANCH.on||typeof areaZ!=="function"||areaZ()!==5)return;const gl=GLR.gl,c=GLR.cv;if(c.width!==cv.width||c.height!==cv.height){c.width=cv.width;c.height=cv.height}
+ RANCH.col=[];const raw=[];try{ranchFill(raw)}finally{}const objs=RANCH.col;RANCH.col=null;if(!objs.length&&!raw.length)return;
+ gl.viewport(0,0,c.width,c.height);gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(GLR.pr);glCam(k,[TX-400,TX+400,TY-400,TY+400,-5,120]);
+ gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.BLEND);gl.depthMask(true);gl.uniform4f(GLR.loc.O,0,0,0,1);
+ const xs=FLT.map(t=>t[0]),ys=FLT.map(t=>t[1]),hw=Math.max((Math.max(...xs)-Math.min(...xs)+1)*3,(Math.max(...ys)-Math.min(...ys)+1)*3);gl.uniform4f(GLR.loc.CU,TX,TY,hw+3,hw+26);
+ gl.colorMask(false,false,false,false);for(const b of[GLSC.b,FAR&&FAR.b]){if(b&&b.n){glBind(b);gl.drawElements(gl.TRIANGLES,b.n,gl.UNSIGNED_INT,0)}}gl.colorMask(true,true,true,true);gl.uniform4f(GLR.loc.CU,0,0,0,0);
+ for(const q of objs){const b=glObjBuf(q.L);if(!b||!b.n)continue;gl.uniform4f(GLR.loc.O,q.o[0],q.o[1],q.o[2],1);glBind(b);gl.drawElements(gl.TRIANGLES,b.n,gl.UNSIGNED_INT,0)}
+ if(raw.length){const rb=RANCH.rb||(RANCH.rb={});glUpload(rb,raw,false);gl.uniform4f(GLR.loc.O,0,0,0,1);if(rb.n){glBind(rb);gl.drawElements(gl.TRIANGLES,rb.n,gl.UNSIGNED_INT,0)}}
+ cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(c,0,0);cx.restore()}
+{const _sd=scnDraw;scnDraw=function(k){try{if(typeof glOn==="function"&&glOn()&&glInit()&&!GLR.fail)ranchPass(k)}catch(e){try{console.error("ranch",e)}catch(_){}}return _sd.apply(this,arguments)}}
