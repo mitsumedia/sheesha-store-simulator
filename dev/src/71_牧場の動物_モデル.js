@@ -71,8 +71,8 @@ function anmPush(a,name,x,y,f,bob){const L=anmRot(name,f);if(!L)return;bob=Math.
 }
 
 /* 牧場はGLの別の描き方：まわりの建物・柵の奥行きで正しく隠れるように、背景の後・お店の前に描く */
-function ranchPass(k){if(!RANCH.on||typeof areaZ!=="function"||areaZ()!==5)return;const gl=GLR.gl,c=GLR.cv;if(c.width!==cv.width||c.height!==cv.height){c.width=cv.width;c.height=cv.height}
- RANCH.col=[];const raw=[];try{ranchFill(raw)}finally{}const objs=RANCH.col;RANCH.col=null;if(!objs.length&&!raw.length)return;
+function ranchPass(k){const gl=GLR.gl,c=GLR.cv;if(c.width!==cv.width||c.height!==cv.height){c.width=cv.width;c.height=cv.height}
+ RANCH.col=[];const raw=[];try{if(RANCH.on&&typeof areaZ==="function"&&areaZ()===5)ranchFill(raw)}catch(e){}for(const f of FARD){try{f(raw)}catch(e){}}const objs=RANCH.col;RANCH.col=null;if(!objs.length&&!raw.length)return;
  gl.viewport(0,0,c.width,c.height);gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(GLR.pr);glCam(k,[TX-400,TX+400,TY-400,TY+400,-5,120]);
  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.BLEND);gl.depthMask(true);gl.uniform4f(GLR.loc.O,0,0,0,1);
  const xs=FLT.map(t=>t[0]),ys=FLT.map(t=>t[1]),hw=Math.max((Math.max(...xs)-Math.min(...xs)+1)*3,(Math.max(...ys)-Math.min(...ys)+1)*3);gl.uniform4f(GLR.loc.CU,TX,TY,hw+3,hw+26);

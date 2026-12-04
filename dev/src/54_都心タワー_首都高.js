@@ -1,3 +1,5 @@
+/* 遠くで動くもの（首都高の車・観覧車・噴水・灯台・波など）は、GLのときは別の描き方（牧場と同じ）でまとめて描く */
+const FARD=[];const farGLok=()=>typeof glOn==="function"&&glOn()&&!GLR.fail;
 /* 都心：お店の奥に建設中の電波塔（都心で営業した日数で育つ。84日＝1年で完成）と首都高・ビルのバリエーション */
 const TKDAYS=84;const HWY={on:0};
 function tkP(){return Math.max(0,Math.min(1,(G.tkD|0)/TKDAYS))}
@@ -47,9 +49,9 @@ SCN.slice(0,n0).filter(b=>b.t===2&&b.h>30&&!b.keep&&!b.hs).forEach((b,i)=>{const
 }catch(e){try{console.error("tower",e)}catch(_){}}return r}}
 
 /* 首都高の車を走らせる（2車線・反対向き） */
-{const _dy=dyn;dyn=function(){const a=_dy.apply(this,arguments);try{if(!HWY.on||typeof areaZ!=="function"||areaZ()!==0)return a;const t=performance.now()/1000,L=HWY.y1-HWY.y0,C=["#eceff1","#212121","#c62828","#1565c0","#9e9e9e","#f9a825"],q=1.1;
+{const _fd=function(a){try{if(!HWY.on||typeof areaZ!=="function"||areaZ()!==0)return a;const t=performance.now()/1000,L=HWY.y1-HWY.y0,C=["#eceff1","#212121","#c62828","#1565c0","#9e9e9e","#f9a825"],q=1.1;
  const K=camVec();try{farCars()}catch(_){}for(let i=0;i<3;i++){const dir=i%2?1:-1,sp=dir>0?17:15,ph=dir>0?L*.35:(i?L*.5:0)+L*.1;let y=((t*sp*dir+ph)%L+L)%L+HWY.y0;const x=HWY.x+(dir>0?2:HWY.w-8.6),z=HWY.z+2.7,col=C[i%C.length];if(typeof cutHid==="function"&&cutHid(x+3,y+8,K))continue;
   for(let xx=0;xx<6;xx+=q)for(let yy=0;yy<16;yy+=q){a.push([x+xx,y+yy,z+.6,col,undefined,q]);if(yy>=4&&yy<12)a.push([x+xx,y+yy,z+.6+q,yy>=5&&yy<11&&xx>.5&&xx<5?"#263238":col,undefined,q])}
   for(const yy of[1.5,12.5])for(const xx of[-.2,5.4])a.push([x+xx,y+yy,z,"#212121",undefined,.9]);
   const fy=dir>0?y+16-.6:y;a.push([x+.6,fy,z+1.1,dir>0?"#fff8c0":"#ff3d3d",undefined,.6],[x+4.8,fy,z+1.1,dir>0?"#fff8c0":"#ff3d3d",undefined,.6])}
-}catch(e){}return a}}
+}catch(e){}return a};FARD.push(_fd);const _dy=dyn;dyn=function(){const a=_dy.apply(this,arguments);if(!farGLok())_fd(a);return a}}

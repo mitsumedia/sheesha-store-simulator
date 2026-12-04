@@ -85,10 +85,10 @@ else if(z===6){/* 海沿い：お店の奥まで入り江を引き込み、灯�
 SCN.slice(n0).forEach(b=>{b.hs=1;b.keep=1;b.t=0})
 }catch(e){try{console.error("landmark",e)}catch(_){}}return r}}
 /* 動くもの：観覧車のゴンドラ・噴水・灯台の光 */
-{const _dy=dyn;dyn=function(){const a=_dy.apply(this,arguments);try{const z=typeof areaZ==="function"?areaZ():-1;if(LMX.z!==z||z<0)return a;const t=performance.now()/1000;
+{const _fd=function(a){try{const z=typeof areaZ==="function"?areaZ():-1;if(LMX.z!==z||z<0)return a;const t=performance.now()/1000;
  if(z===1){const C=["#ef5350","#ffca28","#66bb6a","#42a5f5","#ab47bc","#ff7043","#26c6da","#ec407a","#9ccc65","#ffee58"];for(let i=0;i<10;i++){const g=t*.12+i/10*Math.PI*2,x=LMX.wx+Math.cos(g)*LMX.wr,zz=LMX.wz+Math.sin(g)*LMX.wr;a.push([x-1.2,LMX.wy-1.2,zz-3.2,C[i],undefined,2.4],[x-.5,LMX.wy-.5,zz-.8,"#eceff1",undefined,1])}}
  else if(z===4){for(let i=0;i<6;i++){const g=i/6*Math.PI*2,ph=(t*1.4+i/6)%1,r=ph*3.2,zz=4+Math.sin(ph*Math.PI)*3;a.push([LMX.fx+Math.cos(g)*r-.4,LMX.fy+Math.sin(g)*r-.4,zz,"#b3e5fc",undefined,.8])}a.push([LMX.fx-.5,LMX.fy-.5,4+Math.abs(Math.sin(t*3))*2,"#e1f5fe",undefined,1])}
- else if(z===6&&typeof LTN!=="undefined"&&LTN&&LTN.glow>.05){const g=t*.9;for(let j=1;j<9;j++)a.push([LMX.lx+Math.cos(g)*j*2.4-.6,LMX.ly+Math.sin(g)*j*2.4-.6,LMX.lz,"#fff59d",undefined,1.2])}}catch(e){}return a}}
+ else if(z===6&&typeof LTN!=="undefined"&&LTN&&LTN.glow>.05){const g=t*.9;for(let j=1;j<9;j++)a.push([LMX.lx+Math.cos(g)*j*2.4-.6,LMX.ly+Math.sin(g)*j*2.4-.6,LMX.lz,"#fff59d",undefined,1.2])}}catch(e){}return a};FARD.push(_fd);const _dy=dyn;dyn=function(){const a=_dy.apply(this,arguments);if(!farGLok())_fd(a);return a}}
 /* その地域で1日営業するたびに1日進む。20%ごとにお知らせ、84日で完成。田んぼは季節が変わると描き直す */
 {const _e=endDay;endDay=function(){try{if(!R.clA&&typeof areaZ==="function"){const z=areaZ();let rb=0;
  if(z>=0&&z<=6&&lmD(z)<TKDAYS){const s0=Math.floor(lmP(z)*5);if(z===0)G.tkD=(G.tkD|0)+1;else{G.lmD=G.lmD||{};G.lmD[z]=(G.lmD[z]|0)+1}const pp=lmP(z),s1=pp>=1?5:Math.floor(pp*5);
