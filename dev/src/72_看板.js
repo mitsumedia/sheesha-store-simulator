@@ -46,13 +46,13 @@ function stdVox(id,bm){const d=STD.find(x=>x.id===id)||STD[0],o=[],P=(x,y,z,c,s)
  const W=4,D=2,Z0=1,H=6;let{B,F,C}=d;
  const legs=(c)=>{for(const[x,y]of[[0,0],[W-.5,0],[0,D-.5],[W-.5,D-.5]])for(let z=0;z<Z0;z+=.5)P(x,y,z,c)};
  const shell=(fc,ec,z0,h)=>{z0=z0??Z0;h=h??H;for(let x=0;x<W-1e-6;x+=.5)for(let y=0;y<D-1e-6;y+=.5)for(let z=z0;z<z0+h-1e-6;z+=.5){const ex=x<.5||x>=W-.5,ez=z<z0+.5||z>=z0+h-.5,fy=y<.5||y>=D-.5;if(!(fy||ex||ez))continue;P(x,y,z,typeof fc==="function"?fc(x,y,z,ex||ez):((ex||ez)?ec:fc))}};
- const txt=(c,z0,h,fy)=>{const s=(W-.7)/bm.w,oz=(z0??Z0)+((h??H)-bm.h*s)/2;for(let r=0;r<bm.h;r++)for(let q=0;q<bm.w;q++)if(bm.d[r*bm.w+q]){const cc=typeof c==="function"?c(r/bm.h,q/bm.w):c;P(.35+q*s,(fy??D)+.01,oz+(bm.h-1-r)*s,cc,s)}};
+ const txt=(c,z0,h,fy)=>{const s=(W-.7)/bm.w,oz=(z0??Z0)+((h??H)-bm.h*s)/2;for(let r=0;r<bm.h;r++)for(let q=0;q<bm.w;q++)if(bm.d[r*bm.w+q]){const cc=typeof c==="function"?c(r/bm.h,q/bm.w):c;P(.35+q*s,(fy??D)+.1,oz+(bm.h-1-r)*s,cc,s)}};
  const cap=c=>{for(let x=-.5;x<W+.5-1e-6;x+=.5)for(let y=-.5;y<D+.5-1e-6;y+=.5)P(x,y,Z0+H,c)};
  switch(id){
- case"wood":legs(F);shell((x,y,z,e)=>e?F:(Math.floor((z-Z0)/1)%2?"#8d5a2b":B),F);txt(C);for(const x of[.6,W-1.1])for(const z of[Z0+.6,Z0+H-1.1])P(x,D+.02,z,"#cfcfcf",.4);break;
+ case"wood":legs(F);shell((x,y,z,e)=>e?F:(Math.floor((z-Z0)/1)%2?"#8d5a2b":B),F);txt(C);for(const x of[.6,W-1.1])for(const z of[Z0+.6,Z0+H-1.1])P(x,D+.12,z,"#cfcfcf",.4);break;
  case"chalk":legs(F);shell(B,F);txt(C);for(let x=.5;x<W-.5;x+=.5)P(x,D,Z0+.5,F,.5);P(1,D+.4,Z0+.6,"#ffffff",.3);P(2.2,D+.4,Z0+.6,"#f48fb1",.3);break;
  case"box":legs(F);shell(B,F);txt(C);cap(F);break;
- case"neonp":case"neonb":{legs(F);shell(B,F);const lc=id==="neonp"?"#40e0ff":"#ff4fd8";txt(C);for(let x=.3;x<W-.3;x+=.25){P(x,D+.02,Z0+.3,lc,.15);P(x,D+.02,Z0+H-.45,lc,.15)}for(let z=Z0+.3;z<Z0+H-.3;z+=.25){P(.3,D+.02,z,lc,.15);P(W-.45,D+.02,z,lc,.15)}break}
+ case"neonp":case"neonb":{legs(F);shell(B,F);const lc=id==="neonp"?"#40e0ff":"#ff4fd8";txt(C);for(let x=.3;x<W-.3;x+=.25){P(x,D+.12,Z0+.3,lc,.15);P(x,D+.12,Z0+H-.45,lc,.15)}for(let z=Z0+.3;z<Z0+H-.3;z+=.25){P(.3,D+.12,z,lc,.15);P(W-.45,D+.12,z,lc,.15)}break}
  case"noren":legs("#3e2723");shell(B,F);txt(C,Z0,H-1.5);cap("#3e2723");for(let x=0;x<W-1e-6;x+=.5)for(let z=Z0+H-1.5;z<Z0+H;z+=.5)P(x,D+.1,z,(Math.floor(x/1)%2)?"#1a237e":"#283593",.5);break;
  case"chochin":{for(let z=0;z<1.5;z+=.5)P(W/2-.25,D/2-.25,z,"#3e2723");const cx=W/2,cy=D/2;for(let z=1.5;z<7.5;z+=.5){const t=(z-1.5)/6,r=1.9*Math.sin(Math.PI*(t*.9+.05));const band=z<2||z>=7;for(let x=cx-2;x<cx+2;x+=.5)for(let y=cy-2;y<cy+2;y+=.5){const dd=Math.hypot(x+.25-cx,(y+.25-cy)*1.6);if(dd<=r&&dd>r-.8)P(x,y,z,band?"#212121":B)}}
   const s=2.4/bm.w;for(let r=0;r<bm.h;r++)for(let q=0;q<bm.w;q++)if(bm.d[r*bm.w+q])P(cx-1.2+q*s,cy+1.25,2.3+(bm.h-1-r)*s,C,s);break}
@@ -63,22 +63,22 @@ function stdVox(id,bm){const d=STD.find(x=>x.id===id)||STD[0],o=[],P=(x,y,z,c,s)
   for(let x=.5;x<W-.5;x+=.25)for(let z=Z0+.5;z<Z0+H-.5;z+=.25)P(x,D,z,mt(x,z),.25);
   txt("#4a2600",Z0,H,D+.25);
   for(let x=-.25;x<W+.25;x+=.25)for(let y=-.25;y<D+.25;y+=.25)P(x,y,Z0+H,(x+y*.5)%2<.4?"#fffbe6":"#f2c03a",.25);
-  const tw=(x,z,r)=>{P(x,D+.3,z,"#ffffff",r);P(x-r,D+.3,z,"#fff8d0",r);P(x+r,D+.3,z,"#fff8d0",r);P(x,D+.3,z+r,"#fff8d0",r);P(x,D+.3,z-r,"#fff8d0",r)};tw(.9,Z0+H-1,.2);tw(W-1,Z0+1.2,.15);tw(W-.4,Z0+H+.3,.2);break}
+  const tw=(x,z,r)=>{P(x,D+.4,z,"#ffffff",r);P(x-r,D+.4,z,"#fff8d0",r);P(x+r,D+.4,z,"#fff8d0",r);P(x,D+.4,z+r,"#fff8d0",r);P(x,D+.4,z-r,"#fff8d0",r)};tw(.9,Z0+H-1,.2);tw(W-1,Z0+1.2,.15);tw(W-.4,Z0+H+.3,.2);break}
  case"bamboo":for(const x of[-.25,W-.25])for(let z=0;z<Z0+H+.5;z+=.5)P(x,D/2-.25,z,(Math.round(z*2)%4===0)?"#558b2f":F);shell(B,"#d7c39a",Z0+.5,H-1);txt(C,Z0+.5,H-1);for(let x=-.25;x<W+.25;x+=.5)P(x,D/2-.25,Z0+H,F);break;
  case"tropic":legs(F);shell(B,F);txt(C);for(let i=0;i<6;i++){const a=i/6*Math.PI*2;for(let k=0;k<5;k++)P(W/2-.25+Math.cos(a)*k*.45,D/2-.25+Math.sin(a)*k*.45,Z0+H+.5-k*k*.06,k%2?"#43a047":"#2e7d32")}P(W/2-.25,D/2-.25,Z0+H,"#8d6e63");break;
  case"snow":legs("#5d4037");shell(B,F);txt(C);for(let x=-.5;x<W+.5;x+=.5)for(let y=-.5;y<D+.5;y+=.5)P(x,y,Z0+H,"#ffffff");for(let x=.5;x<W-.5;x+=.5)P(x,0,Z0+H+.5,"#ffffff");
   {const bx=W+.6,by=D/2;for(const[cz,r]of[[1,1],[2.5,.7]])for(let x=-r;x<r;x+=.5)for(let y=-r;y<r;y+=.5)for(let z=-r;z<r;z+=.5)if(Math.hypot(x+.25,y+.25,z+.25)<=r+.1)P(bx+x,by+y,cz+z,"#ffffff");P(bx,by+.6,2.6,"#212121",.25);P(bx-.5,by+.6,2.6,"#212121",.25);P(bx-.25,by+.65,2.3,"#ff7043",.25);for(let x=-.7;x<.7;x+=.5)P(bx+x,by-.2,1.8,"#e53935",.5)}break;
  case"sakura":legs("#6d4c41");shell(B,F);txt(C);for(const[x,y]of[[0,0],[1,.5],[2.5,0],[3.5,.5],[.5,1.5],[3,1.5]])for(const[dx,dz]of[[0,0],[.5,0],[.25,.5]])P(x-.25+dx,y,Z0+H+dz,(dx+dz)?"#f8bbd0":"#f48fb1");for(let z=Z0+1;z<Z0+H;z+=1.5)P(-.4,D-.2,z,"#f8bbd0",.4);break;
- case"bulb":legs(F);shell(B,F);txt(C,Z0+.4,H-.8);for(let x=.2;x<W-.2;x+=.5){P(x,D+.02,Z0+.2,"#fff59d",.25);P(x,D+.02,Z0+H-.45,"#fff59d",.25)}for(let z=Z0+.7;z<Z0+H-.5;z+=.5){P(.2,D+.02,z,"#fff59d",.25);P(W-.45,D+.02,z,"#fff59d",.25)}break;
- case"game":legs("#616161");shell((x,y,z,e)=>F,F,Z0,H+1);{const s=2.6/bm.w,oz=Z0+2.7;for(let x=.5;x<3.5;x+=.25)for(let z=Z0+2.4;z<Z0+H+.4;z+=.25)P(x,D+.01,z,B,.25);for(let r=0;r<bm.h;r++)for(let q=0;q<bm.w;q++)if(bm.d[r*bm.w+q])P(.7+q*s,D+.26,oz+(bm.h-1-r)*s,C,s)}
-  for(const[x,z]of[[.8,Z0+1.2],[.55,Z0+1.2],[1.05,Z0+1.2],[.8,Z0+.95],[.8,Z0+1.45]])P(x,D+.02,z,"#212121",.25);P(2.8,D+.02,Z0+1.4,"#e53935",.4);P(3.3,D+.02,Z0+1,"#e53935",.4);break;
+ case"bulb":legs(F);shell(B,F);txt(C,Z0+.4,H-.8);for(let x=.2;x<W-.2;x+=.5){P(x,D+.12,Z0+.2,"#fff59d",.25);P(x,D+.12,Z0+H-.45,"#fff59d",.25)}for(let z=Z0+.7;z<Z0+H-.5;z+=.5){P(.2,D+.12,z,"#fff59d",.25);P(W-.45,D+.12,z,"#fff59d",.25)}break;
+ case"game":legs("#616161");shell((x,y,z,e)=>F,F,Z0,H+1);{const s=2.6/bm.w,oz=Z0+2.7;for(let x=.5;x<3.5;x+=.25)for(let z=Z0+2.4;z<Z0+H+.4;z+=.25)P(x,D+.1,z,B,.25);for(let r=0;r<bm.h;r++)for(let q=0;q<bm.w;q++)if(bm.d[r*bm.w+q])P(.7+q*s,D+.36,oz+(bm.h-1-r)*s,C,s)}
+  for(const[x,z]of[[.8,Z0+1.2],[.55,Z0+1.2],[1.05,Z0+1.2],[.8,Z0+.95],[.8,Z0+1.45]])P(x,D+.12,z,"#212121",.25);P(2.8,D+.12,Z0+1.4,"#e53935",.4);P(3.3,D+.12,Z0+1,"#e53935",.4);break;
  case"hookah":{const cx=W/2,cy=D/2;for(let z=0;z<4.5;z+=.5){const r=z<.5?1.6:1.8-Math.abs(z-2.2)*.25;for(let x=-2;x<2;x+=.5)for(let y=-2;y<2;y+=.5){const dd=Math.hypot(x+.25,(y+.25)*1.4);if(dd<=r&&dd>r-.8)P(cx+x,cy+y,z,z<.5?F:B)}}
   for(let z=4.5;z<8;z+=.5)P(cx-.25,cy-.25,z,F);for(let x=-.75;x<.75;x+=.5)for(let y=-.75;y<.75;y+=.5)P(cx+x,cy+y,8,"#6d4c41");for(let x=-1;x<1;x+=.5)for(let y=-1;y<1;y+=.5)P(cx+x,cy+y,6,F);
   const s=2.2/bm.w;for(let r=0;r<bm.h;r++)for(let q=0;q<bm.w;q++)if(bm.d[r*bm.w+q])P(cx-1.1+q*s,cy+1.2,1+(bm.h-1-r)*s,C,s);break}
  case"rainbow":{const RB=["#e53935","#fb8c00","#fdd835","#43a047","#1e88e5","#5e35b1"];legs("#616161");shell((x,y,z,e)=>e?RB[Math.floor((z-Z0)/1)%6]:B,F);txt((v)=>RB[Math.floor(v*6)%6]);break}
  case"led":{for(const[x,y]of[[.5,.5],[W-1,.5]])for(let z=0;z<Z0;z+=.5)P(x,y,z,"#37474f");for(let x=0;x<W;x+=.5)for(let y=.5;y<1.5;y+=.5)P(x,y,0,"#263238");shell((x,y,z,e)=>e?F:B,F);
-  const n=20,pt=(W-1)/n,oz=Z0+.5+(H-1-n*pt)/2;for(let r=0;r<n;r++)for(let q=0;q<n;q++)P(.5+q*pt+pt*.1,D+.01,oz+r*pt+pt*.1,"#1c1c24",pt*.75);
-  for(const[x,z]of stdPer(W,Z0,H))P(x,D+.02,z,"#5c6b73",.2);break}
+  const n=20,pt=(W-1)/n,oz=Z0+.5+(H-1-n*pt)/2;for(let r=0;r<n;r++)for(let q=0;q<n;q++)P(.5+q*pt+pt*.1,D+.1,oz+r*pt+pt*.1,"#1c1c24",pt*.75);
+  for(const[x,z]of stdPer(W,Z0,H))P(x,D+.12,z,"#5c6b73",.2);break}
  default:legs(F);shell(B,F);txt(C);P(W/2-.5,D/2-.25,Z0+H,F);P(W/2,D/2-.25,Z0+H,F)}
  return o}
 const STDU={"andon": null, "wood": ["d", 7], "chalk": ["v", 50], "box": ["fl", 10], "neonp": ["d", 30], "neonb": ["talk", 30], "noren": ["dex", 30], "chochin": ["d", 100], "brick": ["s", 1000000.0], "marble": ["m", 5000000.0], "gold": ["s", 10000000.0], "bamboo": ["fl", 30], "tropic": ["sea", 1], "snow": ["win", 1], "sakura": ["spr", 1], "bulb": ["fol", 1000], "game": ["buzz", 3], "hookah": ["dex", 100], "rainbow": ["ar", 7], "led": ["dex", 151]};
@@ -108,16 +108,16 @@ function standVox(a){try{if(!G.ow)return;const d=G.ow.sgd||"andon",o=sgPos();for
 /* 動く看板（LEDの流れる店名・金ぴかのキラーン） */
 const SGANI=a=>{try{if(!R.ext||R.vis||!G.ow)return;const d=G.ow.sgd;if(d!=="led"&&d!=="gold")return;const o=sgPos(),t=performance.now()/1000,W=4,Z0=1,H=6,D=2,P=(x,y,z,c,s)=>a.push(sgTr(o,[x,y,z,c,0,s]));
  if(d==="led"){const bm=strBmp(String(G.ow.shop||"シーシャ屋さん"),20),n=20,pt=(W-1)/n,oz=Z0+.5+(H-1-n*pt)/2,cyc=bm.w+n,f=Math.floor(t*12)%cyc;
-  for(let r=0;r<n;r++)for(let q=0;q<n;q++){const sq=q+f-n;if(sq>=0&&sq<bm.w&&bm.d[r*bm.w+sq]){const h=(t*90+r*10+q*6)%360;P(.5+q*pt+pt*.1,D+.03,oz+(n-1-r)*pt+pt*.1,hslHex(h),pt*.75)}}
-  const ph=Math.floor(t*6);stdPer(W,Z0,H).forEach(([x,z],i)=>{if((i+ph)%4===0)P(x,D+.04,z,"#ffffff",.2)})}
- else{const c=(t%4)/.7;if(c>1)return;const p=-1+c*7.5;for(let x=.5;x<W-.5;x+=.25)for(let z=Z0+.5;z<Z0+H-.5;z+=.25){const st=x*.55+(z-Z0)/H*4.2;if(st>p&&st<p+.45)P(x,D+.27,z,st<p+.15||st>p+.3?"#fff6cc":"#ffffff",.25)}}}catch(e){}};
+  for(let r=0;r<n;r++)for(let q=0;q<n;q++){const sq=q+f-n;if(sq>=0&&sq<bm.w&&bm.d[r*bm.w+sq]){const h=(t*90+r*10+q*6)%360;P(.5+q*pt+pt*.1,D+.25,oz+(n-1-r)*pt+pt*.1,hslHex(h),pt*.75)}}
+  const ph=Math.floor(t*6);stdPer(W,Z0,H).forEach(([x,z],i)=>{if((i+ph)%4===0)P(x,D+.36,z,"#ffffff",.2)})}
+ else{const c=(t%4)/.7;if(c>1)return;const p=-1+c*7.5;for(let x=.5;x<W-.5;x+=.25)for(let z=Z0+.5;z<Z0+H-.5;z+=.25){const st=x*.55+(z-Z0)/H*4.2;if(st>p&&st<p+.45)P(x,D+.55,z,st<p+.15||st>p+.3?"#fff6cc":"#ffffff",.25)}}}catch(e){}};
 function hslHex(h){const f=n=>{const k=(n+h/30)%12,a=.42;const v=.58-a*Math.max(-1,Math.min(k-3,9-k,1));return Math.round(v*255).toString(16).padStart(2,"0")};return"#"+f(0)+f(8)+f(4)}
 {const _dy=dyn;dyn=function(){const a=_dy.apply(this,arguments);SGANI(a);return a}}
 /* 外観モードでは、閉まったシャッターも立体で描く（立て看板より奥になるように） */
 {const _xm=extMod;extMod=function(a){const r=_xm.apply(this,arguments);try{if(R.ext&&!R.vis&&shutLv()>.5)FLT.forEach(([tx,ty])=>{if(FLS.has((tx-1)+","+ty))return;const X=tx*6-1.5,Y=ty*6;for(let y=Y;y<Y+6-1e-6;y+=.5)for(let z=.5;z<24-1e-6;z+=.5){const c=z<1?"#5f666c":z>=22.5?"#8a9097":(Math.round(z*2)%3===0?"#7d848b":"#a7adb3");a.push([X,y,z,c,undefined,.5])}})}catch(e){}return r}}
 {const _sd=shutDraw;shutDraw=function(k){if(R.ext&&!R.vis)return;return _sd.apply(this,arguments)}}
 /* 看板を変える画面（外観モードの「🪧 看板」） */
-function sgThumb(id,ch){try{const c=document.createElement("canvas");c.width=c.height=120;const v=stdVox(id,charBmp(ch,24));if(id==="led"){const bm=charBmp(ch,20),n=20,pt=3/n,oz=1.5+(5-n*pt)/2;for(let r=0;r<n;r++)for(let q=0;q<n;q++)if(bm.d[r*n+q])v.push([.5+q*pt+pt*.1,2.03,oz+(n-1-r)*pt+pt*.1,hslHex((r*14+q*6)%360),0,pt*.75])}vRender(c,v,5.75);return c.toDataURL()}catch(e){return""}}
+function sgThumb(id,ch){try{const c=document.createElement("canvas");c.width=c.height=120;const v=stdVox(id,charBmp(ch,24));if(id==="led"){const bm=charBmp(ch,20),n=20,pt=3/n,oz=1.5+(5-n*pt)/2;for(let r=0;r<n;r++)for(let q=0;q<n;q++)if(bm.d[r*n+q])v.push([.5+q*pt+pt*.1,2.25,oz+(n-1-r)*pt+pt*.1,hslHex((r*14+q*6)%360),0,pt*.75])}vRender(c,v,5.75);return c.toDataURL()}catch(e){return""}}
 const SGTC={};
 function sgUI(){sgChk(1);let w=$("#sgw");if(w)w.remove();w=document.createElement("div");w.id="sgw";const ch=sgCh(),cur=G.ow.sgd||"andon";
  w.innerHTML=`<div class="sgc"><div class="sgt">🪧 立て看板</div><div class="sgx">お店の前に立つ看板です。好きな1文字を入れられます</div>
@@ -130,7 +130,7 @@ function sgUI(){sgChk(1);let w=$("#sgw");if(w)w.remove();w=document.createElemen
  w.querySelectorAll(".sgd[data-d]").forEach(b=>b.onclick=()=>{G.ow.sgd=b.dataset.d;try{save()}catch(e){}build();w.querySelectorAll(".sgd").forEach(x=>x.classList.toggle("on",x===b))});
  w.querySelector("#sgok").onclick=()=>w.remove();w.onclick=e=>{if(e.target===w)w.remove()}}
 {const _xe=xrow;xrow=function(){const r=_xe.apply(this,arguments);try{const x=$("#xrow"),e=$("#extb");if(x&&e){let b=$("#sgb");if(!b){b=document.createElement("button");b.id="sgb";b.textContent="🪧 看板";b.dataset.l="看板";b.onclick=ev=>{ev.stopPropagation();sgUI()}}if(e.nextSibling!==b)e.after(b);b.classList.toggle("nw",!!(G.sgN&&G.sgN.length))}}catch(e){}return r}}
-try{const st=document.createElement("style");st.textContent=`#sgb{display:none}body.extv #sgb{display:flex}body.vis #sgb{display:none!important}#sgb.nw::after{content:"";position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:#ff3d71}
+try{const st=document.createElement("style");st.textContent=`#sgb{display:none}body.extv #sgb{display:inline-block}body.vis #sgb{display:none!important}#sgb.nw::after{content:"";position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:#ff3d71}
 #sgw{position:fixed;inset:0;z-index:9000;background:#0008;display:flex;align-items:center;justify-content:center}
 #sgw .sgc{background:#fffdf6;border-radius:18px;width:min(94vw,460px);max-height:88vh;overflow:auto;padding:14px;box-sizing:border-box}
 #sgw .sgt{font-size:19px;font-weight:900;color:#005d4d}#sgw .sgx{font-size:12px;color:#5c7a73;margin:2px 0 10px}
