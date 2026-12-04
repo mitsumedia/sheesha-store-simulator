@@ -24,9 +24,13 @@ function farHid(x,y,z,k){if(!FARV.occ)return false;const d=[k.cx,k.cy,k.cz];for(
 }catch(e){}return a}}
 /* 海沿い：波うちぎわの白い泡が寄せては返す・波の頭がゆっくり岸に向かう */
 {const _dy2=dyn;dyn=function(){const a=_dy2.apply(this,arguments);try{if(typeof areaZ!=="function"||areaZ()!==6)return a;const xs=FLT.map(t=>t[0]),ys=FLT.map(t=>t[1]),L=Math.min(...xs)*6,T=Math.min(...ys)*6,B=(Math.max(...ys)+1)*6,t=performance.now()/1000;
- const sh=L-64.5;for(let y=T-80;y<B+80;y+=2.2){const k=Math.sin(t*1.1+y*.08),off=1.2+k*1.6;a.push([sh-off,y,.02,"#ffffff",undefined,1.1]);if(k>.3)a.push([sh-off-1.3,y+.6,.02,"#e3f7fb",undefined,.8])}
+ const Rr=(Math.max(...xs)+1)*6,K=camVec(),SB=[L-1,Rr+1,T-1,B+1,0,24],d=[K.cx,K.cy,K.cz];
+ /* お店の後ろ側にあるものは、お店の床や壁の上に描かない */
+ const hid=(x,y)=>{let t0=0,t1=1e4;const P=[x,y,0],mn=[SB[0],SB[2],SB[4]],mx=[SB[1],SB[3],SB[5]];for(let i=0;i<3;i++){if(Math.abs(d[i])<1e-6){if(P[i]<mn[i]||P[i]>mx[i])return false;continue}let a2=(mn[i]-P[i])/d[i],b2=(mx[i]-P[i])/d[i];if(a2>b2){const q=a2;a2=b2;b2=q}if(a2>t0)t0=a2;if(b2<t1)t1=b2;if(t0>t1)return false}return true};
+ const push=v=>{if(!hid(v[0],v[1]))a.push(v)};
+ const sh=L-64.5;for(let y=T-80;y<B+80;y+=2.2){const k=Math.sin(t*1.1+y*.08),off=1.2+k*1.6;push([sh-off,y,.02,"#ffffff",undefined,1.1]);if(k>.3)push([sh-off-1.3,y+.6,.02,"#e3f7fb",undefined,.8])}
  if(LMX.sea){const[a0,b0,a1,b1]=LMX.sea,P=[];for(let x=a0;x<a1;x+=2.4)P.push([x,b0,0,-1],[x,b1,0,1]);for(let y=b0;y<b1;y+=2.4)P.push([a1,y,1,0]);
-  for(const[x,y,dx,dy]of P){const k=Math.sin(t*1.1+(x+y)*.08),o=.8+k*1.3;a.push([x+dx*o-(dx?0:.5),y+dy*o-(dy?0:.5),.02,"#ffffff",undefined,1.1]);if(k>.4)a.push([x+dx*(o+1.3),y+dy*(o+1.3),.02,"#e3f7fb",undefined,.8])}
-  for(let i=0;i<10;i++){const ph=(t*.05+i*.173)%1,d=50*(1-ph)+4,side=i%3;const u=((i*37)%100)/100;let x,y;if(side===0){x=a0+u*(a1-a0);y=b0-d}else if(side===1){x=a0+u*(a1-a0);y=b1+d}else{x=a1+d;y=b0+u*(b1-b0)}for(let j=0;j<4;j++)a.push(side===2?[x,y+j*1.2,.03,"#e6f7fb",undefined,1]:[x+j*1.2,y,.03,"#e6f7fb",undefined,1])}}
- for(let i=0;i<14;i++){const ph=((t*.06+i*.137)%1),x=L-250+ph*175,y=T-70+((i*53)%170);for(let j=0;j<4;j++)a.push([x,y+j*1.2,.03,ph>.8?"#ffffff":"#d9f3fa",undefined,1])}
+  for(const[x,y,dx,dy]of P){const k=Math.sin(t*1.1+(x+y)*.08),o=.8+k*1.3;push([x+dx*o-(dx?0:.5),y+dy*o-(dy?0:.5),.02,"#ffffff",undefined,1.1]);if(k>.4)push([x+dx*(o+1.3),y+dy*(o+1.3),.02,"#e3f7fb",undefined,.8])}
+  for(let i=0;i<10;i++){const ph=(t*.05+i*.173)%1,d=50*(1-ph)+4,side=i%3;const u=((i*37)%100)/100;let x,y;if(side===0){x=a0+u*(a1-a0);y=b0-d}else if(side===1){x=a0+u*(a1-a0);y=b1+d}else{x=a1+d;y=b0+u*(b1-b0)}for(let j=0;j<4;j++)push(side===2?[x,y+j*1.2,.03,"#e6f7fb",undefined,1]:[x+j*1.2,y,.03,"#e6f7fb",undefined,1])}}
+ for(let i=0;i<14;i++){const ph=((t*.06+i*.137)%1),x=L-250+ph*175,y=T-70+((i*53)%170);for(let j=0;j<4;j++)push([x,y+j*1.2,.03,ph>.8?"#ffffff":"#d9f3fa",undefined,1])}
 }catch(e){}return a}}
