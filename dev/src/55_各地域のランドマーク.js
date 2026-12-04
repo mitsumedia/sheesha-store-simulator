@@ -87,6 +87,8 @@ SCN.slice(n0).forEach(b=>{b.hs=1;b.keep=1})
 /* その地域で1日営業するたびに1日進む。20%ごとにお知らせ、84日で完成。田んぼは季節が変わると描き直す */
 {const _e=endDay;endDay=function(){try{if(!R.clA&&typeof areaZ==="function"){const z=areaZ();let rb=0;
  if(z>=0&&z<=6&&lmD(z)<TKDAYS){const s0=Math.floor(lmP(z)*5);if(z===0)G.tkD=(G.tkD|0)+1;else{G.lmD=G.lmD||{};G.lmD[z]=(G.lmD[z]|0)+1}const pp=lmP(z),s1=pp>=1?5:Math.floor(pp*5);
-  if(s1!==s0){rb=1;if(s1>=5){log(LME[z]+" "+LMDONE[z]);toast(LME[z]+" "+LMN[z]+"が完成しました！",4200)}else{log(LME[z]+" "+LMN[z]+"の工事が進みました（"+Math.round(pp*100)+"%）");toast(LME[z]+" "+LMN[z]+"の工事 "+Math.round(pp*100)+"%",3000)}}}
+  if(s1!==s0){rb=1;if(s1>=5){log(LME[z]+" "+LMDONE[z]);(G.lmQ=G.lmQ||[]).push([LME[z]+" "+LMN[z]+"が完成しました！",4200])}else{log(LME[z]+" "+LMN[z]+"の工事が進みました（"+Math.round(pp*100)+"%）");(G.lmQ=G.lmQ||[]).push([LME[z]+" "+LMN[z]+"の工事 "+Math.round(pp*100)+"%",3000])}}}
  if(z===5&&lmP(5)>=1){const se=lmSeason();if(G.lmSe!==se){G.lmSe=se;rb=1}}
  if(rb)try{genScn();build();BGK=""}catch(_){}}}catch(_){}return _e.apply(this,arguments)}}
+/* お知らせは閉店の演出・今日のまとめと重ならないよう、次の営業準備の画面に戻ってから出す */
+setInterval(()=>{try{if(!G.lmQ||!G.lmQ.length||R.phase!=="prep"||R.cine||R.clA)return;const ov=document.querySelector("#ov");if(ov&&!ov.hidden){LMX.wt=0;return}if((LMX.wt=(LMX.wt||0)+1)<2)return;LMX.wt=0;const q=G.lmQ.shift();if(q)toast(q[0],q[1])}catch(_){}},800);
