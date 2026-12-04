@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🗑 データをリセットする</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.294</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.295</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -3667,7 +3667,7 @@ sysM(`<b>🎁 あいことば</b><div class="m" style="font-size:12px;margin:6px
 let AP="";
 const aapi=o=>api({...o,apass:AP});
 function admUI(){sysM(`<b>🛠 管理ページ</b><input id="apin" type="password" ${INP} placeholder="管理パスワード" autocomplete="current-password"><button id="apok" class="on" style="width:100%">ログイン</button><div id="apm" style="font-size:12px;margin-top:4px"></div>`)}
-function admHome(st){sysM(`<b>🛠 管理ページ</b><div class="m" style="font-size:12px;margin:4px 0">登録 ${st.players}人・直近7日にセーブ ${st.week}人</div><div style="margin-top:10px;padding:8px;border-radius:8px;background:#f4effb"><b style="font-size:13px">🔄 ゲームの更新</b><div id="dplv" style="font-size:12px;margin:4px 0">確認中…</div><div style="display:flex;gap:6px"><button id="dplgo" class="on" style="flex:2">最新版に更新</button><button id="dplrb" style="flex:1">1つ前に戻す</button></div><div id="dplm" style="font-size:12px;margin-top:4px"></div></div>
+function admHome(st){sysM(`<b>🛠 管理ページ</b><div class="m" style="font-size:12px;margin:4px 0">登録 ${st.players}人・直近7日にセーブ ${st.week}人・描画の奥行き ${(typeof glInit==="function"&&glInit(),GLR.db||"?")}bit</div><div style="margin-top:10px;padding:8px;border-radius:8px;background:#f4effb"><b style="font-size:13px">🔄 ゲームの更新</b><div id="dplv" style="font-size:12px;margin:4px 0">確認中…</div><div style="display:flex;gap:6px"><button id="dplgo" class="on" style="flex:2">最新版に更新</button><button id="dplrb" style="flex:1">1つ前に戻す</button></div><div id="dplm" style="font-size:12px;margin-top:4px"></div></div>
 <div style="margin-top:10px;padding:8px;border-radius:8px;background:#fdecec"><b style="font-size:13px">⚠️ エラー記録</b><button id="errb" style="width:100%;margin-top:4px">最近のエラーを見る</button><div id="errl" style="font-size:11px;margin-top:6px;max-height:260px;overflow:auto"></div></div>
 <div style="margin-top:10px"><b style="font-size:13px">👤 ユーザーを探す</b><input id="aq" ${INP} placeholder="店名・店主名・コード"><button id="aqb" style="width:100%">検索</button><div id="aql" style="font-size:12px;margin-top:6px"></div></div>
 <div style="margin-top:14px;padding-top:10px;border-top:1px solid #eee"><b style="font-size:13px">🎁 あいことばを作る</b>
@@ -3687,7 +3687,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="1.0.294";
+const GVER="1.0.295";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -7918,9 +7918,9 @@ if(now-CAMQ.t<600||now-(IDLD.inp||0)<300||now-PFQ.last<45)return r;if(typeof LLO
    人・吹き出し・煙・窓などは今までどおり。手前に人がいる所の描き直しも今までどおり */
 const GLR={cv:null,gl:null,v2:0,pr:null,loc:null,bufs:{},fail:0,ms:0};
 function glOn(){return !!G&&!G.glOff&&!GLR.fail&&!window.GL_OFF}
-function glInit(){if(GLR.gl||GLR.fail)return GLR.gl;try{const c=document.createElement("canvas");const o={antialias:true,premultipliedAlpha:true,preserveDrawingBuffer:true,alpha:true,depth:true};
+function glInit(){if(GLR.gl||GLR.fail)return GLR.gl;try{const c=document.createElement("canvas");/* iPhone（Safari）は stencil を頼まないと奥行きが16bitになり、遠くの面がチカチカする。stencil も頼んで24bitにする */const o={antialias:true,premultipliedAlpha:true,preserveDrawingBuffer:true,alpha:true,depth:true,stencil:true};
 let gl=c.getContext("webgl2",o),v2=1;if(!gl){gl=c.getContext("webgl",o)||c.getContext("experimental-webgl",o);v2=0;if(gl&&!gl.getExtension("OES_element_index_uint"))gl=null}
-if(!gl){GLR.fail=1;return null}
+if(!gl){GLR.fail=1;return null}try{GLR.db=gl.getParameter(gl.DEPTH_BITS)}catch(e){}
 const vs=`attribute vec3 p0;attribute vec4 c;attribute vec2 ct;uniform vec4 CU;uniform vec4 O;uniform vec4 A;uniform vec4 B;uniform vec4 C2;uniform vec4 D;varying vec4 vc;
 void main(){if(CU.w>0.0){vec2 dd=ct-CU.xy;float f=dot(dd,normalize(vec2(C2.x,C2.y)));float l=dot(dd,normalize(vec2(B.x,B.y)));if(f>CU.z&&abs(l)<CU.w){gl_Position=vec4(2.0,2.0,2.0,1.0);vc=vec4(0.0);vf=0.0;return;}}vec3 p=p0*O.w+O.xyz;vec3 q=p-vec3(D.x,D.y,D.z);float sx=A.x+A.z*(q.x*B.x+q.y*B.y);float sy=A.y-A.z*(q.x*B.z+q.y*B.w+q.z*C2.w);float d=p.x*C2.x+p.y*C2.y+p.z*C2.z;
 gl_Position=vec4(sx/A.w*2.0-1.0,1.0-sy/D.w*2.0,clamp(1.0-2.0*(d-GZ.x)/GZ.y,-1.0,1.0),1.0);vc=c;vf=FG.w*smoothstep(FR.x,FR.y,length(p.xy-vec2(D.x,D.y)));}`.replace("uniform vec4 D;","uniform vec4 D;uniform vec2 GZ;uniform mediump vec4 FG;uniform vec2 FR;varying mediump float vf;");

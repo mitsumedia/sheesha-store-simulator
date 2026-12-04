@@ -3,9 +3,9 @@
    人・吹き出し・煙・窓などは今までどおり。手前に人がいる所の描き直しも今までどおり */
 const GLR={cv:null,gl:null,v2:0,pr:null,loc:null,bufs:{},fail:0,ms:0};
 function glOn(){return !!G&&!G.glOff&&!GLR.fail&&!window.GL_OFF}
-function glInit(){if(GLR.gl||GLR.fail)return GLR.gl;try{const c=document.createElement("canvas");const o={antialias:true,premultipliedAlpha:true,preserveDrawingBuffer:true,alpha:true,depth:true};
+function glInit(){if(GLR.gl||GLR.fail)return GLR.gl;try{const c=document.createElement("canvas");/* iPhone（Safari）は stencil を頼まないと奥行きが16bitになり、遠くの面がチカチカする。stencil も頼んで24bitにする */const o={antialias:true,premultipliedAlpha:true,preserveDrawingBuffer:true,alpha:true,depth:true,stencil:true};
 let gl=c.getContext("webgl2",o),v2=1;if(!gl){gl=c.getContext("webgl",o)||c.getContext("experimental-webgl",o);v2=0;if(gl&&!gl.getExtension("OES_element_index_uint"))gl=null}
-if(!gl){GLR.fail=1;return null}
+if(!gl){GLR.fail=1;return null}try{GLR.db=gl.getParameter(gl.DEPTH_BITS)}catch(e){}
 const vs=`attribute vec3 p0;attribute vec4 c;attribute vec2 ct;uniform vec4 CU;uniform vec4 O;uniform vec4 A;uniform vec4 B;uniform vec4 C2;uniform vec4 D;varying vec4 vc;
 void main(){if(CU.w>0.0){vec2 dd=ct-CU.xy;float f=dot(dd,normalize(vec2(C2.x,C2.y)));float l=dot(dd,normalize(vec2(B.x,B.y)));if(f>CU.z&&abs(l)<CU.w){gl_Position=vec4(2.0,2.0,2.0,1.0);vc=vec4(0.0);vf=0.0;return;}}vec3 p=p0*O.w+O.xyz;vec3 q=p-vec3(D.x,D.y,D.z);float sx=A.x+A.z*(q.x*B.x+q.y*B.y);float sy=A.y-A.z*(q.x*B.z+q.y*B.w+q.z*C2.w);float d=p.x*C2.x+p.y*C2.y+p.z*C2.z;
 gl_Position=vec4(sx/A.w*2.0-1.0,1.0-sy/D.w*2.0,clamp(1.0-2.0*(d-GZ.x)/GZ.y,-1.0,1.0),1.0);vc=c;vf=FG.w*smoothstep(FR.x,FR.y,length(p.xy-vec2(D.x,D.y)));}`.replace("uniform vec4 D;","uniform vec4 D;uniform vec2 GZ;uniform mediump vec4 FG;uniform vec2 FR;varying mediump float vf;");
