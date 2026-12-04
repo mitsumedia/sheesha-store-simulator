@@ -31,7 +31,7 @@ if(!(m&16))face(x,y,z+s,s,0,0,0,s,0,rgb,1);if(!(m&1))face(x+s,y,z,0,s,0,0,0,s,rg
 let JIT=0;const glCH=c=>{let h=0;c=String(c);for(let i=0;i<c.length;i++)h=(h*31+c.charCodeAt(i))|0;return(h>>>3)%4};/* 重なった小さい部品どうしがちらつかないよう、ふくらませる量を部品ごとに少しずつ変える */
 for(const b of BX){const rgb=glRGBA(b.c),sa=b.fl?1:.62,sb=b.fl?1:.82;let x=b.x,y=b.y,z=b.z,w=b.w,d=b.d,h=b.h;
 /* 大きな建物の面にぴったり付いた小さな部品（看板・帯・窓など）がちらつかないよう、小さい部品ほどほんの少しだけ外へふくらませる */
-if(!b.q){const mn=Math.min(w,d,h),e=(mn<1?.05:mn<4?.035:mn<10?.015:0)+(mn<4?((JIT++ + glCH(b.c))%4)*.03:0);if(e){x-=e;y-=e;w+=2*e;d+=2*e;h+=e}}KX=b.kx!=null?b.kx:x+w/2;KY=b.ky!=null?b.ky:y+d/2;if(b.q){if(b.q==="x")face(x,y,z,0,d,0,0,0,h,rgb,1);else if(b.q==="y")face(x,y,z,w,0,0,0,0,h,rgb,1);else face(x,y,z,w,0,0,0,d,0,rgb,1);continue}face(x,y,z+h,w,0,0,0,d,0,(GLSNOW>0&&!b.fl&&!b.ne&&h>.3&&z+h>.5&&w>.6&&d>.6)?glSnowC(rgb):rgb,1);face(x+w,y,z,0,d,0,0,0,h,rgb,sa);face(x,y,z,0,d,0,0,0,h,rgb,sa);face(x,y+d,z,w,0,0,0,0,h,rgb,sb);face(x,y,z,w,0,0,0,0,h,rgb,sb)}
+if(!b.q){const mn=Math.min(w,d,h),e=(mn<1?.05:mn<4?.035:mn<10?.015:0)+0;if(e){x-=e;y-=e;w+=2*e;d+=2*e;h+=e}}KX=b.kx!=null?b.kx:x+w/2;KY=b.ky!=null?b.ky:y+d/2;if(b.q){if(b.q==="x")face(x,y,z,0,d,0,0,0,h,rgb,1);else if(b.q==="y")face(x,y,z,w,0,0,0,0,h,rgb,1);else face(x,y,z,w,0,0,0,d,0,rgb,1);continue}face(x,y,z+h,w,0,0,0,d,0,(GLSNOW>0&&!b.fl&&!b.ne&&h>.3&&z+h>.5&&w>.6&&d>.6)?glSnowC(rgb):rgb,1);face(x+w,y,z,0,d,0,0,0,h,rgb,sa);face(x,y,z,0,d,0,0,0,h,rgb,sa);face(x,y+d,z,w,0,0,0,0,h,rgb,sb);face(x,y,z,w,0,0,0,0,h,rgb,sb)}
 return{P,C:Cc,I,CT,n:f*6}}
 function glUpload(name,L0,nomask,bx){const gl=GLR.gl,L=L0.map(v=>[v[0],v[1],v[2],v[3],v[4],v[5]||1]);let b=typeof name==="object"?name:GLR.bufs[name];if(!b){b={};GLR.bufs[name]=b}if(!b.p){b.p=gl.createBuffer();b.c=gl.createBuffer();b.i=gl.createBuffer();b.n=0}
 const op=L.filter(v=>glRGBA(v[3])[3]>=250),tr=L.filter(v=>glRGBA(v[3])[3]<250);const a=glGeom(op,nomask,bx),t=glGeom(tr,nomask);
@@ -285,10 +285,11 @@ const cityLots=()=>{const[x0,y0,x1,y1]=CUR.b,n1=BX.length;for(let i=CUR.n;i<n1;i
  const dW=b.x-x0,dE=x1-(b.x+b.w),dN=b.y-y0,dS=y1-(b.y+b.d),m=Math.min(dW,dE,dN,dS),face=m===dW?"W":m===dE?"E":m===dN?"N":"S";
  const H=b.h*SCq,kind=z===3?"shop":z===1?"bar":z<=2?(H>60?"office":"shop"):z===5?"farm":(b.h>=12?"mansion":"house"),sk=(kind==="shop"||kind==="bar")?pick(SHOPK):null;
  const dw=kind==="office"?8:5,dh=Math.min(14,H-2),dc=kind==="house"||kind==="farm"?"#5d4037":"#90caf9";let dx,dy,dv;
- if(face==="W"||face==="E"){const fx=face==="W"?b.x-.3:b.x+b.w;dx=fx;dy=b.y+b.d/2-dw/2;dv=[fx,b.y+b.d/2];hb(fx,dy,0,.3,dw,dh,dc);if(sk){hb(fx+(face==="W"?-.2:.3),dy-1,dh+1,.3,dw+2,3,sk[1],{ne:1});NE.push(BX[BX.length-1]);hb(fx+(face==="W"?-2.2:.3),dy-1.5,dh-.5,2,dw+3,.5,sk[1])}}
- else{const fy=face==="N"?b.y-.3:b.y+b.d;dx=b.x+b.w/2-dw/2;dy=fy;dv=[b.x+b.w/2,fy];hb(dx,fy,0,dw,.3,dh,dc);if(sk){hb(dx-1,fy+(face==="N"?-.2:.3),dh+1,dw+2,.3,3,sk[1],{ne:1});NE.push(BX[BX.length-1]);hb(dx-1.5,fy+(face==="N"?-2.2:.3),dh-.5,dw+3,2,.5,sk[1])}}
+ if(face==="W"||face==="E"){const fx=face==="W"?b.x-.18:b.x+b.w;dx=fx;dy=b.y+b.d/2-dw/2;dv=[fx,b.y+b.d/2];hb(fx,dy,0,.18,dw,dh,dc);if(sk){hb(fx+(face==="W"?-.2:.3),dy-1,dh+1,.3,dw+2,3,sk[1],{ne:1});NE.push(BX[BX.length-1]);hb(fx+(face==="W"?-2.2:.3),dy-1.5,dh-.5,2,dw+3,.5,sk[1])}}
+ else{const fy=face==="N"?b.y-.18:b.y+b.d;dx=b.x+b.w/2-dw/2;dy=fy;dv=[b.x+b.w/2,fy];hb(dx,fy,0,dw,.18,dh,dc);if(sk){hb(dx-1,fy+(face==="N"?-.2:.3),dh+1,dw+2,.3,3,sk[1],{ne:1});NE.push(BX[BX.length-1]);hb(dx-1.5,fy+(face==="N"?-2.2:.3),dh-.5,dw+3,2,.5,sk[1])}}
  if(kind!=="farm")hb(dv[0]-.4,dv[1]-.4,dh+.2,.8,.8,.6,"#fff3c4",{ne:1}),NE.push(BX[BX.length-1]);
  CITY.lots.push({x:b.x,y:b.y,w:b.w,d:b.d,h:H,kind,shop:sk?sk[0]:null,door:{x:dv[0],y:dv[1],face}})}};
+/* 店の入口（ガラス戸）は看板（厚さ.3）より薄くして、同じ面に重ならないように */
 /* 碁盤の目に区画を並べる */
 const SWW=3,CUR={b:null,n:0};const C=z<=2?52:56,RW=12;for(let cx0=Math.floor((FX0-L)/C)*C+L-2;cx0<FX1;cx0+=C)for(let cy0=Math.floor((FY0-T)/C)*C+T-4;cy0<FY1;cy0+=C){
  const bx0=cx0+RW/2,by0=cy0+RW/2,bx1=cx0+C-RW/2,by1=cy0+C-RW/2;if(bx1>L-36&&bx0<L-6)continue;if(bx0<sea)continue;if(ov(NG,cx0,cy0,cx0+C,cy0+C))continue;
