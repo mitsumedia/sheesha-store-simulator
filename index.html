@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🛠 開発用：最初からやり直す</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 不思議な贈り物</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.255</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 不思議な贈り物</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.256</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -3683,7 +3683,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="1.0.255";
+const GVER="1.0.256";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -8504,6 +8504,21 @@ const TOPHD={};for(let i=1;i<=20;i++)TOPHD[i]=1;
  else if(b===9){/* タキシード：つやのあるウエスト・センタープレス */F(1,3,3.75,4,(x)=>x<1.5?"#2a2a2a":"#3d3d3d");for(const x of[1.4375,2.4375])F(x,x+q,1,3.5,()=>pl);F(1,3,1,1.125,()=>pd)}
  else if(b===10){/* スウェット：横ポケット・ロゴ */SD(2.75,3.5,(y,z)=>Math.abs((y-1.6)-(3.5-z)*.6)<.07?pd:null);F(2.375,2.625,3.25,3.5,(x,z)=>((x*8+z*8)|0)%2?W:pl)}
 }catch(e){}return r}}
+/* 着ぐるみ8着を細かく（0.25）：毛なみ・まるいおなか・しま模様をなめらかに・背中のファスナー */
+{const _pk=pv;pv=function(a,ox,Y0,f,c,sit,dr,hd,nh){const id=c&&+c.kg,A=id&&typeof KGL!=="undefined"&&KGL[id];if(!A||c.sp||G.ownHDOff)return _pk.apply(this,arguments);
+ const T=[],r=_pk.call(this,T,ox,Y0,f,c,sit,dr,hd,nh);try{
+ const FT=c.fat|0,yF=FT===2?4.5:FT?4:3,S=.25,lc=s=>String(s).toLowerCase(),AC=lc(A.c),AB=lc(A.belly||A.c),AS=A.stripe?lc(A.stripe):null;
+ const inv=(X,Y,s)=>{X-=ox;Y-=Y0;if(sit)return[X,f>0?Y:6-Y-s];if(dr===2)return[4-X-s,3-Y-s];if(dr===1)return[4-Y-s,X];if(dr===3)return[Y,3-X-s];return[X,Y]};
+ const hsh=(x,y,z)=>{let h=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return h-Math.floor(h)};
+ for(const v of T){const s=v[5]||1;if(!(v[2]<8&&s===1)){a.push(v);continue}
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++){if(!(i===0||i===3||j===0||j===3||k===0||k===3))continue;
+   const X=v[0]+i*S,Y=v[1]+j*S,Z=v[2]+k*S,[x,y]=inv(X,Y,S);let col=lc(v[3]);const cx=x+S/2,cz=Z+S/2;
+   if(!sit&&Z>=4&&Z<8&&(col===AC||col===AB)&&x>=1&&x<3){const front=y+S>=yF-.01;const ov=((cx-2)/.85)**2+((cz-6)/1.55)**2<1;if(front&&ov&&AB!==AC)col=AB;else if(col===AB&&AB!==AC)col=AC}
+   if(AS&&(col===AC||col===AS)&&Z<12){col=(Math.floor(cz*4+Math.sin((cx+y)*2.2)*1.3)%6===0)?AS:AC}
+   if(!sit&&Z>=4.25&&Z<7.75&&y<1+1e-6&&x>=1.875&&x<2.125&&col===AC)col="#c8c8d0";
+   const h=hsh(X,Y,Z);if(h<.14)col=dkHex(col,col>"#e"?.96:.9);else if(h>.9)col=dkHex(col,1.07);
+   a.push([X,Y,Z,col,undefined,S])}}
+ }catch(e){a.push(...T)}return r}}
 </script></body></html>
 
 </body></html>
