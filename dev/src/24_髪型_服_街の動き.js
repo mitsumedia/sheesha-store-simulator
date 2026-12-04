@@ -321,7 +321,7 @@ function mbProps(m,ox,oy,dir){const P=[],f=dir===0?1:-1,px=(x,y,z,w,d,h,c,s)=>{s
  if(id==="kigurumi"){px(3.5,1.5,6,.25,.25,9,"#9e9e9e",.25);px(3,1,15,1.5,1.5,1.5,"#ff1744")}if(id==="kaimono"||id==="kaisha")px(3.6,1.4,4,.5,1.5,2,id==="kaimono"?"#fafafa":"#3e2723");return P}
 {const _dy=dyn;dyn=function(){const a=_dy.apply(this,arguments);try{if(MB.v2)return a;if(!mbOn()||!R.cv||!wallVis(2,R.cv))return a;const inS=new Set((R.people||[]).map(p=>p.c));
  MB.L.forEach(m=>{if(m.T.k!=="ped"||m.T.cat)return;if(!m.c){if(!m.tag&&!m.T.ni&&Math.random()<.12&&["kaisha","gakusei","kaimono","sumaho","couple","jog"].includes(m.T.id)){const tdS=typeof todaySet==="function"?todaySet():new Set(),met=G.cs.filter(c=>c.met&&!c.sp&&!(typeof spx==="function"&&spx(c))&&!inS.has(c)&&!tdS.has(c)&&c.i!==52&&c.i!==94);if(met.length){m.c=met[Math.floor(Math.random()*met.length)];m.dex=1}}if(!m.c)m.c=mbLook(m.T,m.a)}
-  const d=m.face?1:(m.s>0?0:2),ox=m.x-2,oy=m.y-1.5+(!m.face&&Math.sin(m.t*10)>0?.15:0);if(!walkSpr(a,m.c,d,ox,oy))pv(a,ox,oy,1,m.c,0,d);mbProps(m,ox,oy,d).forEach(v=>a.push(v));
+  const d=m.face?1:(m.s>0?0:2),ox=m.x-2,oy=m.y-1.5+(!m.face&&Math.sin(m.t*10)>0?.15:0);if(!walkSpr(a,m.c,d,ox,oy)){pv(a,ox,oy,1,m.c,0,d);if(m.c&&!m.c.pump&&isGl(m.c.acc))GLS.push(glFx(ox,oy,1,0,d,m.c.acc,m.c.accC||"#333333",3.04))}mbProps(m,ox,oy,d).forEach(v=>a.push(v));
   if(m.dex&&!m.dexL&&m.seen){m.dexL=1;G.mbDx=G.mbDx||{};if(G.mbDx[m.c.i]!==G.day){G.mbDx[m.c.i]=G.day;try{const t="👀 "+nm(m.c)+" が店の前を通りすぎた";log(t);if(typeof mbBand==="function")mbBand(t)}catch(e){}}}})}catch(e){}return a}}
 /* 街で見たもの */
 function mbList(){const S=G.mbS||{},n=MBT.filter(t=>S[t.id]).length,AN=(typeof AREA!=="undefined"?AREA:[]).map(a=>a.n);

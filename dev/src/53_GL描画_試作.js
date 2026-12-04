@@ -137,9 +137,10 @@ for(const pass of[0,1]){if(pass){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_
 for(const q of list){const b=q.b;if(!b||!b.p)continue;const n=pass?b.nt:b.n;if(!n)continue;gl.uniform4f(GLR.loc.O,q.o[0],q.o[1],q.o[2],q.s);glBind(b);gl.drawElements(gl.TRIANGLES,n,gl.UNSIGNED_INT,pass?b.n*4:0)}}
 gl.depthMask(true);gl.disable(gl.BLEND);cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(c,0,0);cx.restore()}
 {const _mdg=mbDraw;mbDraw=function(k,fg){if(!(glOn()&&glInit())||GLD.on||GLST.on)return _mdg.apply(this,arguments);
-const _gd=glassDraw;let gArgs=null;glassDraw=function(){gArgs=arguments};GLST.on=1;GLST.raw=[];GLST.bx=[];GLD.on=1;GLD.objs=[];GLD.bx=[];let r;
+const _gd=glassDraw;let gArgs=null;glassDraw=function(){gArgs=arguments};GLST.on=1;GLST.raw=[];GLST.bx=[];GLST.fx=[];GLD.on=1;GLD.objs=[];GLD.bx=[];let r;
 try{r=_mdg.apply(this,arguments)}finally{GLST.on=0;GLD.on=0;GLD.off=null;glassDraw=_gd}
 try{if(GLD.bx.length)GLST.bx.push(...GLD.bx);glStreet(k,fg)}catch(e){GLR.fail=1;try{console.error("GL",e)}catch(_){}}
+/* メガネ・サングラス（線で描く）は、人をGLで描いたあとに上から */try{(GLST.fx||[]).forEach(q=>{try{q.fn(k)}catch(e){}})}catch(e){}GLST.fx=null;
 if(gArgs)try{glassDraw.apply(this,gArgs)}catch(e){}return r}}
 
 /* ===== GL描画④：外の街並み（ビル・木・電柱など）と窓の明かりもGLで描く ===== */

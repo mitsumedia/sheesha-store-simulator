@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🗑 データをリセットする</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.291</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.292</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -3687,7 +3687,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="1.0.291";
+const GVER="1.0.292";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -5489,7 +5489,7 @@ function mbProps(m,ox,oy,dir){const P=[],f=dir===0?1:-1,px=(x,y,z,w,d,h,c,s)=>{s
  if(id==="kigurumi"){px(3.5,1.5,6,.25,.25,9,"#9e9e9e",.25);px(3,1,15,1.5,1.5,1.5,"#ff1744")}if(id==="kaimono"||id==="kaisha")px(3.6,1.4,4,.5,1.5,2,id==="kaimono"?"#fafafa":"#3e2723");return P}
 {const _dy=dyn;dyn=function(){const a=_dy.apply(this,arguments);try{if(MB.v2)return a;if(!mbOn()||!R.cv||!wallVis(2,R.cv))return a;const inS=new Set((R.people||[]).map(p=>p.c));
  MB.L.forEach(m=>{if(m.T.k!=="ped"||m.T.cat)return;if(!m.c){if(!m.tag&&!m.T.ni&&Math.random()<.12&&["kaisha","gakusei","kaimono","sumaho","couple","jog"].includes(m.T.id)){const tdS=typeof todaySet==="function"?todaySet():new Set(),met=G.cs.filter(c=>c.met&&!c.sp&&!(typeof spx==="function"&&spx(c))&&!inS.has(c)&&!tdS.has(c)&&c.i!==52&&c.i!==94);if(met.length){m.c=met[Math.floor(Math.random()*met.length)];m.dex=1}}if(!m.c)m.c=mbLook(m.T,m.a)}
-  const d=m.face?1:(m.s>0?0:2),ox=m.x-2,oy=m.y-1.5+(!m.face&&Math.sin(m.t*10)>0?.15:0);if(!walkSpr(a,m.c,d,ox,oy))pv(a,ox,oy,1,m.c,0,d);mbProps(m,ox,oy,d).forEach(v=>a.push(v));
+  const d=m.face?1:(m.s>0?0:2),ox=m.x-2,oy=m.y-1.5+(!m.face&&Math.sin(m.t*10)>0?.15:0);if(!walkSpr(a,m.c,d,ox,oy)){pv(a,ox,oy,1,m.c,0,d);if(m.c&&!m.c.pump&&isGl(m.c.acc))GLS.push(glFx(ox,oy,1,0,d,m.c.acc,m.c.accC||"#333333",3.04))}mbProps(m,ox,oy,d).forEach(v=>a.push(v));
   if(m.dex&&!m.dexL&&m.seen){m.dexL=1;G.mbDx=G.mbDx||{};if(G.mbDx[m.c.i]!==G.day){G.mbDx[m.c.i]=G.day;try{const t="👀 "+nm(m.c)+" が店の前を通りすぎた";log(t);if(typeof mbBand==="function")mbBand(t)}catch(e){}}}})}catch(e){}return a}}
 /* 街で見たもの */
 function mbList(){const S=G.mbS||{},n=MBT.filter(t=>S[t.id]).length,AN=(typeof AREA!=="undefined"?AREA:[]).map(a=>a.n);
@@ -5625,11 +5625,11 @@ mbDraw=function(k,fg){if(!mbOn()||(fg?wallVis(2,k):!wallVis(2,k))){return}const 
   const l=m.T.l||8;P.forEach(p=>{let b;if(m.ax){const x=m.s>0?m.x+p[1]-l/2:m.x-(p[1]+p[4])+l/2;b={x,y:m.y+p[0],z:p[2]+(m.zo||0),w:p[4],d:p[3],h:p[5],c:p[7]&&L.oa>.2?p[6]:tint(p[6])}}else{const x=m.x+p[0],y=m.s>0?m.y+p[1]-l/2:m.y-(p[1]+p[4])+l/2;b={x,y,z:p[2],w:p[3],d:p[4],h:p[5],c:p[7]&&L.oa>.2?p[6]:tint(p[6])}}const x=b.x,y=b.y;it.parts.push({b,d:(x+b.w/2)*k.cx+(y+b.d/2)*k.cy+(b.z+b.h/2)*k.cz})});
   if(ped){if(!m.c){if(!m.tag&&!m.T.ni&&Math.random()<.12&&["kaisha","gakusei","kaimono","sumaho","couple","jog"].includes(m.T.id)){const tdS=typeof todaySet==="function"?todaySet():new Set(),met=G.cs.filter(c=>c.met&&!c.sp&&!(typeof spx==="function"&&spx(c))&&!inS.has(c)&&!tdS.has(c)&&c.i!==52&&c.i!==94);if(met.length){m.c=met[Math.floor(Math.random()*met.length)];m.dex=1}}if(!m.c)m.c=mbLook(m.T,m.a)}
    if(m.dex&&!m.dexL&&m.seen){m.dexL=1;G.mbDx=G.mbDx||{};if(G.mbDx[m.c.i]!==G.day){G.mbDx[m.c.i]=G.day;try{const t="👀 "+nm(m.c)+" が店の前を通りすぎた";log(t);mbBand(t)}catch(e){}}}
-   const dd=m.dd!=null?m.dd:(m.face?1:(m.s>0?0:2)),ox=m.x-2,oy=m.y-1.5+(!m.face&&!m.ev&&Math.sin(m.t*10)>0?.15:0)+(m.q&&m.q.bob&&Math.sin(m.t*8)>0?.25:0),save=GLS;GLS=[];const va=[];try{if(!walkSpr(va,m.c,dd,ox,oy))pv(va,ox,oy,1,m.c,0,dd);mbProps(m,ox,oy,dd).forEach(v=>va.push(v))}catch(e){}it.spr=GLS;it.vox=va;GLS=save}
+   const dd=m.dd!=null?m.dd:(m.face?1:(m.s>0?0:2)),ox=m.x-2,oy=m.y-1.5+(!m.face&&!m.ev&&Math.sin(m.t*10)>0?.15:0)+(m.q&&m.q.bob&&Math.sin(m.t*8)>0?.25:0),save=GLS;GLS=[];const va=[];try{if(!walkSpr(va,m.c,dd,ox,oy)){pv(va,ox,oy,1,m.c,0,dd);if(m.c&&!m.c.pump&&isGl(m.c.acc))GLS.push(glFx(ox,oy,1,0,dd,m.c.acc,m.c.accC||"#333333",3.04))}mbProps(m,ox,oy,dd).forEach(v=>va.push(v))}catch(e){}it.spr=GLS;it.vox=va;GLS=save}
   items.push(it);return true});
  if(!items.length)return;items.sort((a,b)=>a.d-b.d);
  const occ=fg?[]:mbOcc(k,g);
- const drawIt=it=>{it.parts.sort((p,q)=>p.d-q.d).forEach(o=>dvb(o.b,k));if(it.vox&&it.vox.length)it.vox.forEach(v=>{if(v.um)return;try{dv(v,k)}catch(e){}});if(it.spr)it.spr.forEach(q=>{try{q.fn(k)}catch(e){}});if(it.vox)it.vox.forEach(v=>{if(!v.um)return;try{dv(v,k)}catch(e){}})};
+ const drawIt=it=>{it.parts.sort((p,q)=>p.d-q.d).forEach(o=>dvb(o.b,k));if(it.vox&&it.vox.length)it.vox.forEach(v=>{if(v.um)return;try{dv(v,k)}catch(e){}});if(it.spr)it.spr.forEach(q=>{try{if(typeof GLST!=="undefined"&&GLST.on&&GLST.fx){GLST.fx.push(q);return}q.fn(k)}catch(e){}});if(it.vox)it.vox.forEach(v=>{if(!v.um)return;try{dv(v,k)}catch(e){}})};
  const L2=items.slice(),used=new Set();items.forEach(it=>{if(it.m.tr)return;const m=it.m,r=(m.T.l||10)*.6+3,zt=(m.T.fly||0)+14;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const[dx,dy,z]of[[-r,-r,0],[r,r,0],[-r,r,0],[r,-r,0],[-r,-r,zt],[r,r,zt],[-r,r,zt],[r,-r,zt]]){const q=P3(m.x+dx,m.y+dy,z,k);x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}
   occ.forEach(o=>{if(o.bb[2]<x0||o.bb[0]>x1||o.bb[3]<y0||o.bb[1]>y1)return;const B=o.b,px=Math.max(B.x,Math.min(B.x+B.w,m.x)),py=Math.max(B.y,Math.min(B.y+B.d,m.y)),pd=px*k.cx+py*k.cy+4*k.cz;if(pd>it.d+.05){L2.push({oc:o,d:Math.max(o.d,it.d+.001)})}})});
  L2.sort((a,b)=>a.d-b.d);const A=typeof scnA==="function"?scnA():.3,LT=LTN||{oa:0},tc=c=>LT.oa>.02&&/^#/.test(c)?mixc(c,LT.ov,LT.oa):c;
@@ -8052,9 +8052,10 @@ for(const pass of[0,1]){if(pass){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_
 for(const q of list){const b=q.b;if(!b||!b.p)continue;const n=pass?b.nt:b.n;if(!n)continue;gl.uniform4f(GLR.loc.O,q.o[0],q.o[1],q.o[2],q.s);glBind(b);gl.drawElements(gl.TRIANGLES,n,gl.UNSIGNED_INT,pass?b.n*4:0)}}
 gl.depthMask(true);gl.disable(gl.BLEND);cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(c,0,0);cx.restore()}
 {const _mdg=mbDraw;mbDraw=function(k,fg){if(!(glOn()&&glInit())||GLD.on||GLST.on)return _mdg.apply(this,arguments);
-const _gd=glassDraw;let gArgs=null;glassDraw=function(){gArgs=arguments};GLST.on=1;GLST.raw=[];GLST.bx=[];GLD.on=1;GLD.objs=[];GLD.bx=[];let r;
+const _gd=glassDraw;let gArgs=null;glassDraw=function(){gArgs=arguments};GLST.on=1;GLST.raw=[];GLST.bx=[];GLST.fx=[];GLD.on=1;GLD.objs=[];GLD.bx=[];let r;
 try{r=_mdg.apply(this,arguments)}finally{GLST.on=0;GLD.on=0;GLD.off=null;glassDraw=_gd}
 try{if(GLD.bx.length)GLST.bx.push(...GLD.bx);glStreet(k,fg)}catch(e){GLR.fail=1;try{console.error("GL",e)}catch(_){}}
+/* メガネ・サングラス（線で描く）は、人をGLで描いたあとに上から */try{(GLST.fx||[]).forEach(q=>{try{q.fn(k)}catch(e){}})}catch(e){}GLST.fx=null;
 if(gArgs)try{glassDraw.apply(this,gArgs)}catch(e){}return r}}
 
 /* ===== GL描画④：外の街並み（ビル・木・電柱など）と窓の明かりもGLで描く ===== */
