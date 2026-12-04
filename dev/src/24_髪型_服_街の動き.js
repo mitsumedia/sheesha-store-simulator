@@ -138,7 +138,7 @@ locRead=function(){const z=$("#lz")?+$("#lz").value:areaZ(),v=G.loc&&G.loc.v!==u
 document.addEventListener("change",e=>{if(e.target.id!=="lz")return;const z=+e.target.value,fx=$("#locfx");if(fx)fx.textContent="📍 "+locFx(z);if(!G.setup||!$("#mvov")){G.loc=locRead();try{build()}catch(_){}}});
 /* 景色：地域ごとに向かい側を作りかえる */
 {const _gs=genScn;genScn=function(){const l=G.loc;if(l){if(l.z==null)l.z=areaZ(l);l.t=1;l.a=AREA[l.z].b}const r=_gs.apply(this,arguments);try{areaScn(areaZ(l))}catch(e){}return r}}
-function areaScn(z){const xs=FLT.map(t=>t[0]),ys=FLT.map(t=>t[1]),L=Math.min(...xs)*6,Rr=(Math.max(...xs)+1)*6,T=Math.min(...ys)*6,B=(Math.max(...ys)+1)*6,Y0=T-70,Y1=B+60,MY=(T+B)/2;
+function areaScn(z){const xs=SFLT().map(t=>t[0]),ys=SFLT().map(t=>t[1]),L=Math.min(...xs)*6,Rr=(Math.max(...xs)+1)*6,T=Math.min(...ys)*6,B=(Math.max(...ys)+1)*6,Y0=T-70,Y1=B+60,MY=(T+B)/2;
  let sd=17+z*131+((G.loc&&G.loc.v)|0)*7;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},pick=a=>a[Math.floor(rn()*a.length)];
  const bx=(x,y,z2,w,d,h,c,t,win,ne)=>SCN.push({x,y,z:z2,w,d,h,c,t,win,ne}),gr=(x,y,w,d,c)=>GRD.push({x,y,w,d,c});
  const clr=(sides)=>{for(let i=SCN.length-1;i>=0;i--){const b=SCN[i];if((b.t===2&&b.x<L-34)||(sides&&sides.includes(b.t)))SCN.splice(i,1)}};
@@ -288,7 +288,7 @@ const MB={L:[],last:0,nc:0,np:0};
 /* 道ぞいの隣の建物が歩道や車道にはみ出さないように、店の正面の線でそろえる */
 {const _gs2=genScn;genScn=function(){const r=_gs2.apply(this,arguments);try{const L=mbGeo().L;for(let i=SCN.length-1;i>=0;i--){const b=SCN[i];if((b.t===1||b.t===3||b.t===4)&&b.x<L-.5){if(b.x+b.w<=L-.5)SCN.splice(i,1);else{b.w-=(L-.5-b.x);b.x=L-.5}}}
  /* 店の前の歩道を広げる：道路から向こうを6マス分ずらす */const SH=6;SCN.forEach(b=>{if(b.x+b.w<=L-8.6&&!b.keep)b.x-=SH});GRD.forEach(g=>{if(g.x+g.w<=L-8.6||g.x<L-9.5)g.x-=SH;else if(Math.abs(g.x-(L-9))<.01&&g.w>=8.9){g.x-=SH;g.w+=SH}})}catch(e){}MB.L=[];return r}}
-function mbGeo(){const xs=FLT.map(t=>t[0]),ys=FLT.map(t=>t[1]),L=Math.min(...xs)*6,T=Math.min(...ys)*6,B=(Math.max(...ys)+1)*6;return{L,Y0:T-70,Y1:B+60}}
+function mbGeo(){const xs=SFLT().map(t=>t[0]),ys=SFLT().map(t=>t[1]),L=Math.min(...xs)*6,T=Math.min(...ys)*6,B=(Math.max(...ys)+1)*6;return{L,Y0:T-70,Y1:B+60}}
 function mbSpawn(){const g=mbGeo(),z=typeof areaZ==="function"?areaZ():0,h=mbHr(),busy=[1.2,1.3,1.6,1,.8,.45,.7][z]||1,tm=h>=1&&h<6?.35:h>=17&&h<21?1.25:1;
  const cw=(R.people||[]).filter(p=>p.st!=="out").length>=15,nc=MB.L.filter(m=>m.T.k==="car"||m.T.k==="bike").length,np=MB.L.filter(m=>m.T.k==="ped").length;
  if(nc<(cw?1:R.lite?2:3)&&Math.random()<.5*busy*tm){const t=mbPick("car");if(t){const s=Math.random()<.5?1:-1;if(!MB.L.some(m=>m.s===s&&(m.T.k==="car"||m.T.k==="bike")&&Math.abs(m.y-(s>0?g.Y0-20:g.Y1+20))<40))MB.L.push({T:t,lane:s,s,x:s>0?g.L-28:g.L-20,y:s>0?g.Y0-20:g.Y1+20,a:Math.random()*9+1,t:0,sp:t.sp*(.85+Math.random()*.3)})}}
@@ -431,5 +431,5 @@ Object.assign(MBLK,{shogaku:{shirt:["#fafafa","#ffcc80","#90caf9"],acc:2,accC:"#
  if(id==="awa")px(.2,.4,12,3.6,3,.5,"#fff59d"),px(1,1.2,12.5,2,1.5,.5,"#fff59d");if(id==="santa")px(.4,back,6,3,1.6,3.5,"#6d4c41");if(id==="halloween")m.a%2<1?px(.6,.6,8,3,3,3,"#ff6f00"):(px(.2,.2,12,3.6,3.6,.5,"#212121"),px(1,1,12.5,2,2,2,"#212121"));if(id==="hanami")px(3.4,1.6,6,.5,.5,4,"#6d4c41"),px(3,1.2,10,1.5,1.5,1,"#f8bbd0");
  if(id==="yukata")px(.6,1.4,6.5,2.8,1.4,.5,"#fdd835");return P}}
 /* 駅前の電車：線路の上を時々走る */
-function mbSpecial(g,z){if(z!==2)return;const now=performance.now();if(MB.L.some(m=>m.T.id==="train")||now<(MB.trN||0))return;MB.trN=now+(12000+Math.random()*10000)/Math.max(1,mbSpd());const xs=FLT.map(t=>t[0]),ys=FLT.map(t=>t[1]),L=Math.min(...xs)*6,Rr=(Math.max(...xs)+1)*6,T=Math.min(...ys)*6,s=Math.random()<.5?1:-1;MB.L.push({T:MBI.train,s,ax:1,zo:14.4*1.6,x:s>0?L-150:Rr+150,y:T-17+(s>0?1.6:4.8)+2.3,a:1,t:0,sp:34,tr:1,x0:L-160,x1:Rr+160})}
+function mbSpecial(g,z){if(z!==2)return;const now=performance.now();if(MB.L.some(m=>m.T.id==="train")||now<(MB.trN||0))return;MB.trN=now+(12000+Math.random()*10000)/Math.max(1,mbSpd());const xs=SFLT().map(t=>t[0]),ys=SFLT().map(t=>t[1]),L=Math.min(...xs)*6,Rr=(Math.max(...xs)+1)*6,T=Math.min(...ys)*6,s=Math.random()<.5?1:-1;MB.L.push({T:MBI.train,s,ax:1,zo:14.4*1.6,x:s>0?L-150:Rr+150,y:T-17+(s>0?1.6:4.8)+2.3,a:1,t:0,sp:34,tr:1,x0:L-160,x1:Rr+160})}
 

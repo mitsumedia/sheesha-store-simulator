@@ -5,7 +5,7 @@ const TKDAYS=84;const HWY={on:0};
 function tkP(){return Math.max(0,Math.min(1,(G.tkD|0)/TKDAYS))}
 function tkStage(){const p=tkP();return p>=1?5:Math.floor(p*5)}
 {const _asx=areaScn;areaScn=function(z){const r=_asx.apply(this,arguments);HWY.on=0;if(z!==0)return r;try{
-const xs=FLT.map(t=>t[0]),ys=FLT.map(t=>t[1]),L=Math.min(...xs)*6,Rr=(Math.max(...xs)+1)*6,T=Math.min(...ys)*6,B=(Math.max(...ys)+1)*6,Y0=T-70,Y1=B+60;
+const xs=SFLT().map(t=>t[0]),ys=SFLT().map(t=>t[1]),L=Math.min(...xs)*6,Rr=(Math.max(...xs)+1)*6,T=Math.min(...ys)*6,B=(Math.max(...ys)+1)*6,Y0=T-70,Y1=B+60;
 let sd=977+((G.loc&&G.loc.v)|0)*31;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},pick=a=>a[Math.floor(rn()*a.length)];
 const n0=SCN.length,bx=(x,y,z2,w,d,h,c,win,ne)=>SCN.push({x,y,z:z2,w,d,h,c,t:2,win,ne}),gr=(x,y,w,d,c)=>GRD.push({x,y,w,d,c});
 /* ── 電波塔：お店の奥（初期カメラで画面の上に立ち上がる位置） ── */

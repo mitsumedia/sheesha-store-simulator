@@ -6,7 +6,7 @@ function lmP(z){return Math.max(0,Math.min(1,lmD(z)/TKDAYS))}
 function lmSeason(){const m=MN[G.month%12];return m>=3&&m<=5?0:m<=8&&m>=6?1:m>=9&&m<=11?2:3}
 const LMX={z:-1};
 {const _a=areaScn;areaScn=function(z){const r=_a.apply(this,arguments);LMX.sea=null;if(!(z>=1&&z<=6))return r;LMX.z=-1;try{
-const xs=FLT.map(t=>t[0]),ys=FLT.map(t=>t[1]),L=Math.min(...xs)*6,Rr=(Math.max(...xs)+1)*6,T=Math.min(...ys)*6,B=(Math.max(...ys)+1)*6,Y0=T-70,Y1=B+60,MY=(T+B)/2;
+const xs=SFLT().map(t=>t[0]),ys=SFLT().map(t=>t[1]),L=Math.min(...xs)*6,Rr=(Math.max(...xs)+1)*6,T=Math.min(...ys)*6,B=(Math.max(...ys)+1)*6,Y0=T-70,Y1=B+60,MY=(T+B)/2;
 let sd=531+z*97+((G.loc&&G.loc.v)|0)*17;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},pick=a=>a[Math.floor(rn()*a.length)];
 const n0=SCN.length,bx=(x,y,z2,w,d,h,c,win,ne)=>SCN.push({x,y,z:z2,w,d,h,c,t:2,win,ne}),gr=(x,y,w,d,c)=>GRD.push({x,y,w,d,c});
 const p=lmP(z),done=p>=1,CX=L+16,CY=T-40,f01=(a,b)=>Math.max(0,Math.min(1,(p-a)/(b-a)));

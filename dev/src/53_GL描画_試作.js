@@ -173,7 +173,7 @@ catch(e){GLR.fail=1;try{console.error("GL",e)}catch(_){}return _ds0.apply(this,a
 
 /* ===== GL描画⑤：街並みを遠くまで広げる（GLの時だけ）。遠いほど空の色に溶ける ===== */
 const FAR={k:"",b:null,ne:[],glow:[]};
-function farGen(){const xs=FLT.map(t=>t[0]),ys=FLT.map(t=>t[1]),L=Math.min(...xs)*6,Rr=(Math.max(...xs)+1)*6,T=Math.min(...ys)*6,B=(Math.max(...ys)+1)*6,MY=(T+B)/2;
+function farGen(){const xs=SFLT().map(t=>t[0]),ys=SFLT().map(t=>t[1]),L=Math.min(...xs)*6,Rr=(Math.max(...xs)+1)*6,T=Math.min(...ys)*6,B=(Math.max(...ys)+1)*6,MY=(T+B)/2;
 const z=typeof areaZ==="function"?areaZ():0,vv=((G.loc&&G.loc.v)|0),key=[z,vv,L,Rr,T,B,SCN.length,GRD.length,GLSNOW].join();if(FAR.k===key&&FAR.b)return FAR;FAR.k=key;
 let sd=91+z*577+vv*33;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},pick=a=>a[Math.floor(rn()*a.length)];
 const BX=[],NE=[],GW=[],box=(x,y,z2,w,d,h,c,o)=>{const b=Object.assign({x,y,z:z2,w,d,h,c},o||{});BX.push(b);return b};
@@ -319,7 +319,7 @@ FAR.b=FAR.b||{};glUpload(FAR.b,[],true,BX);FAR.g=FAR.g||{};glUpload(FAR.g,[],tru
 
 /* ===== 近くの景色の追加：駅前のロータリー、商店街の正面のお店 ===== */
 {const _asx=areaScn;areaScn=function(z){const r=_asx.apply(this,arguments);try{
-const xs=FLT.map(t=>t[0]),ys=FLT.map(t=>t[1]),L=Math.min(...xs)*6,Rr=(Math.max(...xs)+1)*6,T=Math.min(...ys)*6,B=(Math.max(...ys)+1)*6,MY=(T+B)/2,Y0=T-70,Y1=B+60;
+const xs=SFLT().map(t=>t[0]),ys=SFLT().map(t=>t[1]),L=Math.min(...xs)*6,Rr=(Math.max(...xs)+1)*6,T=Math.min(...ys)*6,B=(Math.max(...ys)+1)*6,MY=(T+B)/2,Y0=T-70,Y1=B+60;
 let sd=313+z*71+((G.loc&&G.loc.v)|0)*13;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},pick=a=>a[Math.floor(rn()*a.length)];
 const bx=(x,y,z2,w,d,h,c,t,win,ne)=>SCN.push({x,y,z:z2,w,d,h,c,t:t==null?2:t,win,ne}),gr=(x,y,w,d,c)=>GRD.push({x,y,w,d,c});
 const disc=(cx2,cy2,rad,c)=>{for(let yy=-rad;yy<rad;yy+=.5){const hw=Math.sqrt(Math.max(0,rad*rad-(yy+.25)*(yy+.25)));gr(cx2-hw,cy2+yy,hw*2,.5,c)}};

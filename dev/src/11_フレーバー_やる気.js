@@ -30,7 +30,9 @@ G.bond=G.bond||{};if(!G.menu){G.menu=Object.keys(G.stock||{}).filter(k=>G.stock[
 if(!G.fl)G.fl=DEFFL();if(G.ow&&G.ow.hs===undefined)Object.assign(G.ow,{hs:0,hair:"#161616",skin:"#f1c7a0",shirt:"#2b2b3a",acc:0,accC:"#333333"});G.cs.forEach(c=>{if(c.mo===undefined)c.mo=0});if(G.cs.length<NCUST)G.cs=G.cs.concat(extraC(G.cs.length,G.cs.map(c=>c.name)));
 {const PV=9,pn=(G.pv||0)<PV?0:(G.pn||0);if(pn<PRESET.length){applyPreset(G.cs,pn)}G.pn=PRESET.length;G.pv=PV}
 G.cs.forEach(c=>{if(c.hb===undefined){c.hb=rnd(HBL);c.ls=[]}if(!TAGS.includes(c.fav))c.fav=TAGS[c.i%5];if(!c.ap)c.ap={k:c.act?"start":"day",v:0,p:2};if(c.pe===undefined){c.pe=Math.random()*10|0;c.job=c.age<=22?"学生":rnd(JOBS.filter(j=>j!=="学生"&&!JSP.includes(j)));c.hs=c.i%3;c.acc=0;c.accC="#333333"}if(c.tl===undefined)c.tl=2+(Math.random()*14|0);if(c.act===undefined)c.act=c.i<14?1:0;if(c.fr===undefined){c.fr=.15+Math.random()*.7;c.aw=.1+Math.random()*.6}if(c.fd===undefined){c.fd=wd();c.hp=10;c.up=0;c.quit=0}c.g=-1});
-const FLS=new Set();let FLT=[];function syncFl(){FLS.clear();G.fl.forEach(k=>FLS.add(k));FLT=G.fl.map(k=>k.split(",").map(Number))}syncFl();
+const FLS=new Set();let FLT=[];/* 景色は増築の最大サイズ（右と奥に広がった形）を基準に置く */
+function SFLT(){if(!FLT.length)return FLT;const xs=FLT.map(t=>t[0]),ys=FLT.map(t=>t[1]),x0=Math.min(...xs),y1=Math.max(...ys),gx=typeof GXM!=="undefined"?GXM:10,gy=typeof GYM!=="undefined"?GYM:10;return[[x0,y1],[Math.max(Math.max(...xs),x0+gx-1),Math.min(Math.min(...ys),y1-gy+1)]]}
+function syncFl(){FLS.clear();G.fl.forEach(k=>FLS.add(k));FLT=G.fl.map(k=>k.split(",").map(Number))}syncFl();
 let FX=45.5,FY=9.5,FR={tx:7,ty:0,x:43,y:0};
 const bk=(a,b)=>a<b?a+"-"+b:b+"-"+a,bd=(a,b)=>G.bond[bk(a,b)]||0;
 function addB(a,b,v){const k=bk(a,b),o=G.bond[k]||0,n=Math.max(0,Math.min(100,o+v));G.bond[k]=n;return[o,n]}

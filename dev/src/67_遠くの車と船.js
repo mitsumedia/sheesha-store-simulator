@@ -23,7 +23,7 @@ function farHid(x,y,z,k){if(!FARV.occ)return false;const d=[k.cx,k.cy,k.cz];for(
   for(let u=1;u<7;u+=1.5)a.push([x-u,y+1.5+Math.sin(u)*.4,-.3,"#d8eef9",undefined,.8])}
 }catch(e){}return a};FARD.push(_fd);const _dy=dyn;dyn=function(){const a=_dy.apply(this,arguments);if(!farGLok())_fd(a);return a}}
 /* 海沿い：波うちぎわの白い泡が寄せては返す・波の頭がゆっくり岸に向かう */
-{const _fd=function(a){try{if(typeof areaZ!=="function"||areaZ()!==6)return a;const xs=FLT.map(t=>t[0]),ys=FLT.map(t=>t[1]),L=Math.min(...xs)*6,T=Math.min(...ys)*6,B=(Math.max(...ys)+1)*6,t=performance.now()/1000;
+{const _fd=function(a){try{if(typeof areaZ!=="function"||areaZ()!==6)return a;const xs=SFLT().map(t=>t[0]),ys=SFLT().map(t=>t[1]),L=Math.min(...xs)*6,T=Math.min(...ys)*6,B=(Math.max(...ys)+1)*6,t=performance.now()/1000;
  const Rr=(Math.max(...xs)+1)*6,K=camVec(),SB=[L-1,Rr+1,T-1,B+1,0,24],d=[K.cx,K.cy,K.cz];
  /* お店の後ろ側にあるものは、お店の床や壁の上に描かない */
  const hid=(x,y)=>{let t0=0,t1=1e4;const P=[x,y,0],mn=[SB[0],SB[2],SB[4]],mx=[SB[1],SB[3],SB[5]];for(let i=0;i<3;i++){if(Math.abs(d[i])<1e-6){if(P[i]<mn[i]||P[i]>mx[i])return false;continue}let a2=(mn[i]-P[i])/d[i],b2=(mx[i]-P[i])/d[i];if(a2>b2){const q=a2;a2=b2;b2=q}if(a2>t0)t0=a2;if(b2<t1)t1=b2;if(t0>t1)return false}return true};

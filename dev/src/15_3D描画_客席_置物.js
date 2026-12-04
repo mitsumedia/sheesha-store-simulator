@@ -243,7 +243,7 @@ let SCN=[],GRD=[];const NVAR=15,SCA=.3;
 /* 街並みのバリエーション（15種）：配色・高さ・緑の量・灯り・小物 */
 const TPAL=[["#7d8a96","#9aa5b1","#5f6b78","#b0a89a"],["#8e8476","#a1887f","#6d6259","#bcaaa4"],["#546e7a","#78909c","#37474f","#90a4ae"],["#9e9e9e","#bdbdbd","#757575","#e0e0e0"],["#5d6d7e","#85929e","#a9cce3","#34495e"]],
 HPAL=[[["#f3ead7","#e8dccb","#f6e3c6"],["#8d3b2f","#6b4f3a"]],[["#dfe6ea","#eceff1","#cfd8dc"],["#3d5a80","#455a64"]],[["#fff3e0","#ffe0b2","#f5f5f5"],["#5a5a5a","#424242"]],[["#e8f5e9","#f1f8e9","#fafafa"],["#2e7d32","#6d4c41"]],[["#fce4ec","#f3e5f5","#fff8e1"],["#ad1457","#4e342e"]]];
-function genScn(){SCN=[];GRD=[];if(G.loc&&G.loc.v===undefined)G.loc.v=Math.random()*NVAR|0;const l0=G.loc||{},vv=l0.v|0,tp=TPAL[vv%5],hp=HPAL[vv%5],hsc=[.75,1,1.3][vv%3],trd=[.15,.35,.55][Math.floor(vv/5)%3],lit=[1,2,3][(vv+1)%3],lc={a:l0.a===1?1:0,t:l0.t===0?0:1},xs=FLT.map(t=>t[0]),ys=FLT.map(t=>t[1]),L=Math.min(...xs)*6,Rr=(Math.max(...xs)+1)*6,T=Math.min(...ys)*6,B=(Math.max(...ys)+1)*6;
+function genScn(){SCN=[];GRD=[];if(G.loc&&G.loc.v===undefined)G.loc.v=Math.random()*NVAR|0;const l0=G.loc||{},vv=l0.v|0,tp=TPAL[vv%5],hp=HPAL[vv%5],hsc=[.75,1,1.3][vv%3],trd=[.15,.35,.55][Math.floor(vv/5)%3],lit=[1,2,3][(vv+1)%3],lc={a:l0.a===1?1:0,t:l0.t===0?0:1},xs=SFLT().map(t=>t[0]),ys=SFLT().map(t=>t[1]),L=Math.min(...xs)*6,Rr=(Math.max(...xs)+1)*6,T=Math.min(...ys)*6,B=(Math.max(...ys)+1)*6;
 let sd=7+lc.a*13+lc.t*29+vv*101;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},pick=a=>a[Math.floor(rn()*a.length)];
 const bx=(x,y,z,w,d,h,c,t,win)=>SCN.push({x,y,z,w,d,h,c,t,win}),gr=(x,y,w,d,c)=>GRD.push({x,y,w,d,c});
 const city=lc.a===0,Y0=T-70,Y1=B+60;
