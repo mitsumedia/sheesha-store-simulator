@@ -448,4 +448,7 @@ try{document.head.insertAdjacentHTML("beforeend","<style>.taxn,.taxn *{color:#3b
 
 
 /* #admin で開いたら管理ページのログインを出す */
-{const go=()=>{if(/^#admin$/i.test(location.hash)||/[?&]admin\b/i.test(location.search))setTimeout(()=>{try{admUI()}catch(e){}},600)};window.addEventListener("load",go);window.addEventListener("hashchange",go)}
+{const want=()=>/^#admin/i.test(location.hash)||/[?&]admin/i.test(location.search);let tries=0,seen=0,iv=0;
+ const tick=()=>{if(!want()||document.getElementById("admh")||AP){clearInterval(iv);iv=0;return}const has=!!document.getElementById("apin");if(has){seen++;if(seen>8){clearInterval(iv);iv=0}return}if(++tries>25){clearInterval(iv);iv=0;return}try{admUI()}catch(e){}};
+ const go=()=>{if(!want())return;tries=0;seen=0;if(!iv)iv=setInterval(tick,400);tick()};
+ if(document.readyState!=="loading")setTimeout(go,300);document.addEventListener("DOMContentLoaded",go);window.addEventListener("load",go);window.addEventListener("hashchange",go);window.addEventListener("pageshow",go)}

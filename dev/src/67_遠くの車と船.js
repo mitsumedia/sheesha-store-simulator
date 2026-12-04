@@ -1,0 +1,19 @@
+/* 遠くの道に車を走らせる・海沿いの沖の船を動かす（GLのときだけ） */
+const FARV={k:"",cars:[]};
+function farCars(){const F=typeof FAR!=="undefined"&&FAR.city;if(!F||!F.roads)return[];const k=F.roads.length+"|"+F.area+"|"+(F.lots||[]).length+"|"+SCN.length;if(FARV.k===k)return FARV.cars;FARV.k=k;
+ const xs=FLT.map(t=>t[0]),ys=FLT.map(t=>t[1]),cx=(Math.min(...xs)+Math.max(...xs)+1)*3,cy=(Math.min(...ys)+Math.max(...ys)+1)*3;
+ /* 同じ線上でつながる区間をまとめて1本の道にする */
+ const G2={};for(const r of F.roads){const key=r[3]+":"+Math.round(r[0]*2);(G2[key]=G2[key]||[]).push(r)}const lines=[];
+ for(const key in G2){const L=G2[key].sort((a,b)=>a[1]-b[1]);let cur=null;for(const r of L){if(cur&&Math.abs(r[1]-cur[2])<1)cur[2]=r[2];else{cur=[r[1],r[2]];cur.v=r[3];cur.at=r[0];lines.push(cur)}}}
+ const C=["#eceff1","#212121","#c62828","#1565c0","#9e9e9e","#f9a825","#2e7d32","#6d4c41"],near=lines.filter(l=>{const m=(l[0]+l[1])/2,px=l.v?l.at:m,py=l.v?m:l.at;return Math.hypot(px-cx,py-cy)<230&&l[1]-l[0]>40});
+ const cars=[];let sd=(F.area+3)*977;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};const busy=[1,1,.9,.7,.6,.35,.55][F.area]||.7;
+ near.forEach(l=>{const n=Math.min(3,Math.floor((l[1]-l[0])/110*busy*(.6+rn())+rn()));for(let i=0;i<n;i++){const dir=rn()<.5?1:-1;cars.push({l,dir,sp:9+rn()*8,ph:rn()*(l[1]-l[0]),c:C[Math.floor(rn()*C.length)]})}});
+ const OG=new Set();for(const b of SCN){if(b.h<2.5)continue;for(let x=Math.floor(b.x/4);x<=Math.floor((b.x+b.w)/4);x++)for(let y=Math.floor(b.y/4);y<=Math.floor((b.y+b.d)/4);y++)OG.add(x+","+y)}FARV.og=OG;FARV.cx=cx;FARV.cy=cy;FARV.hw=Math.max(Math.max(...xs)-Math.min(...xs)+1,Math.max(...ys)-Math.min(...ys)+1)*3+70;return FARV.cars=cars}
+{const _dy=dyn;dyn=function(){const a=_dy.apply(this,arguments);try{if(G.glOff||(typeof GLR!=="undefined"&&GLR.fail)||G.farOff)return a;const F=typeof FAR!=="undefined"&&FAR.city;if(!F)return a;const t=performance.now()/1000,q=1.1;
+ for(const c of farCars()){const l=c.l,len=l[1]-l[0]-16;if(len<=0)continue;const s=l[0]+((t*c.sp*c.dir+c.ph)%len+len)%len,off=c.dir>0?2.2:-2.2-6;
+  const along=s,lat=l.at+off,X=l.v?lat:along,Y=l.v?along:lat,W=l.v?6:16,D=l.v?16:6;if(Math.abs(X+W/2-FARV.cx)<FARV.hw&&Math.abs(Y+D/2-FARV.cy)<FARV.hw)continue;if(FARV.og.has(Math.floor((X+W/2)/4)+","+Math.floor((Y+D/2)/4))||FARV.og.has(Math.floor(X/4)+","+Math.floor(Y/4))||FARV.og.has(Math.floor((X+W)/4)+","+Math.floor((Y+D)/4)))continue;
+  for(let u=0;u<W;u+=q)for(let w=0;w<D;w+=q){a.push([X+u,Y+w,.5,c.c,undefined,q]);const al=l.v?w:u;if(al>=4&&al<12)a.push([X+u,Y+w,.5+q,(al>=5&&al<11)?"#263238":c.c,undefined,q])}}
+ for(const b of F.boats||[]){const span=b.x1-b.x0;if(span<=0)continue;const x=b.x0+((b.x-b.x0+t*2.2)%span+span)%span,y=b.y+Math.sin(t*.3+b.x)*3,bob=Math.sin(t*1.6+b.y)*.25;
+  for(let u=0;u<10;u+=1)for(let w=0;w<4;w+=1)a.push([x+u,y+w,bob,b.c,undefined,1]);a.push([x+10,y+1,bob,b.c,undefined,1],[x+10,y+2,bob,b.c,undefined,1]);for(let u=2;u<6;u++)for(let w=1;w<3;w++)a.push([x+u,y+w,1+bob,"#eceff1",undefined,1]);
+  for(let u=1;u<7;u+=1.5)a.push([x-u,y+1.5+Math.sin(u)*.4,-.3,"#d8eef9",undefined,.8])}
+}catch(e){}return a}}

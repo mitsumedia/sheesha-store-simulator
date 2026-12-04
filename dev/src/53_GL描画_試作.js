@@ -276,7 +276,7 @@ const landmark=()=>{const lx=Rr+170,ly=MY+60;if(ov(NG,lx-20,ly-20,lx+20,ly+20)||
  else if(z===6){const ix=L-230,iy=MY-40;for(let k=0;k<6;k++){const w=70-k*12;hb(ix-w/2,iy-w/2,k*5,w,w,5,k<1?"#ead9a8":"#4caf50")}palm(ix,iy)}};
 /* --- 街の設計図：区画ごとの建物（用途・入口の位置と向き）を記録し、歩道側にドアと看板を付ける --- */
 const SHOPK=[["八百屋","#43a047"],["魚屋","#1e88e5"],["パン屋","#ff8f00"],["喫茶","#6d4c41"],["本屋","#5e35b1"],["花屋","#ec407a"],["ラーメン","#e53935"],["居酒屋","#b71c1c"],["美容院","#00acc1"],["薬局","#2e7d32"],["古着屋","#8d6e63"],["シーシャ屋","#7b1fa2"],["たこ焼き","#ff7043"],["和菓子","#a1887f"]];
-const CITY={lots:[],C:0,RW:0,SW:0};const SCq=z<=2?1.6:2.2;
+const CITY={lots:[],C:0,RW:0,SW:0,roads:[],boats:[]};const SCq=z<=2?1.6:2.2;
 const cityLots=()=>{const[x0,y0,x1,y1]=CUR.b,n1=BX.length;for(let i=CUR.n;i<n1;i++){const b=BX[i];if(b.hs||b.q||b.z>.01||b.h<5||b.w<4||b.d<4||b._lot)continue;b._lot=1;
  const dW=b.x-x0,dE=x1-(b.x+b.w),dN=b.y-y0,dS=y1-(b.y+b.d),m=Math.min(dW,dE,dN,dS),face=m===dW?"W":m===dE?"E":m===dN?"N":"S";
  const H=b.h*SCq,kind=z===3?"shop":z===1?"bar":z<=2?(H>60?"office":"shop"):z===5?"farm":(b.h>=12?"mansion":"house"),sk=(kind==="shop"||kind==="bar")?pick(SHOPK):null;
@@ -290,8 +290,8 @@ const SWW=3,CUR={b:null,n:0};const C=z<=2?52:56,RW=12;for(let cx0=Math.floor((FX
  const bx0=cx0+RW/2,by0=cy0+RW/2,bx1=cx0+C-RW/2,by1=cy0+C-RW/2;if(bx1>L-36&&bx0<L-6)continue;if(bx0<sea)continue;if(ov(NG,cx0,cy0,cx0+C,cy0+C))continue;
  /* 道（車道＋中央線）と、区画のまわりの歩道・縁石 */
  const nb=[cx0-RW/2,cy0-RW/2,cx0+C-RW/2,cy0+RW/2],wb=[cx0-RW/2,cy0-RW/2,cx0+RW/2,cy0+C-RW/2];
- if(!ov(NG,...nb)){gq(...nb,rc);for(let x=cx0+RW/2+2;x<cx0+C-RW/2-3;x+=6)gq(x,cy0-.15,x+3,cy0+.15,z===5?"#d7ccc8":"#e0e0e0");for(let i=0;i<4;i++)gq(cx0+RW/2+.6,cy0-RW/2+1+i*2.2,cx0+RW/2+3.6,cy0-RW/2+2.2+i*2.2,"#f5f5f5")}
- if(!ov(NG,...wb)){gq(...wb,rc);for(let y=cy0+RW/2+2;y<cy0+C-RW/2-3;y+=6)gq(cx0-.15,y,cx0+.15,y+3,z===5?"#d7ccc8":"#e0e0e0")}
+ if(!ov(NG,...nb)){gq(...nb,rc);CITY.roads.push([cy0,nb[0],nb[2],0]);for(let x=cx0+RW/2+2;x<cx0+C-RW/2-3;x+=6)gq(x,cy0-.15,x+3,cy0+.15,z===5?"#d7ccc8":"#e0e0e0");for(let i=0;i<4;i++)gq(cx0+RW/2+.6,cy0-RW/2+1+i*2.2,cx0+RW/2+3.6,cy0-RW/2+2.2+i*2.2,"#f5f5f5")}
+ if(!ov(NG,...wb)){gq(...wb,rc);CITY.roads.push([cx0,wb[1],wb[3],1]);for(let y=cy0+RW/2+2;y<cy0+C-RW/2-3;y+=6)gq(cx0-.15,y,cx0+.15,y+3,z===5?"#d7ccc8":"#e0e0e0")}
  gq(bx0,by0,bx1,by1,base);if(z!==5){const sw=z<=2?"#bdbdbd":"#cfc6b8";gq(bx0,by0,bx1,by0+SWW,sw);gq(bx0,by1-SWW,bx1,by1,sw);gq(bx0,by0,bx0+SWW,by1,sw);gq(bx1-SWW,by0,bx1,by1,sw);
   hb(bx0,by0,0,bx1-bx0,.5,.5,"#9e9e9e");hb(bx0,by1-.5,0,bx1-bx0,.5,.5,"#9e9e9e");hb(bx0,by0,0,.5,by1-by0,.5,"#9e9e9e");hb(bx1-.5,by0,0,.5,by1-by0,.5,"#9e9e9e")}
  if(ov(NB,cx0,cy0,cx0+C,cy0+C))continue;
@@ -309,7 +309,7 @@ if(z===5){const ry=B+130;gq(FX0,ry,L-36,ry+5,"#4fc3f7");gq(L-6,ry,FX1,ry+5,"#4fc
 /* 田舎は遠くに山並み */
 if(z===5){for(let a=0;a<14;a++){const t=a/14*Math.PI*2,r=240+rn()*20;mount((L+Rr)/2+Math.cos(t)*r,MY+Math.sin(t)*r,60+rn()*40)}}
 /* 海沿いは沖に船 */
-if(z===6){for(let i=0;i<5;i++){const x=FX0+30+rn()*(sea-FX0-60),y=FY0+40+rn()*(FY1-FY0-80);box(x,y,0,4,10,1.5,pick(["#ffffff","#ef5350","#42a5f5"]));box(x+1,y+3,1.5,2,4,2,"#eceff1")}}
+if(z===6){for(let i=0;i<5;i++){const x=FX0+30+rn()*(sea-FX0-60),y=FY0+40+rn()*(FY1-FY0-80);CITY.boats.push({x,y,c:pick(["#ffffff","#ef5350","#42a5f5"]),x0:FX0+20,x1:sea-20,y0:FY0+30,y1:FY1-30})}}
 try{lampGrid();landmark();if(z===6){for(let y=T-60;y<B+50;y+=16)parasol(L-56+((y/16|0)%2)*8,y+7);umi(L-61,MY+34);const by=L-140;for(let y=T-120;y<B+120;y+=40){hb(sea-60,y,0,8,30,3,"#9e9e9e");for(let i=0;i<5;i++)hb(sea-63+rn()*2,y+i*6,0,4,4,3,"#bdbdbd")}hb(sea-60,T-40,0,60,8,3,"#9e9e9e");for(let i=0;i<4;i++)boat(sea-90-rn()*60,T-120+rn()*240,pick(["#ffffff","#ef5350","#42a5f5","#fdd835"]))}}catch(e){try{console.error("far+",e)}catch(_){}}
 const SC=z<=2?1.6:2.2;for(const b of BX){if(b.hs||b.q==="z")continue;b.z*=SC;b.h*=SC}for(const g of GW){g.z*=SC;g.h*=SC}
 CITY.C=C;CITY.RW=RW;CITY.SW=SWW;CITY.area=z;FAR.city=CITY;

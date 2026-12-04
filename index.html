@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🗑 データをリセットする</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.266</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.267</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -3684,7 +3684,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="1.0.266";
+const GVER="1.0.267";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -3894,7 +3894,10 @@ try{document.head.insertAdjacentHTML("beforeend","<style>.taxn,.taxn *{color:#3b
 
 
 /* #admin で開いたら管理ページのログインを出す */
-{const go=()=>{if(/^#admin$/i.test(location.hash)||/[?&]admin\b/i.test(location.search))setTimeout(()=>{try{admUI()}catch(e){}},600)};window.addEventListener("load",go);window.addEventListener("hashchange",go)}
+{const want=()=>/^#admin/i.test(location.hash)||/[?&]admin/i.test(location.search);let tries=0,seen=0,iv=0;
+ const tick=()=>{if(!want()||document.getElementById("admh")||AP){clearInterval(iv);iv=0;return}const has=!!document.getElementById("apin");if(has){seen++;if(seen>8){clearInterval(iv);iv=0}return}if(++tries>25){clearInterval(iv);iv=0;return}try{admUI()}catch(e){}};
+ const go=()=>{if(!want())return;tries=0;seen=0;if(!iv)iv=setInterval(tick,400);tick()};
+ if(document.readyState!=="loading")setTimeout(go,300);document.addEventListener("DOMContentLoaded",go);window.addEventListener("load",go);window.addEventListener("hashchange",go);window.addEventListener("pageshow",go)}
 /* ===== さんてぃ v2：ボサっとした黒髪・細メガネ・デニムジャケット＋赤T ===== */
 SPF.santy=({H,Q4,hr})=>{const RD="#c8282b",WT="#f4efe6",BT="#e8e8ea",LP="#262d40",SPK="#55607a";
  /* 赤いTシャツ（前を開けたジャケットの間） */
@@ -8186,7 +8189,7 @@ const landmark=()=>{const lx=Rr+170,ly=MY+60;if(ov(NG,lx-20,ly-20,lx+20,ly+20)||
  else if(z===6){const ix=L-230,iy=MY-40;for(let k=0;k<6;k++){const w=70-k*12;hb(ix-w/2,iy-w/2,k*5,w,w,5,k<1?"#ead9a8":"#4caf50")}palm(ix,iy)}};
 /* --- 街の設計図：区画ごとの建物（用途・入口の位置と向き）を記録し、歩道側にドアと看板を付ける --- */
 const SHOPK=[["八百屋","#43a047"],["魚屋","#1e88e5"],["パン屋","#ff8f00"],["喫茶","#6d4c41"],["本屋","#5e35b1"],["花屋","#ec407a"],["ラーメン","#e53935"],["居酒屋","#b71c1c"],["美容院","#00acc1"],["薬局","#2e7d32"],["古着屋","#8d6e63"],["シーシャ屋","#7b1fa2"],["たこ焼き","#ff7043"],["和菓子","#a1887f"]];
-const CITY={lots:[],C:0,RW:0,SW:0};const SCq=z<=2?1.6:2.2;
+const CITY={lots:[],C:0,RW:0,SW:0,roads:[],boats:[]};const SCq=z<=2?1.6:2.2;
 const cityLots=()=>{const[x0,y0,x1,y1]=CUR.b,n1=BX.length;for(let i=CUR.n;i<n1;i++){const b=BX[i];if(b.hs||b.q||b.z>.01||b.h<5||b.w<4||b.d<4||b._lot)continue;b._lot=1;
  const dW=b.x-x0,dE=x1-(b.x+b.w),dN=b.y-y0,dS=y1-(b.y+b.d),m=Math.min(dW,dE,dN,dS),face=m===dW?"W":m===dE?"E":m===dN?"N":"S";
  const H=b.h*SCq,kind=z===3?"shop":z===1?"bar":z<=2?(H>60?"office":"shop"):z===5?"farm":(b.h>=12?"mansion":"house"),sk=(kind==="shop"||kind==="bar")?pick(SHOPK):null;
@@ -8200,8 +8203,8 @@ const SWW=3,CUR={b:null,n:0};const C=z<=2?52:56,RW=12;for(let cx0=Math.floor((FX
  const bx0=cx0+RW/2,by0=cy0+RW/2,bx1=cx0+C-RW/2,by1=cy0+C-RW/2;if(bx1>L-36&&bx0<L-6)continue;if(bx0<sea)continue;if(ov(NG,cx0,cy0,cx0+C,cy0+C))continue;
  /* 道（車道＋中央線）と、区画のまわりの歩道・縁石 */
  const nb=[cx0-RW/2,cy0-RW/2,cx0+C-RW/2,cy0+RW/2],wb=[cx0-RW/2,cy0-RW/2,cx0+RW/2,cy0+C-RW/2];
- if(!ov(NG,...nb)){gq(...nb,rc);for(let x=cx0+RW/2+2;x<cx0+C-RW/2-3;x+=6)gq(x,cy0-.15,x+3,cy0+.15,z===5?"#d7ccc8":"#e0e0e0");for(let i=0;i<4;i++)gq(cx0+RW/2+.6,cy0-RW/2+1+i*2.2,cx0+RW/2+3.6,cy0-RW/2+2.2+i*2.2,"#f5f5f5")}
- if(!ov(NG,...wb)){gq(...wb,rc);for(let y=cy0+RW/2+2;y<cy0+C-RW/2-3;y+=6)gq(cx0-.15,y,cx0+.15,y+3,z===5?"#d7ccc8":"#e0e0e0")}
+ if(!ov(NG,...nb)){gq(...nb,rc);CITY.roads.push([cy0,nb[0],nb[2],0]);for(let x=cx0+RW/2+2;x<cx0+C-RW/2-3;x+=6)gq(x,cy0-.15,x+3,cy0+.15,z===5?"#d7ccc8":"#e0e0e0");for(let i=0;i<4;i++)gq(cx0+RW/2+.6,cy0-RW/2+1+i*2.2,cx0+RW/2+3.6,cy0-RW/2+2.2+i*2.2,"#f5f5f5")}
+ if(!ov(NG,...wb)){gq(...wb,rc);CITY.roads.push([cx0,wb[1],wb[3],1]);for(let y=cy0+RW/2+2;y<cy0+C-RW/2-3;y+=6)gq(cx0-.15,y,cx0+.15,y+3,z===5?"#d7ccc8":"#e0e0e0")}
  gq(bx0,by0,bx1,by1,base);if(z!==5){const sw=z<=2?"#bdbdbd":"#cfc6b8";gq(bx0,by0,bx1,by0+SWW,sw);gq(bx0,by1-SWW,bx1,by1,sw);gq(bx0,by0,bx0+SWW,by1,sw);gq(bx1-SWW,by0,bx1,by1,sw);
   hb(bx0,by0,0,bx1-bx0,.5,.5,"#9e9e9e");hb(bx0,by1-.5,0,bx1-bx0,.5,.5,"#9e9e9e");hb(bx0,by0,0,.5,by1-by0,.5,"#9e9e9e");hb(bx1-.5,by0,0,.5,by1-by0,.5,"#9e9e9e")}
  if(ov(NB,cx0,cy0,cx0+C,cy0+C))continue;
@@ -8219,7 +8222,7 @@ if(z===5){const ry=B+130;gq(FX0,ry,L-36,ry+5,"#4fc3f7");gq(L-6,ry,FX1,ry+5,"#4fc
 /* 田舎は遠くに山並み */
 if(z===5){for(let a=0;a<14;a++){const t=a/14*Math.PI*2,r=240+rn()*20;mount((L+Rr)/2+Math.cos(t)*r,MY+Math.sin(t)*r,60+rn()*40)}}
 /* 海沿いは沖に船 */
-if(z===6){for(let i=0;i<5;i++){const x=FX0+30+rn()*(sea-FX0-60),y=FY0+40+rn()*(FY1-FY0-80);box(x,y,0,4,10,1.5,pick(["#ffffff","#ef5350","#42a5f5"]));box(x+1,y+3,1.5,2,4,2,"#eceff1")}}
+if(z===6){for(let i=0;i<5;i++){const x=FX0+30+rn()*(sea-FX0-60),y=FY0+40+rn()*(FY1-FY0-80);CITY.boats.push({x,y,c:pick(["#ffffff","#ef5350","#42a5f5"]),x0:FX0+20,x1:sea-20,y0:FY0+30,y1:FY1-30})}}
 try{lampGrid();landmark();if(z===6){for(let y=T-60;y<B+50;y+=16)parasol(L-56+((y/16|0)%2)*8,y+7);umi(L-61,MY+34);const by=L-140;for(let y=T-120;y<B+120;y+=40){hb(sea-60,y,0,8,30,3,"#9e9e9e");for(let i=0;i<5;i++)hb(sea-63+rn()*2,y+i*6,0,4,4,3,"#bdbdbd")}hb(sea-60,T-40,0,60,8,3,"#9e9e9e");for(let i=0;i<4;i++)boat(sea-90-rn()*60,T-120+rn()*240,pick(["#ffffff","#ef5350","#42a5f5","#fdd835"]))}}catch(e){try{console.error("far+",e)}catch(_){}}
 const SC=z<=2?1.6:2.2;for(const b of BX){if(b.hs||b.q==="z")continue;b.z*=SC;b.h*=SC}for(const g of GW){g.z*=SC;g.h*=SC}
 CITY.C=C;CITY.RW=RW;CITY.SW=SWW;CITY.area=z;FAR.city=CITY;
@@ -8649,6 +8652,25 @@ ${H(2,".owf2 .ofsec:not(:nth-child(2))")}${N}${H(2,".owf2 .ofsec:nth-child(2) .o
 ${H(3,".owf2 .ofsec:not(:nth-child(2))")}${N}${H(3,".owf2 .ofsec:nth-child(2) .ofrw:nth-child(-n+2)")}${N}
 ${H(4,".owf2 .ofsec:nth-child(2)")}${N}
 #ov .card.wz .owf2 .ofsec{border:none}`;document.head.appendChild(st)}catch(_){}
+/* 遠くの道に車を走らせる・海沿いの沖の船を動かす（GLのときだけ） */
+const FARV={k:"",cars:[]};
+function farCars(){const F=typeof FAR!=="undefined"&&FAR.city;if(!F||!F.roads)return[];const k=F.roads.length+"|"+F.area+"|"+(F.lots||[]).length+"|"+SCN.length;if(FARV.k===k)return FARV.cars;FARV.k=k;
+ const xs=FLT.map(t=>t[0]),ys=FLT.map(t=>t[1]),cx=(Math.min(...xs)+Math.max(...xs)+1)*3,cy=(Math.min(...ys)+Math.max(...ys)+1)*3;
+ /* 同じ線上でつながる区間をまとめて1本の道にする */
+ const G2={};for(const r of F.roads){const key=r[3]+":"+Math.round(r[0]*2);(G2[key]=G2[key]||[]).push(r)}const lines=[];
+ for(const key in G2){const L=G2[key].sort((a,b)=>a[1]-b[1]);let cur=null;for(const r of L){if(cur&&Math.abs(r[1]-cur[2])<1)cur[2]=r[2];else{cur=[r[1],r[2]];cur.v=r[3];cur.at=r[0];lines.push(cur)}}}
+ const C=["#eceff1","#212121","#c62828","#1565c0","#9e9e9e","#f9a825","#2e7d32","#6d4c41"],near=lines.filter(l=>{const m=(l[0]+l[1])/2,px=l.v?l.at:m,py=l.v?m:l.at;return Math.hypot(px-cx,py-cy)<230&&l[1]-l[0]>40});
+ const cars=[];let sd=(F.area+3)*977;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};const busy=[1,1,.9,.7,.6,.35,.55][F.area]||.7;
+ near.forEach(l=>{const n=Math.min(3,Math.floor((l[1]-l[0])/110*busy*(.6+rn())+rn()));for(let i=0;i<n;i++){const dir=rn()<.5?1:-1;cars.push({l,dir,sp:9+rn()*8,ph:rn()*(l[1]-l[0]),c:C[Math.floor(rn()*C.length)]})}});
+ const OG=new Set();for(const b of SCN){if(b.h<2.5)continue;for(let x=Math.floor(b.x/4);x<=Math.floor((b.x+b.w)/4);x++)for(let y=Math.floor(b.y/4);y<=Math.floor((b.y+b.d)/4);y++)OG.add(x+","+y)}FARV.og=OG;FARV.cx=cx;FARV.cy=cy;FARV.hw=Math.max(Math.max(...xs)-Math.min(...xs)+1,Math.max(...ys)-Math.min(...ys)+1)*3+70;return FARV.cars=cars}
+{const _dy=dyn;dyn=function(){const a=_dy.apply(this,arguments);try{if(G.glOff||(typeof GLR!=="undefined"&&GLR.fail)||G.farOff)return a;const F=typeof FAR!=="undefined"&&FAR.city;if(!F)return a;const t=performance.now()/1000,q=1.1;
+ for(const c of farCars()){const l=c.l,len=l[1]-l[0]-16;if(len<=0)continue;const s=l[0]+((t*c.sp*c.dir+c.ph)%len+len)%len,off=c.dir>0?2.2:-2.2-6;
+  const along=s,lat=l.at+off,X=l.v?lat:along,Y=l.v?along:lat,W=l.v?6:16,D=l.v?16:6;if(Math.abs(X+W/2-FARV.cx)<FARV.hw&&Math.abs(Y+D/2-FARV.cy)<FARV.hw)continue;if(FARV.og.has(Math.floor((X+W/2)/4)+","+Math.floor((Y+D/2)/4))||FARV.og.has(Math.floor(X/4)+","+Math.floor(Y/4))||FARV.og.has(Math.floor((X+W)/4)+","+Math.floor((Y+D)/4)))continue;
+  for(let u=0;u<W;u+=q)for(let w=0;w<D;w+=q){a.push([X+u,Y+w,.5,c.c,undefined,q]);const al=l.v?w:u;if(al>=4&&al<12)a.push([X+u,Y+w,.5+q,(al>=5&&al<11)?"#263238":c.c,undefined,q])}}
+ for(const b of F.boats||[]){const span=b.x1-b.x0;if(span<=0)continue;const x=b.x0+((b.x-b.x0+t*2.2)%span+span)%span,y=b.y+Math.sin(t*.3+b.x)*3,bob=Math.sin(t*1.6+b.y)*.25;
+  for(let u=0;u<10;u+=1)for(let w=0;w<4;w+=1)a.push([x+u,y+w,bob,b.c,undefined,1]);a.push([x+10,y+1,bob,b.c,undefined,1],[x+10,y+2,bob,b.c,undefined,1]);for(let u=2;u<6;u++)for(let w=1;w<3;w++)a.push([x+u,y+w,1+bob,"#eceff1",undefined,1]);
+  for(let u=1;u<7;u+=1.5)a.push([x-u,y+1.5+Math.sin(u)*.4,-.3,"#d8eef9",undefined,.8])}
+}catch(e){}return a}}
 </script></body></html>
 
 </body></html>
