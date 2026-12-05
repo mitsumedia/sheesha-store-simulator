@@ -101,7 +101,7 @@ function sgChk(quiet){try{if(!G.ow)return;sgSt();const S=G.sgS;if(!S.ar.includes
 {const _dd=dayDone;dayDone=function(en){try{if(en&&!en.closed&&G.ow){const S=sgSt();S.s+=en.sales||0;S.v+=en.visits||0}}catch(e){}const r=_dd.apply(this,arguments);try{sgChk()}catch(e){}return r}}
 setInterval(()=>{try{if(G&&G.ow)sgChk(!G.sgU)}catch(e){}},5000);
 /* 置き場所：店の正面の歩道。ローカル(横x・奥y・上z) → ゲーム座標 */
-function sgPos(){const xs=FLT.map(t=>t[0]),ys=FLT.map(t=>t[1]),L=Math.min(...xs)*6,T=Math.min(...ys)*6;return{Xf:L-5.5,Y0:T+2}}
+function sgPos(){const xs=FLT.map(t=>t[0]),ys=FLT.map(t=>t[1]),L=Math.min(...xs)*6,T=Math.min(...ys)*6;return{Xf:L-7.5,Y0:T+2}}
 function sgTr(o,v){return[o.Xf+(2-v[1]-(v[5]||.5)),o.Y0+v[0],v[2],v[3],undefined,v[5]||.5]}
 function standVox(a){try{if(!G.ow)return;const d=G.ow.sgd||"andon",o=sgPos();for(const v of stdVox(d,charBmp(sgCh(),24)))a.push(sgTr(o,v))}catch(e){}}
 {const _xm=extMod;extMod=function(a){const r=_xm.apply(this,arguments);try{if(R.ext&&!R.vis)standVox(a)}catch(e){}return r}}
@@ -155,4 +155,5 @@ document.addEventListener("input",()=>setTimeout(sgWz,0));new MutationObserver((
 try{const st=document.createElement("style");st.textContent=`#sgwz{display:none;margin:6px 0 4px;padding:14px;border-radius:14px;background:#f3effc}#ov .card.wz.sgst #sgwz{display:block}#ov .card.wz.sgst>*:not(#wzh):not(#sgwz):not(#wzn){display:none!important}#sgwz .r{display:flex;gap:12px;align-items:center}#sgwz input{width:72px!important;height:72px;font-size:40px!important;font-weight:900;text-align:center;border:3px solid #6a55c4!important;border-radius:14px;flex:none;padding:0!important}#sgwz span{font-size:12px;color:#6b6b80;line-height:1.5}`;document.head.appendChild(st)}catch(e){}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#start0"))setTimeout(()=>{try{if(G.ow&&SGC_TMP){G.ow.sgc=SGC_TMP;save()}}catch(_){}},50)},true);
 
-/* 店内モードでも、外に立て看板を出す */{const _wa=typeof wvAdd==="function"?wvAdd:null;wvAdd=function(a){if(_wa)_wa.apply(this,arguments);try{if(!R.ext&&!R.vis)standVox(a)}catch(e){}}}
+/* 店内モードでも、外に立て看板を出す */{const _wa=typeof wvAdd==="function"?wvAdd:null;wvAdd=function(a){if(_wa)_wa.apply(this,arguments);try{if(!R.ext&&!R.vis){window.SGFC=camVec().cx<=0;if(SGFC)standVox(a)}}catch(e){}}}/* 店の正面を内側から見ている時は、看板は壁の向こうなので描かない */
+{let SGT=0;const _dy2=dyn;dyn=function(){const r=_dy2.apply(this,arguments);try{if(!R.ext&&!R.vis&&G.ow&&window.SGFC!=null&&(camVec().cx<=0)!==SGFC&&performance.now()-SGT>300){SGT=performance.now();SGFC=!SGFC;setTimeout(()=>{try{build()}catch(e){}},0)}}catch(e){}return r}}
