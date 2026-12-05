@@ -150,7 +150,7 @@ function areaScn(z){const xs=SFLT().map(t=>t[0]),ys=SFLT().map(t=>t[1]),L=Math.m
   for(let y=Y0;y<Y1;y+=10)tree(L-31,y+2,"#2e7d32");for(let y=T;y<B;y+=8)gr(L-26,y,16,.3,"#ffffff");GRD.base="#7d8790"}
  else if(z===1){/* 繁華街：ネオンだらけ・アーチ看板・提灯 */SCN.filter(b=>(b.t===2&&b.x<L-34)||b.t===1).forEach(b=>{if(b.h<8)return;b.c=pick(["#3a3346","#43394f","#2f2b3a","#4a3b47"]);const N=()=>pick(["#ff4fa3","#40c4ff","#ffd54f","#69f0ae","#b388ff","#ff7043","#ff1744"]);
    if(b.t===2){for(let k=0;k<3;k++)bx(b.x+b.w,b.y+1+rn()*(b.d-4),3+k*7+rn()*3,.7,2.6,5+rn()*3,N(),2,0,1);bx(b.x+b.w,b.y+.5,2,.8,b.d-1,1.6,N(),2,0,1)}else{bx(b.x+1,b.y+b.d,3+rn()*5,2.4,.7,6,N(),1,0,1)}});
-  arch(T+2,"#b71c1c","#ff1744",1);arch(B-6,"#b71c1c","#ffd54f",1);for(let y=Y0;y<Y1;y+=7){bx(L-9.4,y,6,.2,.2,1,"#5d4037",2);bx(L-9.8,y-.3,4.8,1,1,1.4,y%14?"#ff5252":"#ffca28",2,0,1);bx(L-27.6,y,6,.2,.2,1,"#5d4037",2);bx(L-28,y-.3,4.8,1,1,1.4,y%14?"#ffca28":"#ff5252",2,0,1)}
+  arch(T+2,"#b71c1c","#ff1744",1);for(let y=Y0;y<Y1;y+=7){bx(L-9.4,y,6,.2,.2,1,"#5d4037",2);bx(L-9.8,y-.3,4.8,1,1,1.4,y%14?"#ff5252":"#ffca28",2,0,1);bx(L-27.6,y,6,.2,.2,1,"#5d4037",2);bx(L-28,y-.3,4.8,1,1,1.4,y%14?"#ffca28":"#ff5252",2,0,1)}
   road("#2b2730","#e040fb");GRD.base="#26222c"}
  else if(z===2){/* 駅前：店の裏に高架の線路（電車が走る）、道の向かいに駅前広場と駅舎 */clr();
   for(let i=SCN.length-1;i>=0;i--){const b=SCN[i];if(b.y+b.d>T-40&&b.y<T-1&&b.t!==2)SCN.splice(i,1)}
