@@ -2,7 +2,7 @@
    管理者モードの「🧪 GL描画（試作）」で切り替え。うまく動かない端末では自動で今までの描き方に戻る。
    人・吹き出し・煙・窓などは今までどおり。手前に人がいる所の描き直しも今までどおり */
 const GLR={cv:null,gl:null,v2:0,pr:null,loc:null,bufs:{},fail:0,ms:0};
-function glOn(){return !!G&&!G.glOff&&!GLR.fail&&!window.GL_OFF}
+function glOn(){return !!G&&!GLR.fail&&!window.GL_OFF}/* GL描画は常にON（管理モードの切り替えは廃止） */
 function glInit(){if(GLR.gl||GLR.fail)return GLR.gl;try{const c=document.createElement("canvas");/* iPhone（Safari）は stencil を頼まないと奥行きが16bitになり、遠くの面がチカチカする。stencil も頼んで24bitにする */const o={antialias:true,premultipliedAlpha:true,preserveDrawingBuffer:true,alpha:true,depth:true,stencil:true};
 let gl=c.getContext("webgl2",o),v2=1;if(!gl){gl=c.getContext("webgl",o)||c.getContext("experimental-webgl",o);v2=0;if(gl&&!gl.getExtension("OES_element_index_uint"))gl=null}
 if(!gl){GLR.fail=1;return null}try{GLR.db=gl.getParameter(gl.DEPTH_BITS)}catch(e){}
@@ -66,19 +66,7 @@ SCNC.items=items;SCNC.tiles=tiles;SCNC.gw=gw;SCNC.gh=gh;SCNC.n++;GLR.ms=performa
 const fo=FLC[R.pvF!=null?R.pvF:(G.fcl||0)]||FLC[0],fc=fo.c;drawScn(k);FLT.forEach(([tx,ty])=>{const x=tx*6,y=ty*6;if(fo.pt&&flTile(fo.pt,tx,ty,k))return;poly([P3(x,y,0,k),P3(x+6,y,0,k),P3(x+6,y+6,0,k),P3(x,y+6,0,k)],(tx+ty)%2?fc[0]:fc[1])});try{dirtDraw(k)}catch(e){}
 const WL=statList(k).filter(o=>o.v[4]&&(!R.ext||wallVis0(o.v[4],k))).map(o=>o.v),wk=R.stV+"|"+WL.length+"|"+(WL[0]?WL[0][4]:"")+"|"+(WL[WL.length-1]?WL[WL.length-1][4]:"")+"|"+R.ext+"|"+(k.cx>0)+(k.cy>0);
 if(GLR.wk!==wk){glUpload("wall",WL);GLR.wk=wk}glDraw("wall",k,cx);if(typeof wallImgs==="function")wallImgs(k)}catch(e){GLR.fail=1;try{console.error("GL",e)}catch(_){}return _bgd.apply(this,arguments)}}}
-/* 管理者モードの切り替えボタン */
-{const _ap2=admPanel;admPanel=function(){const r=_ap2.apply(this,arguments);const d=$("#adm");if(!d)return r;
-const put=()=>{if(d.querySelector("[data-adgl]"))return;const call=d.querySelector('[data-ad="call"]');if(!call)return;const b=document.createElement("button");b.dataset.adgl="1";const on=glOn();
-b.style.cssText="display:block;width:100%;margin:0 0 8px;padding:9px 10px;border-radius:10px;font-weight:700;font-size:14px;border:1.5px solid #2b6cb0;"+(on?"background:#e6f0ff;color:#1a365d":"background:#fff;color:#1a365d");
-b.textContent=(on?"✅ ":"")+"🧪 GL描画（試作）"+(GLR.fail?"：この端末では使えません":on?"：ON":"：OFF");call.after(b)};put();
-d.addEventListener("click",e=>{const b=e.target.closest("[data-adgl]");if(b){e.stopPropagation();if(GLR.fail){try{toast("この端末ではGL描画が使えません")}catch(_){}return}G.glOff=glOn()?1:0;save();SCNC.key="";BGK="";try{SCP.length=0;BGP.length=0}catch(_){}b.remove();put();return}setTimeout(put,0)},true);return r}}
-
-/* 管理者モード：回転の刻み・絵の描き直し制限をなくす（なめらかに回るか試す用） */
-{const _ap3=admPanel;admPanel=function(){const r=_ap3.apply(this,arguments);const d=$("#adm");if(!d)return r;
-const put=()=>{if(d.querySelector("[data-adrf]"))return;const call=d.querySelector('[data-ad="call"]');if(!call)return;const b=document.createElement("button");b.dataset.adrf="1";const on=!!G.rotFree;
-b.style.cssText="display:block;width:100%;margin:0 0 8px;padding:9px 10px;border-radius:10px;font-weight:700;font-size:14px;border:1.5px solid #6b46c1;"+(on?"background:#f1e9ff;color:#44337a":"background:#fff;color:#44337a");
-b.textContent=(on?"✅ ":"")+"🌀 回転の制限なし（刻み・描き直し制限をなくす）"+(on?"：ON":"：OFF");const gl=d.querySelector("[data-adgl]");(gl||call).after(b)};put();
-d.addEventListener("click",e=>{const b=e.target.closest("[data-adrf]");if(b){e.stopPropagation();G.rotFree=G.rotFree?0:1;save();b.remove();put();return}setTimeout(put,0)},true);return r}}
+/* （GL描画・回転の制限なしの切り替えボタンは廃止：どちらも常にON） */
 
 /* ===== GL描画②：人・シーシャ台も含めて、店内を毎コマGLで1枚に描く（奥行きはGPUが判定するので、人の手前の描き直しはいらない） ===== */
 const GLD={on:0,objs:[],bx:[],off:null,frame:0,cache:new Map()};

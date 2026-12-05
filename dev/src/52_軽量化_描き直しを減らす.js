@@ -57,7 +57,7 @@ if(R.lite&&!R.liteLo&&R.phase==="run"&&!(sh&&sh.classList.contains("open"))&&doc
 
 /* ===== 軽量化⑥：視点を回している間は、角度・ズームを少しずつ刻んで描く（刻みの中では絵や背景を使い回す）。止まったら正確な角度で描き直す ===== */
 const CAMQ={s:"",t:0};
-{const _dq=draw;draw=function(){const c=R.cam;if(!c||window.LOW_OFF||(G&&G.rotFree)||(typeof glOn==="function"&&glOn())){CAMQ.mv=false;return _dq.apply(this,arguments)}const n=performance.now(),sg=c.yaw+","+c.pit+","+c.zoom;if(sg!==CAMQ.s){CAMQ.s=sg;CAMQ.t=n}
+{const _dq=draw;draw=function(){const c=R.cam;if(!c||window.LOW_OFF||true||(typeof glOn==="function"&&glOn())){CAMQ.mv=false;return _dq.apply(this,arguments)}const n=performance.now(),sg=c.yaw+","+c.pit+","+c.zoom;if(sg!==CAMQ.s){CAMQ.s=sg;CAMQ.t=n}
 CAMQ.mv=n-CAMQ.t<250;if(!CAMQ.mv)return _dq.apply(this,arguments);const y=c.yaw,p=c.pit,z=c.zoom,st=.1;
 c.yaw=Math.round(y/st)*st;c.pit=Math.round(p/.06)*.06;if(z>0)c.zoom=Math.exp(Math.round(Math.log(z)/.06)*.06);
 try{return _dq.apply(this,arguments)}finally{c.yaw=y;c.pit=p;c.zoom=z}}}
