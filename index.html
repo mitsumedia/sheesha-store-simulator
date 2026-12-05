@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🗑 データをリセットする</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.303</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 1.0.304</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -3667,7 +3667,7 @@ sysM(`<b>🎁 あいことば</b><div class="m" style="font-size:12px;margin:6px
 let AP="";
 const aapi=o=>api({...o,apass:AP});
 function admUI(){sysM(`<b>🛠 管理ページ</b><input id="apin" type="password" ${INP} placeholder="管理パスワード" autocomplete="current-password"><button id="apok" class="on" style="width:100%">ログイン</button><div id="apm" style="font-size:12px;margin-top:4px"></div>`)}
-function admHome(st){sysM(`<b>🛠 管理ページ</b><div class="m" style="font-size:12px;margin:4px 0">登録 ${st.players}人・直近7日にセーブ ${st.week}人・描画の奥行き ${(typeof glInit==="function"&&glInit(),GLR.db||"?")}bit</div><div style="margin-top:10px;padding:8px;border-radius:8px;background:#f4effb"><b style="font-size:13px">🔄 ゲームの更新</b><div id="dplv" style="font-size:12px;margin:4px 0">確認中…</div><div style="display:flex;gap:6px"><button id="dplgo" class="on" style="flex:2">最新版に更新</button><button id="dplrb" style="flex:1">1つ前に戻す</button></div><div id="dplm" style="font-size:12px;margin-top:4px"></div></div>
+function admHome(st){sysM(`<b>🛠 管理ページ</b><div class="m" style="font-size:12px;margin:4px 0">登録 ${st.players}人・直近7日にセーブ ${st.week}人・描画の奥行き ${(typeof glInit==="function"&&glInit(),GLR.db||"?")}bit</div><div style="margin-top:10px;padding:8px;border-radius:8px;background:#f4effb"><b style="font-size:13px">🔄 ゲームの更新</b><div id="dplv" style="font-size:12px;margin:4px 0">確認中…</div><div style="display:flex;gap:6px"><button id="dplgo" class="on" style="flex:2">最新版に更新</button><button id="dplrb" style="flex:1">1つ前に戻す</button></div><button id="dplnow" style="width:100%;margin-top:6px">ゲームをすぐにバージョンアップする</button><div id="dplm" style="font-size:12px;margin-top:4px"></div></div>
 <div style="margin-top:10px;padding:8px;border-radius:8px;background:#fdecec"><b style="font-size:13px">⚠️ エラー記録</b><button id="errb" style="width:100%;margin-top:4px">最近のエラーを見る</button><div id="errl" style="font-size:11px;margin-top:6px;max-height:260px;overflow:auto"></div></div>
 <div style="margin-top:10px"><b style="font-size:13px">👤 ユーザーを探す</b><input id="aq" ${INP} placeholder="店名・店主名・コード"><button id="aqb" style="width:100%">検索</button><div id="aql" style="font-size:12px;margin-top:6px"></div></div>
 <div style="margin-top:14px;padding-top:10px;border-top:1px solid #eee"><b style="font-size:13px">🎁 あいことばを作る</b>
@@ -3687,7 +3687,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="1.0.303";
+const GVER="1.0.304";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -3898,9 +3898,14 @@ try{document.head.insertAdjacentHTML("beforeend","<style>.taxn,.taxn *{color:#3b
 
 /* #admin で開いたら管理ページのログインを出す */
 {const want=()=>/^#admin/i.test(location.hash)||/[?&]admin/i.test(location.search);let tries=0,seen=0,iv=0;
- const tick=()=>{if(!want()||document.getElementById("admh")||AP){clearInterval(iv);iv=0;return}const has=!!document.getElementById("apin");if(has){seen++;if(seen>8){clearInterval(iv);iv=0}return}if(++tries>25){clearInterval(iv);iv=0;return}try{admUI()}catch(e){}};
+ const tick=()=>{if(!want()||document.getElementById("admh")||AP){clearInterval(iv);iv=0;return}const has=!!document.getElementById("apin");if(!has&&seen>0){/* ×で閉じた：もう出さない */clearInterval(iv);iv=0;try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}return}if(has){seen++;if(seen>8){clearInterval(iv);iv=0}return}if(++tries>25){clearInterval(iv);iv=0;return}try{admUI()}catch(e){}};
  const go=()=>{if(!want())return;tries=0;seen=0;if(!iv)iv=setInterval(tick,400);tick()};
  if(document.readyState!=="loading")setTimeout(go,300);document.addEventListener("DOMContentLoaded",go);window.addEventListener("load",go);window.addEventListener("hashchange",go);window.addEventListener("pageshow",go)}
+
+/* 管理：この端末のゲームを、サーバーの最新版にすぐ入れかえる */
+document.addEventListener("click",async e=>{const b=e.target.closest("#dplnow");if(!b)return;e.stopImmediatePropagation();b.disabled=true;sysMsg("dplm","確認中…");
+ try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});const v=r.ok?(await r.text()).trim():"";if(v&&v===GVER){sysMsg("dplm","✅ もう最新版（Ver "+esc(GVER)+"）です。サーバーが古い時は先に「最新版に更新」を押してください");b.disabled=false;return}
+  sysMsg("dplm","Ver "+esc(v||"?")+" に入れかえます…");try{save()}catch(_){}setTimeout(()=>location.replace(location.pathname+"?v="+encodeURIComponent(v||Date.now())),400)}catch(er){sysMsg("dplm",esc(er.message),1);b.disabled=false}},true);
 /* ===== さんてぃ v2：ボサっとした黒髪・細メガネ・デニムジャケット＋赤T ===== */
 SPF.santy=({H,Q4,hr})=>{const RD="#c8282b",WT="#f4efe6",BT="#e8e8ea",LP="#262d40",SPK="#55607a";
  /* 赤いTシャツ（前を開けたジャケットの間） */

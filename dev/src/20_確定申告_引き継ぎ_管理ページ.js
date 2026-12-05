@@ -218,7 +218,7 @@ sysM(`<b>🎁 あいことば</b><div class="m" style="font-size:12px;margin:6px
 let AP="";
 const aapi=o=>api({...o,apass:AP});
 function admUI(){sysM(`<b>🛠 管理ページ</b><input id="apin" type="password" ${INP} placeholder="管理パスワード" autocomplete="current-password"><button id="apok" class="on" style="width:100%">ログイン</button><div id="apm" style="font-size:12px;margin-top:4px"></div>`)}
-function admHome(st){sysM(`<b>🛠 管理ページ</b><div class="m" style="font-size:12px;margin:4px 0">登録 ${st.players}人・直近7日にセーブ ${st.week}人・描画の奥行き ${(typeof glInit==="function"&&glInit(),GLR.db||"?")}bit</div><div style="margin-top:10px;padding:8px;border-radius:8px;background:#f4effb"><b style="font-size:13px">🔄 ゲームの更新</b><div id="dplv" style="font-size:12px;margin:4px 0">確認中…</div><div style="display:flex;gap:6px"><button id="dplgo" class="on" style="flex:2">最新版に更新</button><button id="dplrb" style="flex:1">1つ前に戻す</button></div><div id="dplm" style="font-size:12px;margin-top:4px"></div></div>
+function admHome(st){sysM(`<b>🛠 管理ページ</b><div class="m" style="font-size:12px;margin:4px 0">登録 ${st.players}人・直近7日にセーブ ${st.week}人・描画の奥行き ${(typeof glInit==="function"&&glInit(),GLR.db||"?")}bit</div><div style="margin-top:10px;padding:8px;border-radius:8px;background:#f4effb"><b style="font-size:13px">🔄 ゲームの更新</b><div id="dplv" style="font-size:12px;margin:4px 0">確認中…</div><div style="display:flex;gap:6px"><button id="dplgo" class="on" style="flex:2">最新版に更新</button><button id="dplrb" style="flex:1">1つ前に戻す</button></div><button id="dplnow" style="width:100%;margin-top:6px">ゲームをすぐにバージョンアップする</button><div id="dplm" style="font-size:12px;margin-top:4px"></div></div>
 <div style="margin-top:10px;padding:8px;border-radius:8px;background:#fdecec"><b style="font-size:13px">⚠️ エラー記録</b><button id="errb" style="width:100%;margin-top:4px">最近のエラーを見る</button><div id="errl" style="font-size:11px;margin-top:6px;max-height:260px;overflow:auto"></div></div>
 <div style="margin-top:10px"><b style="font-size:13px">👤 ユーザーを探す</b><input id="aq" ${INP} placeholder="店名・店主名・コード"><button id="aqb" style="width:100%">検索</button><div id="aql" style="font-size:12px;margin-top:6px"></div></div>
 <div style="margin-top:14px;padding-top:10px;border-top:1px solid #eee"><b style="font-size:13px">🎁 あいことばを作る</b>
@@ -449,6 +449,11 @@ try{document.head.insertAdjacentHTML("beforeend","<style>.taxn,.taxn *{color:#3b
 
 /* #admin で開いたら管理ページのログインを出す */
 {const want=()=>/^#admin/i.test(location.hash)||/[?&]admin/i.test(location.search);let tries=0,seen=0,iv=0;
- const tick=()=>{if(!want()||document.getElementById("admh")||AP){clearInterval(iv);iv=0;return}const has=!!document.getElementById("apin");if(has){seen++;if(seen>8){clearInterval(iv);iv=0}return}if(++tries>25){clearInterval(iv);iv=0;return}try{admUI()}catch(e){}};
+ const tick=()=>{if(!want()||document.getElementById("admh")||AP){clearInterval(iv);iv=0;return}const has=!!document.getElementById("apin");if(!has&&seen>0){/* ×で閉じた：もう出さない */clearInterval(iv);iv=0;try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}return}if(has){seen++;if(seen>8){clearInterval(iv);iv=0}return}if(++tries>25){clearInterval(iv);iv=0;return}try{admUI()}catch(e){}};
  const go=()=>{if(!want())return;tries=0;seen=0;if(!iv)iv=setInterval(tick,400);tick()};
  if(document.readyState!=="loading")setTimeout(go,300);document.addEventListener("DOMContentLoaded",go);window.addEventListener("load",go);window.addEventListener("hashchange",go);window.addEventListener("pageshow",go)}
+
+/* 管理：この端末のゲームを、サーバーの最新版にすぐ入れかえる */
+document.addEventListener("click",async e=>{const b=e.target.closest("#dplnow");if(!b)return;e.stopImmediatePropagation();b.disabled=true;sysMsg("dplm","確認中…");
+ try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});const v=r.ok?(await r.text()).trim():"";if(v&&v===GVER){sysMsg("dplm","✅ もう最新版（Ver "+esc(GVER)+"）です。サーバーが古い時は先に「最新版に更新」を押してください");b.disabled=false;return}
+  sysMsg("dplm","Ver "+esc(v||"?")+" に入れかえます…");try{save()}catch(_){}setTimeout(()=>location.replace(location.pathname+"?v="+encodeURIComponent(v||Date.now())),400)}catch(er){sysMsg("dplm",esc(er.message),1);b.disabled=false}},true);
