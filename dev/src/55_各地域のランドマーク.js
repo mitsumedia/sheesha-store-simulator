@@ -74,9 +74,18 @@ else if(z===6){/* 海沿い：お店の奥まで入り江を引き込み、灯�
  /* 店の前の道路（車道・白線・歩道）を、海の上の道に沿って奥までのばす */{const RD=GRD.filter(g=>g.d>=100&&g.d<400&&g.w<=30&&g.x>L-45&&g.x<L).map(g=>Object.assign({},g,{y:EY0,d:EY1-EY0}));GRD.splice(1+SEA.length+3,0,...RD)}
  for(let x=EX0+3;x<EX1;x+=8)for(let y=EY0+((x*7)%11);y<EY1;y+=13+((x*5)%7)){if(x>SX0-8&&x<SX1+8&&y>SY0-8&&y<SY1+8)continue;if(x<L+3)continue;const nr=x<SX1+30&&y>SY0-30&&y<SY1+30;GRD.push({x,y,w:1,d:nr?4.5:3.2,c:nr?"#bff0f5":"#7fc4ec"})}
  LMX.sea=[SX0,SY0,SX1,SY1];clear(L-62,y0,xe,y1);for(let i=SCN.length-1;i>=0;i--){const b=SCN[i];if(!b.keep&&b.x<L-27&&b.x>L-62&&b.y<y1+2&&b.y+b.d>y0-2)SCN.splice(i,1)}
- gr(L-63,y0,36,y1-y0,"#2fb3d6");gr(L+1,y0,xe-L-1,y1-y0,"#2fb3d6");for(let x=L-60;x<xe;x+=6)if(x<L-28||x>L+2)gr(x,y0+2+((x/6|0)%3)*7,2.5,.5,"#56aee0");
- gr(L-27,y0,28,y1-y0,"#9e9e9e");for(const yy of[y0,y1-.6])bx(L-27,yy,0,28,.6,1.6,"#eceff1");
- for(const yy of[y0-1,y1])gr(L-63,yy,xe-L+63,1,"#bdbdbd");
+ /* 入り江をまたぐ橋（道路はそのまま橋の上を通す） */{const RDs=GRD.filter(g=>g.d>=100&&g.w<=30&&g.x>L-45&&g.x<L),bx0=Math.min(...RDs.map(g=>g.x)),bx1=L+2;
+ gr(L-63,y0,bx0-(L-63),y1-y0,"#2fb3d6");gr(bx1,y0,xe-bx1,y1-y0,"#2fb3d6");for(let x=L-60;x<xe;x+=6)if(x<bx0-2||x>bx1+1)gr(x,y0+2+((x/6|0)%3)*7,2.5,.5,"#56aee0");
+ for(const g of RDs)gr(g.x,y0,g.w,y1-y0,g.c);
+ for(const[px,sg]of[[bx0-1.2,-1],[bx1+.2,1]]){bx(px,y0-1,0,1,y1-y0+2,.7,"#8d99a6");bx(px,y0-1,.7,1,y1-y0+2,.5,"#cfd8dc");
+  for(let y=y0-1;y<=y1+.5;y+=3.5)bx(px+.2,y,1.2,.6,.6,1.8,"#eceff1");bx(px+.35,y0-1,2.6,.3,y1-y0+2,.3,"#eceff1");bx(px+.35,y0-1,1.9,.3,y1-y0+2,.2,"#eceff1");
+  for(const yy of[y0+5,y1-7])bx(px+sg*1.6-(sg<0?.6:0),yy,0,2.2,2,.6,"#78909c");
+  for(const yy of[y0-2.2,y1+.2])bx(px-.2,yy,0,1.4,2,3.4,"#b0bec5")}
+ const BN0=SCN.length;/* 両側に赤いアーチ（つり橋風）と、つり下げのワイヤー */for(const px of[bx0-1.1,bx1+.3]){const ya=y0-2,yb=y1+2,H=9;for(let t=0;t<=1.0001;t+=.012){const y=ya+(yb-ya)*t,zz=1.2+H*Math.sin(Math.PI*t);bx(px-.1,y-.5,zz,1.1,1,1.1,"#e53935")}for(let y=ya+3;y<yb-2;y+=2.5){const t=(y-ya)/(yb-ya),zz=1.2+H*Math.sin(Math.PI*t);bx(px+.3,y,2.5,.2,.2,Math.max(.1,zz-2.5),"#eceff1")}}
+ for(const yy of[y0-1,y1])gr(L-63,yy,bx0-(L-63)-1.5,1,"#bdbdbd"),gr(bx1+1.5,yy,xe-bx1-1.5,1,"#bdbdbd");
+ for(const yy of[y0-2,y1+.2])for(const px of[bx0-1.4,bx1+.4]){bx(px,yy,3.4,.4,.4,7,"#607d8b");bx(px-.3,yy-.3,10.4,1,1,.6,"#fff3c4")}
+ /* 橋は店の手前を切り取る処理（カットアウェイ）で消さない */for(let i=BN0;i<SCN.length;i++){const b=SCN[i];b.kx=b.x+b.w/2;b.ky=(y0+y1)/2}}
+
  const lx=L+9,ly=CY-6,lh=40*f01(0,.85);bx(lx-5,ly-5,0,10,10,2,"#78909c");bx(lx-4,ly-4,2,8,8,1.2,"#90a4ae");
  for(let h=0;h<lh;h+=5)bx(lx-2.2+h*.012,ly-2.2+h*.012,3.2+h,4.4-h*.024,4.4-h*.024,Math.min(5,lh-h),!done?"#bdbdbd":((h/5|0)%2?"#e53935":"#fafafa"));
  if(!done&&lh>2){for(const[a,b2]of[[-3.2,-3.2],[2.6,-3.2],[-3.2,2.6],[2.6,2.6]])bx(lx+a,ly+b2,3.2,.5,.5,lh+3,"#ffb300");crane(lx,ly+4,3.2+lh,10)}
