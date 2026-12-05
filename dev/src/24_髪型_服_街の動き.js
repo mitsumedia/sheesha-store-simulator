@@ -342,7 +342,7 @@ function mbSpd(){return R.phase==="run"?(R.speed||0):0}
 function wkGhosts(){if(!mbOn())return;const v0=12;for(const e of R.sched){const dtm=e.at-R.t;if(dtm>WK_D/(v0/6)+2)break;if(e._g||!e.m||!e.m.length)continue;e._g=1;const side=Math.random()<.5?1:-1;
   e.m.forEach((c,i)=>{if(e.m.length===1&&typeof VEH!=="undefined"&&VEH[c.i])return;const v=wkV(),d=Math.min(WK_D,Math.max(0,dtm)*(v/6))+i*4;MB.L.push({T:MBG,gh:{e,c},c,s:side,x:WK_X-(i%2)*1.6,y:15-side*d,a:Math.random()*9,t:0,sp:v,tag:1,seen:1})})}}
 /* 店を出たお客さんは、そのまま通行人として歩いて帰る */
-{const _mv=move;move=function(p,dt){try{if(p.st==="out"&&!p.path.length&&p.x<-3&&!p.vis&&(!p.mob||p.c.mobC)&&p.c&&mbOn()&&!(typeof vehRider==="function"&&vehRider(p))){const side=Math.random()<.5?1:-1;MB.L.push({T:MBG,c:p.c,s:side,x:WK_X,y:p.y,a:Math.random()*9,t:0,sp:wkV(),tag:1,seen:1,ex:1});p.gone=1;return}}catch(e){}return _mv.apply(this,arguments)}}
+{const _mv=move;move=function(p,dt){try{if(p.st==="out"&&!p.uk&&!p.path.length&&p.x<-3&&!p.vis&&(!p.mob||p.c.mobC)&&p.c&&mbOn()&&!(typeof vehRider==="function"&&vehRider(p))){const side=Math.random()<.5?1:-1;MB.L.push({T:MBG,c:p.c,s:side,x:WK_X,y:p.y,a:Math.random()*9,t:0,sp:wkV(),tag:1,seen:1,ex:1});p.gone=1;return}}catch(e){}return _mv.apply(this,arguments)}}
 /* ===== 通行人のお知らせ：店の前を通りすぎた後に、ボタンの上の帯で出す ===== */
 const MBQ=[];let mbBusy=0;
 function mbBand(t){MBQ.push(t);if(MBQ.length>4)MBQ.shift();if(!mbBusy)mbBandNext()}
