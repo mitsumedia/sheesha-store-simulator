@@ -1,6 +1,6 @@
 /* メンテナンス中の画面（配信開始 2026/12/6 0:00 JST まで）。管理ページ（#admin）からは入れる */
 const MT_END=Date.parse("2026-12-06T00:00:00+09:00");
-function mtBypass(){try{if(/^#admin/i.test(location.hash)||/[?&]admin/i.test(location.search)){sessionStorage.setItem("mtok","1");return true}return sessionStorage.getItem("mtok")==="1"}catch(e){return false}}
+function mtBypass(){if(/admin/i.test(location.hash)||/[?&]admin/i.test(location.search)){try{sessionStorage.setItem("mtok","1")}catch(e){}try{localStorage.setItem("shisha_mtok",String(Date.now()))}catch(e){}return true}try{if(sessionStorage.getItem("mtok")==="1")return true}catch(e){}try{const t=+localStorage.getItem("shisha_mtok")||0;if(Date.now()-t<6*3600e3)return true}catch(e){}return false}
 function mtShow(){if(Date.now()>=MT_END||mtBypass()||document.getElementById("mtw"))return;
  const w=document.createElement("div");w.id="mtw";
  w.innerHTML=`<div class="mc"><div class="mlogo">シーシャ屋さん<br><b>経営してみた。</b></div>
@@ -30,3 +30,5 @@ try{const st=document.createElement("style");st.textContent=`#mtw{position:fixed
 #mtw #mtgo{width:100%;margin-top:8px;padding:11px 0;border:none;border-radius:10px;background:#d32f4f;color:#fff;font-weight:900;font-size:14px}#mtw #mtgo:disabled{background:#5a5470;color:#aaa}#mtw #mtmsg{margin-top:6px;color:#ffb3c7;font-weight:700}`;document.head.appendChild(st)}catch(e){}
 if(document.body)mtShow();else document.addEventListener("DOMContentLoaded",mtShow);
 window.addEventListener("hashchange",()=>{if(mtBypass()){const w=document.getElementById("mtw");if(w)w.remove()}});
+
+/* 管理ページの画面が出ている時は、メンテナンス画面をどける */setInterval(()=>{try{const w=document.getElementById("mtw");if(w&&(mtBypass()||[...document.querySelectorAll("input")].some(i=>/管理パスワード/.test(i.placeholder||"")&&i.offsetParent)))w.remove()}catch(e){}},500);
