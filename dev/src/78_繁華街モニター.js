@@ -5,8 +5,8 @@ const HKM={on:0};
  let best=null,bd=1e9;for(const b of SCN){if(b.t!==2||b.h<28||b.d<12)continue;const fx=b.x+b.w;if(fx<L-48||fx>L-38)continue;const d=Math.abs((b.y+b.d/2)-(T+36));if(d<bd){bd=d;best=b}}
  if(!best){HKM.err="nob";return r}const b=best,FX=b.x+b.w,MW=Math.min(13,b.d-1),MH=Math.min(22,b.h-16),Y0=b.y+(b.d-MW)/2,Z0=14;
  /* その面のネオン看板はどける */for(let i=SCN.length-1;i>=0;i--){const q=SCN[i];if(q!==b&&q.x>=FX-.1&&q.x<=FX+1.2&&q.y+q.d>b.y&&q.y<b.y+b.d&&q.z>=1)SCN.splice(i,1)}
- SCN.push({x:FX,y:Y0-.6,z:Z0-.6,w:.6,d:MW+1.2,h:MH+1.2,c:"#18161d",t:2,keep:1,hs:1},{x:FX+.6,y:Y0-.6,z:Z0-1.4,w:.4,d:MW+1.2,h:.8,c:"#2a2730",t:2,keep:1,hs:1});
- Object.assign(HKM,{on:1,x:FX+.6,y:Y0,z:Z0,w:MW,h:MH})}catch(e){HKM.err=String(e)}return r}}
+ const kx=b.x+b.w/2,ky=b.y+b.d/2;SCN.push({x:FX,y:Y0-.6,z:Z0-.6,w:.6,d:MW+1.2,h:MH+1.2,c:"#18161d",t:2,keep:1,hs:1,kx,ky},{x:FX+.6,y:Y0-.6,z:Z0-1.4,w:.4,d:MW+1.2,h:.8,c:"#2a2730",t:2,keep:1,hs:1,kx,ky});
+ Object.assign(HKM,{on:1,x:FX+.6,y:Y0,z:Z0,w:MW,h:MH,kx,ky})}catch(e){HKM.err=String(e)}return r}}
 const HKMC={k:"",v:null,face:{}};
 /* 1画面に1行4文字まで。はみ出す文は数画面に分けて出す */
 function hkPages(){const ch4=t=>{const a=[...t],o=[];for(let i=0;i<a.length;i+=4)o.push(a.slice(i,i+4).join(""));return o};
@@ -33,6 +33,6 @@ function hkSlide(n){const S=.25,cw=Math.round(HKM.w/S),ch=Math.round(HKM.h/S),c=
  const d=g.getImageData(0,0,cw,ch).data,out=[],hx=(r,gg,bb)=>"#"+((1<<24)|(r<<16)|(gg<<8)|bb).toString(16).slice(1);
  for(let j=0;j<ch;j++)for(let i=0;i<cw;i++){const p=(j*cw+i)*4;const B=v=>Math.min(255,Math.round(v*1.45)),r=B(d[p]),gg=B(d[p+1]),bb=B(d[p+2]);out.push([HKM.x,HKM.y+(cw-1-i)*S,HKM.z+(ch-1-j)*S,hx(r,gg,bb),undefined,S])}
  return out}
-const HKMF=a=>{try{if(!HKM.on||typeof areaZ!=="function"||areaZ()!==1||R.vis)return a;const n=Math.floor(performance.now()/3000)%hkPages().length,k=n+"|"+(G.ow&&G.ow.shop)+"|"+(typeof sgCh==="function"?sgCh():"")+"|"+Math.floor(Date.now()/15000)+"|"+G.wd+"/"+G.day+"|"+HKM.x+","+HKM.y;
+const HKMF=a=>{try{if(!HKM.on||typeof areaZ!=="function"||areaZ()!==1||R.vis)return a;try{const K=camVec();if(K.cx<=0||(typeof cutHid==="function"&&cutHid(HKM.kx,HKM.ky,K)))return a}catch(_){}const n=Math.floor(performance.now()/3000)%hkPages().length,k=n+"|"+(G.ow&&G.ow.shop)+"|"+(typeof sgCh==="function"?sgCh():"")+"|"+Math.floor(Date.now()/15000)+"|"+G.wd+"/"+G.day+"|"+HKM.x+","+HKM.y;
  if(HKMC.k!==k||!HKMC.v){HKMC.v=hkSlide(n);HKMC.k=k}for(const v of HKMC.v)a.push(v)}catch(e){}return a};
 FARD.push(HKMF);{const _dy=dyn;dyn=function(){const a=_dy.apply(this,arguments);if(!farGLok())HKMF(a);return a}}
