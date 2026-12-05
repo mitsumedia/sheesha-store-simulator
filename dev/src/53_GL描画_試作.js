@@ -181,15 +181,15 @@ let sd=91+z*577+vv*33;const rn=()=>{sd=(sd*16807)%2147483647;return sd/214748364
 const BX=[],NE=[],GW=[],box=(x,y,z2,w,d,h,c,o)=>{const b=Object.assign({x,y,z:z2,w,d,h,c},o||{});BX.push(b);return b};
 /* 近くの景色（建物・地面の模様）と重なる区画には何も足さない */
 const FX0=L-300,FX1=Rr+260,FY0=T-280,FY1=B+280,NB=[],NG=[[L-38,T-8,Rr+8,B+8]];for(const b of SCN){if(b.w>200||b.d>200)continue;NB.push([b.x,b.y,b.x+b.w,b.y+b.d])}
-for(const g of GRD){if(g.w>200&&g.d>200)continue;if(g.d>=100&&g.w<=30&&g.x>L-40&&g.x<L)continue;NG.push([g.x,g.y,g.x+g.w,g.y+g.d])}
+for(const g of GRD){if(g.w>200&&g.d>200)continue;if(g.d>=100&&g.w<=30&&g.x>(z===6?L-63:L-45)&&g.x<L)continue;NG.push([g.x,g.y,g.x+g.w,g.y+g.d])}
 const ov=(R0,x0,y0,x1,y1)=>R0.some(r=>x1>r[0]-1&&x0<r[2]+1&&y1>r[1]-1&&y0<r[3]+1);
 const base=z===6?"#c9c2a0":(GRD.base||"#8d8d8d"),city=z<=2,rc=z===1?"#2b2730":city?"#3e4046":z===5?"#8d8d86":"#7e7e7a";
 const GQ=[],gq=(x0,y0,x1,y1,c)=>{if(x1>x0&&y1>y0)GQ.push({x:x0,y:y0,z:0,w:x1-x0,d:y1-y0,h:0,c,q:"z"})};
 /* 遠くの外側は空の色に溶ける地面 */
 const OB=2000;gq(FX0-OB,FY0-OB,FX1+OB,FY0,base);gq(FX0-OB,FY1,FX1+OB,FY1+OB,base);gq(FX0-OB,FY0,FX0,FY1,z===6?"#2f8fcf":base);gq(FX1,FY0,FX1+OB,FY1,base);
 /* 店の前の道を遠くまでのばす */
-let ny0=T-70,ny1=B+60;for(const g of GRD){if(g.d>=100&&g.w<=30&&g.x>L-40&&g.x<L){ny0=Math.min(ny0,g.y);ny1=Math.max(ny1,g.y+g.d)}}
-for(const g of GRD){if(g.d>=100&&g.w<=30&&g.x>L-40&&g.x<L){gq(g.x,FY0,g.x+g.w,ny0,g.c);gq(g.x,ny1,g.x+g.w,FY1,g.c)}}
+let ny0=T-70,ny1=B+60;for(const g of GRD){if(g.d>=100&&g.w<=30&&g.x>(z===6?L-63:L-45)&&g.x<L){ny0=Math.min(ny0,g.y);ny1=Math.max(ny1,g.y+g.d)}}
+for(const g of GRD){if(g.d>=100&&g.w<=30&&g.x>(z===6?L-63:L-45)&&g.x<L){gq(g.x,FY0,g.x+g.w,ny0,g.c);gq(g.x,ny1,g.x+g.w,FY1,g.c)}}
 const sea=z===6?L-62:-1e9;if(z===6){const sx=Math.min(sea,FX1);gq(FX0,FY0,sx,FY1,"#0d4f8f");gq(sx-160,FY0,sx,FY1,"#1565b4");gq(sx-80,FY0,sx,FY1,"#1e88d0");gq(sx-30,FY0,sx,FY1,"#2fb3d6");gq(sx-10,FY0,sx,FY1,"#5fd3d8");gq(sx-2.5,FY0,sx,FY1,"#f2fbff");
  for(let x=FX0+4;x<sx-12;x+=9)for(let y=FY0+((x*7)%13);y<FY1;y+=17+((x*3)%9)){if(y>ny0&&y<ny1&&x>sx-60)continue;const w=x>sx-90?5:3.5;gq(x,y,x+1,y+w,x>sx-40?"#bff0f5":"#7fc4ec")}}
 /* 建物の作り方 */
