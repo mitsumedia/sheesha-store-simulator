@@ -8,21 +8,31 @@ const HKM={on:0};
  SCN.push({x:FX,y:Y0-.6,z:Z0-.6,w:.6,d:MW+1.2,h:MH+1.2,c:"#18161d",t:2,keep:1,hs:1},{x:FX+.6,y:Y0-.6,z:Z0-1.4,w:.4,d:MW+1.2,h:.8,c:"#2a2730",t:2,keep:1,hs:1});
  Object.assign(HKM,{on:1,x:FX+.6,y:Y0,z:Z0,w:MW,h:MH})}catch(e){HKM.err=String(e)}return r}}
 const HKMC={k:"",v:null,face:{}};
+/* 1画面に1行4文字まで。はみ出す文は数画面に分けて出す */
+function hkPages(){const ch4=t=>{const a=[...t],o=[];for(let i=0;i<a.length;i+=4)o.push(a.slice(i,i+4).join(""));return o};
+ const nm=String((G.ow&&G.ow.shop)||"シーシャ屋"),nl=ch4(nm),P=[],BGs="g:#3a1660:#8a1f63";
+ for(let i=0;i<nl.length;i+=2)P.push({bg:BGs,L:nl.slice(i,i+2).map(t=>[t,"#ffd66b"])});
+ P.push({bg:BGs,L:[["営業中","#ff6fb5"]],big:(typeof sgCh==="function"?sgCh():"煙")});
+ P.push({face:1});
+ P.push({bg:"#0e0d14",L:[["シーシャ","#fff"],["屋さん","#fff"]]},{bg:"#0e0d14",L:[["経営して","#ffd36b"],["みた。","#ffd36b"]]});
+ const k2=G.wd<6&&G.wx?G.wx[G.wd+1]:null,w=k2&&WXI[k2];P.push({bg:"g:#1e5fae:#6fb7ff",L:[["明日の","#fff"],["天気","#fff"]]},{bg:"g:#1e5fae:#6fb7ff",emo:w?w[0]:"❓",L:[[w?w[1]:"来週",  "#fff"]]});
+ P.push({bg:"#ff4fa3",L:[["稼ぐ","#fff"],["なら！","#fff"]]},{bg:"#111",L:[["ココア","#ffe14d"]]},{bg:"#111",L:[["高収入","#ffe14d"],["！","#ffe14d"]]});
+ P.push({bg:"#111",gold:1,L:[["史上","#fff"],["最強の","#fff"]]},{bg:"#111",gold:1,L:[["シーシャ","#fff"],["屋","#fff"]]},{bg:"#111",gold:1,L:[["虎虎","#ffcf40"],["水煙店","#ffcf40"]]});
+ P.push({bg:"#f5f5f0",blue:1,L:[["広告","#1565c0"],["募集","#1565c0"]]});return P}
 function hkSlide(n){const S=.25,cw=Math.round(HKM.w/S),ch=Math.round(HKM.h/S),c=document.createElement("canvas");c.width=cw;c.height=ch;const g=c.getContext("2d"),F='"Hiragino Kaku Gothic StdN","Hiragino Sans","Noto Sans CJK JP","Noto Sans JP",sans-serif';
- const fit=(t,y,px,col)=>{let p=px;g.font=`900 ${p}px ${F}`;while(p>6&&g.measureText(t).width>cw-2){p--;g.font=`900 ${p}px ${F}`}g.fillStyle=col;g.textAlign="center";g.textBaseline="middle";g.fillText(t,cw/2,y)};
- if(n===0){const gr=g.createLinearGradient(0,0,0,ch);gr.addColorStop(0,"#3a1660");gr.addColorStop(1,"#8a1f63");g.fillStyle=gr;g.fillRect(0,0,cw,ch);const nm=String((G.ow&&G.ow.shop)||"シーシャ屋");fit(nm,ch*.2,14,"#ffd66b");fit("営業中",ch*.4,11,"#ff6fb5");g.font=`900 ${Math.round(cw*.75)}px ${F}`;g.fillStyle="#fff";g.textAlign="center";g.textBaseline="middle";g.fillText((typeof sgCh==="function"?sgCh():"煙"),cw/2,ch*.72)}
- else if(n===1){g.fillStyle="#1f6e5a";g.fillRect(0,0,cw,ch);const L=(G.cs||[]).filter(c2=>c2.met&&FACEC[c2.i]);const cu=L.length?L[Math.floor(Date.now()/15000)%L.length]:null;const im=cu?HKMC.face[cu.i]:null;
-  if(cu&&!im){const m=new Image();m.onload=()=>{HKMC.face[cu.i]=m;HKMC.k=""};m.src=FACEC[cu.i];HKMC.face[cu.i]=0}
-  if(im){g.imageSmoothingEnabled=false;const s=cw-6;g.drawImage(im,3,ch*.12,s,s)}fit("本日の",ch*.74,10,"#fff");fit("お客さま",ch*.87,10,"#fff")}
- else if(n===2){g.fillStyle="#0e0d14";g.fillRect(0,0,cw,ch);fit("シーシャ屋さん",ch*.42,9,"#fff");fit("経営してみた。",ch*.56,9,"#ffd36b")}
- else if(n===3){const gr=g.createLinearGradient(0,0,0,ch);gr.addColorStop(0,"#1e5fae");gr.addColorStop(1,"#6fb7ff");g.fillStyle=gr;g.fillRect(0,0,cw,ch);fit("明日の天気",ch*.14,10,"#fff");
-  const k2=G.wd<6&&G.wx?G.wx[G.wd+1]:null,w=k2&&WXI[k2];g.font=`${Math.round(cw*.8)}px "Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif`;g.textAlign="center";g.textBaseline="middle";g.fillStyle="#fff";g.fillText(w?w[0]:"❓",cw/2,ch*.5);fit(w?w[1]:"来週のおたのしみ",ch*.86,10,"#fff")}
- else if(n===4){g.fillStyle="#ff4fa3";g.fillRect(0,0,cw,ch);g.fillStyle="#111";g.fillRect(0,ch*.38,cw,ch*.3);fit("稼ぐなら！",ch*.2,11,"#fff");fit("ココア",ch*.47,14,"#ffe14d");fit("高収入！",ch*.6,13,"#ffe14d");fit("♪ココア♪",ch*.84,9,"#fff")}
- else if(n===5){g.fillStyle="#111";g.fillRect(0,0,cw,ch);g.strokeStyle="#d4a72c";g.lineWidth=2;g.strokeRect(2,2,cw-4,ch-4);fit("史上最強の",ch*.18,10,"#fff");fit("シーシャ屋",ch*.3,10,"#fff");g.font=`900 ${Math.round(cw*.42)}px ${F}`;g.fillStyle="#ffcf40";g.textAlign="center";g.textBaseline="middle";g.fillText("虎虎",cw/2,ch*.52);g.fillText("水煙店",cw/2,ch*.74)}
- else{g.fillStyle="#f5f5f0";g.fillRect(0,0,cw,ch);g.fillStyle="#1565c0";g.fillRect(0,0,cw,ch*.12);g.fillRect(0,ch*.88,cw,ch*.12);fit("広告",ch*.38,18,"#1565c0");fit("募集",ch*.6,18,"#1565c0");fit("お問い合わせは店長まで",ch*.78,7,"#555")}
+ const PG=hkPages(),p=PG[n%PG.length];
+ if(p.face){g.fillStyle="#1f6e5a";g.fillRect(0,0,cw,ch);const L=(G.cs||[]).filter(c2=>c2.met&&FACEC[c2.i]);const cu=L.length?L[Math.floor(Date.now()/15000)%L.length]:null;const im=cu?HKMC.face[cu.i]:null;
+  if(cu&&!im&&HKMC.face[cu.i]!==0){const m=new Image();m.onload=()=>{HKMC.face[cu.i]=m;HKMC.k=""};m.src=FACEC[cu.i];HKMC.face[cu.i]=0}
+  if(im){g.imageSmoothingEnabled=false;const s2=cw-6;g.drawImage(im,3,ch*.1,s2,s2)}p.L=[["本日の","#fff"],["お客さま","#fff"]];p.top=im?.72:.38}
+ else{const b=p.bg;if(b.startsWith("g:")){const[,a,z]=b.split(":"),gr=g.createLinearGradient(0,0,0,ch);gr.addColorStop(0,a);gr.addColorStop(1,z);g.fillStyle=gr}else g.fillStyle=b;g.fillRect(0,0,cw,ch);
+  if(p.gold){g.strokeStyle="#d4a72c";g.lineWidth=2;g.strokeRect(2,2,cw-4,ch-4)}if(p.blue){g.fillStyle="#1565c0";g.fillRect(0,0,cw,ch*.1);g.fillRect(0,ch*.9,cw,ch*.1)}}
+ const mx=Math.max(...p.L.map(l=>[...l[0]].length)),fs=Math.min(16,Math.floor((cw-4)/Math.max(2.6,mx))),lh=fs*1.25,hasX=p.big||p.emo,y0=p.top!=null?ch*p.top:p.emo?ch*.88:(hasX?ch*.2:ch/2-(p.L.length-1)*lh/2);
+ g.textAlign="center";g.textBaseline="middle";g.font=`900 ${fs}px ${F}`;p.L.forEach((l,i)=>{g.fillStyle=l[1];g.fillText(l[0],cw/2,y0+i*lh)});
+ if(p.big){g.font=`900 ${Math.round(cw*.72)}px ${F}`;g.fillStyle="#fff";g.fillText(p.big,cw/2,ch*.66)}
+ if(p.emo){g.font=`${Math.round(cw*.72)}px "Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif`;g.fillText(p.emo,cw/2,ch*.6);g.textBaseline="middle";}
  const d=g.getImageData(0,0,cw,ch).data,out=[],hx=(r,gg,bb)=>"#"+((1<<24)|(r<<16)|(gg<<8)|bb).toString(16).slice(1);
  for(let j=0;j<ch;j++)for(let i=0;i<cw;i++){const p=(j*cw+i)*4;const B=v=>Math.min(255,Math.round(v*1.45)),r=B(d[p]),gg=B(d[p+1]),bb=B(d[p+2]);out.push([HKM.x,HKM.y+(cw-1-i)*S,HKM.z+(ch-1-j)*S,hx(r,gg,bb),undefined,S])}
  return out}
-const HKMF=a=>{try{if(!HKM.on||typeof areaZ!=="function"||areaZ()!==1||R.vis)return a;const n=Math.floor(performance.now()/4000)%7,k=n+"|"+(G.ow&&G.ow.shop)+"|"+(typeof sgCh==="function"?sgCh():"")+"|"+(n===1?Math.floor(Date.now()/15000):n===3?G.wd+"/"+G.day:0)+"|"+HKM.x+","+HKM.y;
+const HKMF=a=>{try{if(!HKM.on||typeof areaZ!=="function"||areaZ()!==1||R.vis)return a;const n=Math.floor(performance.now()/3000)%hkPages().length,k=n+"|"+(G.ow&&G.ow.shop)+"|"+(typeof sgCh==="function"?sgCh():"")+"|"+Math.floor(Date.now()/15000)+"|"+G.wd+"/"+G.day+"|"+HKM.x+","+HKM.y;
  if(HKMC.k!==k||!HKMC.v){HKMC.v=hkSlide(n);HKMC.k=k}for(const v of HKMC.v)a.push(v)}catch(e){}return a};
 FARD.push(HKMF);{const _dy=dyn;dyn=function(){const a=_dy.apply(this,arguments);if(!farGLok())HKMF(a);return a}}
