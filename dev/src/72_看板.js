@@ -157,3 +157,5 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#st
 
 /* 店内モードでも、外に立て看板を出す */{const _wa=typeof wvAdd==="function"?wvAdd:null;wvAdd=function(a){if(_wa)_wa.apply(this,arguments);try{if(!R.ext&&!R.vis){window.SGFC=camVec().cx<=0;if(SGFC)standVox(a)}}catch(e){}}}/* 店の正面を内側から見ている時は、看板は壁の向こうなので描かない */
 {let SGT=0;const _dy2=dyn;dyn=function(){const r=_dy2.apply(this,arguments);try{if(!R.ext&&!R.vis&&G.ow&&window.SGFC!=null&&(camVec().cx<=0)!==SGFC&&performance.now()-SGT>300){SGT=performance.now();SGFC=!SGFC;setTimeout(()=>{try{build()}catch(e){}},0)}}catch(e){}return r}}
+/* 店内モードで正面が見える角度の時、シャッター（手前に重ねて描く絵）が看板にかぶらないよう、シャッターの後に看板を描き直す */
+{const _au=auraDraw;auraDraw=function(k,fg){const r=_au.apply(this,arguments);try{if(fg&&!R.ext&&!R.vis&&G.ow&&!wallVis(2,k)&&shutLv()>.001&&k.cx<=0){const a=[];standVox(a);a.map(v=>({v,d:dep(v,k)})).sort((p,q)=>p.d-q.d).forEach(o=>dv(o.v,k))}}catch(e){}return r}}
