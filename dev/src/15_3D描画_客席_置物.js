@@ -159,7 +159,7 @@ function glFx(ox,Y0,f,sit,dr,kind,col,ly,zo){zo=zo||0;const M=(lx,y)=>sit?[ox+lx
 const o=M(0,0),nx=M(0,1),n=[nx[0]-o[0],nx[1]-o[1]],c=M(2,ly),pos=[c[0]+n[0]*.4,c[1]+n[1]*.4,9.5-zo];
 return{pos,fn:k=>{if(n[0]*k.cx+n[1]*k.cy<.04)return;const ct=cx,sun=kind===1,s=k.s,pt=(lx,z,yy)=>{const m=M(lx,yy===undefined?ly:yy);return P3(m[0],m[1],z-zo,k)};
 const lens=(lc)=>{if(kind===10){const q=[[-.9,.7],[.9,.7],[.9,-.7],[-.9,-.7]];return q.map(([dx,dz])=>{const m=M(lc+dx,ly);return P3(m[0],m[1],9.6+dz-zo,k)})}const pts=[];for(let i=0;i<24;i++){const t=i/12*Math.PI,m=M(lc+Math.cos(t)*.85,ly);pts.push(P3(m[0],m[1],9.6+Math.sin(t)*.8-zo,k))}return pts};
-const fr=Math.max(1,s*(sun?.3:.2));
+const fr=Math.max(1,s*(sun?.3:.2))*(window.GLW||1);
 ct.lineJoin="round";
 for(const lc of[1,3]){const pts=lens(lc);ct.beginPath();pts.forEach((p,i)=>i?ct.lineTo(p[0],p[1]):ct.moveTo(p[0],p[1]));ct.closePath();
 ct.fillStyle=sun?"rgba(12,12,22,.93)":kind===10?"rgba(210,235,255,.12)":"rgba(210,235,255,.28)";ct.fill();ct.lineWidth=fr;ct.strokeStyle=sun?"#0a0a10":col;ct.stroke();
