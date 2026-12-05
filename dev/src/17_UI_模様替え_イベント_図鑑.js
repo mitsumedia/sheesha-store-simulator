@@ -51,7 +51,7 @@ if(bw&&bd<lim){if(isW){wallPlace(bw);return}const i=(G.wall||[]).findIndex(d=>d.
 const f=floorAt(X,Y,k);place(Math.floor(f[0]/6),Math.floor(f[1]/6));return}
 let best=null,bd2=1e9;const hw=Math.max(14,k.s*1.9),cand=[];R.people.concat([OW]).forEach(p=>{if(!(p.x>-100))return;const sit=p.seat&&(p.st==="sit"||p.st==="drink"),f=P(p.x,p.y,0),h=P(p.x,p.y,sit?9.5:11.5),lo=Math.min(f[1],h[1]),hi=Math.max(f[1],h[1]),ty=Math.max(lo,Math.min(hi,Y)),tx=f[0]+(h[0]-f[0])*((ty-f[1])/((h[1]-f[1])||1)),d=Math.hypot(X-tx,Y-ty);if(d<hw)cand.push([f[1],p]);const q=P(p.x,p.y,7),d2=Math.hypot(q[0]-X,q[1]-Y);if(d2<bd2){bd2=d2;best=p}});if(cand.length){cand.sort((a,b)=>b[0]-a[0]);best=cand[0][1];bd2=0}
 if(best&&bd2<Math.max(28,k.s*6))(best===OW?ownerTalk():talk(best))}
-function ownerTalk(){if(!G.ow)return;const nw=performance.now();R.admN=nw-(R.admT||0)<1500?(R.admN||0)+1:1;R.admT=nw;if(R.admN>=10){R.admN=0;admPanel();return}say(OW,ownThought())}
+function ownerTalk(){if(!G.ow)return;say(OW,ownThought())}
 applyOwLook();build();ratm();rfr();rfin();log("店を開く準備をしよう。ドリンクメニューを選んで、装飾を整えて「営業開始」！");
 setTimeout(()=>{if(!G.setup)showSetup();else if(!G.loc)showLoc();else if(!G.ow)showOwner();else if(G.last&&!G.last.seen)showResult();else showMorning();},0);
 requestAnimationFrame(tick);

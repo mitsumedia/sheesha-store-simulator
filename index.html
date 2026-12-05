@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🗑 データをリセットする</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 2.0.1</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 2.0.2</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -2540,7 +2540,7 @@ if(bw&&bd<lim){if(isW){wallPlace(bw);return}const i=(G.wall||[]).findIndex(d=>d.
 const f=floorAt(X,Y,k);place(Math.floor(f[0]/6),Math.floor(f[1]/6));return}
 let best=null,bd2=1e9;const hw=Math.max(14,k.s*1.9),cand=[];R.people.concat([OW]).forEach(p=>{if(!(p.x>-100))return;const sit=p.seat&&(p.st==="sit"||p.st==="drink"),f=P(p.x,p.y,0),h=P(p.x,p.y,sit?9.5:11.5),lo=Math.min(f[1],h[1]),hi=Math.max(f[1],h[1]),ty=Math.max(lo,Math.min(hi,Y)),tx=f[0]+(h[0]-f[0])*((ty-f[1])/((h[1]-f[1])||1)),d=Math.hypot(X-tx,Y-ty);if(d<hw)cand.push([f[1],p]);const q=P(p.x,p.y,7),d2=Math.hypot(q[0]-X,q[1]-Y);if(d2<bd2){bd2=d2;best=p}});if(cand.length){cand.sort((a,b)=>b[0]-a[0]);best=cand[0][1];bd2=0}
 if(best&&bd2<Math.max(28,k.s*6))(best===OW?ownerTalk():talk(best))}
-function ownerTalk(){if(!G.ow)return;const nw=performance.now();R.admN=nw-(R.admT||0)<1500?(R.admN||0)+1:1;R.admT=nw;if(R.admN>=10){R.admN=0;admPanel();return}say(OW,ownThought())}
+function ownerTalk(){if(!G.ow)return;say(OW,ownThought())}
 applyOwLook();build();ratm();rfr();rfin();log("店を開く準備をしよう。ドリンクメニューを選んで、装飾を整えて「営業開始」！");
 setTimeout(()=>{if(!G.setup)showSetup();else if(!G.loc)showLoc();else if(!G.ow)showOwner();else if(G.last&&!G.last.seen)showResult();else showMorning();},0);
 requestAnimationFrame(tick);
@@ -3688,7 +3688,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="2.0.1";
+const GVER="2.0.2";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -7698,7 +7698,7 @@ setTimeout(sBonRescue,1500);
 /* --- 2×2の物を置く場所がない時の案内を分かりやすく --- */
 {const _lg=log;log=function(t){if(typeof t==="string"&&/マス分の空きが必要です（タップしたマスから右・奥へ）/.test(t)){const m=t.match(/(\d)×(\d)/);t="📐 置く場所が足りません。"+(m?m[1]+"×"+m[2]:"")+"マス分の空いた床が必要です（タップしたマスから右・奥へ）。客席などを動かして場所を空けてください";try{toast("📐 "+(m?m[1]+"×"+m[2]:"")+"マス分の空いた床が必要です")}catch(e){}}return _lg.apply(this,arguments)}}
 /* ===== 管理画面：店主がいない時（2号店・外出中など）でも、上の帯の日付を10回タップで開ける ===== */
-{let n=0,t=0;document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#day")))return;const now=performance.now();n=now-t<1500?n+1:1;t=now;if(n>=10){n=0;try{admPanel()}catch(_){}}},true)}
+/* （廃止：バージョン表記15回タップの管理モードに統合） */
 /* ===== 管理者フラグで起こす営業中イベントは、開店して10分後に来る ===== */
 {const _es=evStart;evStart=function(){const r=_es.apply(this,arguments);try{if(R.evEF&&R.evE&&R.evAt!=null)R.evAt=G.open*60+(R.late||0)+10}catch(e){}return r}}
 /* ===== 名前を決める仕組みができる前に元恋人イベントが起きた人：開店前に一度だけ、見た目と名前を決めてもらう ===== */
@@ -9188,6 +9188,17 @@ function hkSlide(n){const S=.25,cw=Math.round(HKM.w/S),ch=Math.round(HKM.h/S),c=
 const HKMF=a=>{try{if(!HKM.on||typeof areaZ!=="function"||areaZ()!==1||R.vis)return a;try{const K=camVec();if(K.cx<=0||(typeof cutHid==="function"&&cutHid(HKM.kx,HKM.ky,K)))return a}catch(_){}const n=Math.floor(performance.now()/3000)%hkPages().length,k=n+"|"+(G.ow&&G.ow.shop)+"|"+(typeof sgCh==="function"?sgCh():"")+"|"+Math.floor(Date.now()/15000)+"|"+G.wd+"/"+G.day+"|"+HKM.x+","+HKM.y;
  if(HKMC.k!==k||!HKMC.v){HKMC.v=hkSlide(n);HKMC.k=k}for(const v of HKMC.v)a.push(v)}catch(e){}return a};
 FARD.push(HKMF);{const _dy=dyn;dyn=function(){const a=_dy.apply(this,arguments);if(!farGLok())HKMF(a);return a}}
+/* ===== 管理モード：メニューのバージョン表記を15回タップ → 管理パスワードでログインした端末だけ開ける（6時間有効）
+   店主10回・日付10回のタップは廃止。イベントのフラグ・来店客を選ぶなどは、この管理モードの中で使う ===== */
+const ADMOK_MS=6*3600*1000;
+function admOk(){try{return !!AP||(+localStorage.getItem("shisha_admok")||0)>Date.now()}catch(e){return !!AP}}
+function admModeOpen(){if(admOk()){try{const m=document.getElementById("sysm");if(m)m.remove()}catch(e){}admPanel();return}R.admWant=1;admUI()}
+{let n=0,t=0;document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#verl")))return;const now=performance.now();n=now-t<1500?n+1:1;t=now;if(n>=15){n=0;admModeOpen()}},true)}
+/* ログインできたら6時間おぼえる。15回タップから来た時は、そのまま管理モードを開く。管理ページからも開けるボタンを足す */
+{const _ah=admHome;admHome=function(st){try{localStorage.setItem("shisha_admok",String(Date.now()+ADMOK_MS))}catch(e){}if(R.admWant){R.admWant=0;try{const m=document.getElementById("sysm");if(m)m.remove()}catch(e){}admPanel();return}const r=_ah.apply(this,arguments);try{const m=document.getElementById("sysm"),bx=m&&m.querySelector("b");if(bx&&!document.getElementById("admgo")){const b=document.createElement("button");b.id="admgo";b.className="on";b.style.cssText="width:100%;margin:6px 0";b.textContent="🛠 管理モード（イベントのフラグ・来店客を選ぶ）";bx.insertAdjacentElement("afterend",b)}}catch(e){}return r}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#admgo");if(!b)return;e.stopImmediatePropagation();try{const m=document.getElementById("sysm");if(m)m.remove()}catch(_){}admPanel()},true);
+/* ×で閉じたらログイン待ちも取り消す */
+document.addEventListener("click",e=>{const m=document.getElementById("sysm");if(m&&(e.target===m||(e.target.closest&&e.target.closest("[data-sx]"))))R.admWant=0},true);
 </script></body></html>
 
 </body></html>

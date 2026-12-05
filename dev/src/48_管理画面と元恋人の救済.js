@@ -1,5 +1,5 @@
 /* ===== 管理画面：店主がいない時（2号店・外出中など）でも、上の帯の日付を10回タップで開ける ===== */
-{let n=0,t=0;document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#day")))return;const now=performance.now();n=now-t<1500?n+1:1;t=now;if(n>=10){n=0;try{admPanel()}catch(_){}}},true)}
+/* （廃止：バージョン表記15回タップの管理モードに統合） */
 /* ===== 管理者フラグで起こす営業中イベントは、開店して10分後に来る ===== */
 {const _es=evStart;evStart=function(){const r=_es.apply(this,arguments);try{if(R.evEF&&R.evE&&R.evAt!=null)R.evAt=G.open*60+(R.late||0)+10}catch(e){}return r}}
 /* ===== 名前を決める仕組みができる前に元恋人イベントが起きた人：開店前に一度だけ、見た目と名前を決めてもらう ===== */
