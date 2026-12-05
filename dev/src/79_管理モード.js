@@ -9,3 +9,11 @@ function admModeOpen(){if(admOk()){try{const m=document.getElementById("sysm");i
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#admmode");if(!b)return;e.stopImmediatePropagation();try{const m=document.getElementById("sysm");if(m)m.remove()}catch(_){}admPanel()},true);
 /* ×で閉じたらログイン待ちも取り消す */
 document.addEventListener("click",e=>{const m=document.getElementById("sysm");if(m&&(e.target===m||(e.target.closest&&e.target.closest("[data-sx]"))))R.admWant=0},true);
+/* ===== 店の外にいる人（雲紅亭が出て行く時など）が、店の壁（ガラス以外）の向こう側にいる時は描かない ===== */
+function outWallHid(px,py,pz){try{const k=camVec(),xs=FLT.map(t=>t[0]),ys=FLT.map(t=>t[1]),L=Math.min(...xs)*6,R0=(Math.max(...xs)+1)*6,T=Math.min(...ys)*6,B=(Math.max(...ys)+1)*6,H=24;
+ if(px>L-1&&px<R0&&py>T&&py<B)return false;
+ const hy=Y=>{if(Math.abs(k.cy)<1e-6)return false;const t=(Y-py)/k.cy;if(t<=0)return false;const x=px+t*k.cx,z=pz+t*k.cz;return x>=L&&x<=R0&&z>=0&&z<=H},
+ hx=X=>{if(Math.abs(k.cx)<1e-6)return false;const t=(X-px)/k.cx;if(t<=0)return false;const y=py+t*k.cy,z=pz+t*k.cz;return y>=T&&y<=B&&z>=0&&z<=H};
+ /* 手前の壁（店内モードでは切り取られて見えない）は数えない。奥側の壁だけ */return (k.cy>0&&hy(T))||(k.cy<0&&hy(B))||(k.cx<0&&hx(R0))}catch(e){return false}}
+{const _dyo=dyn;dyn=function(){const moved=[];try{if(!R.ext&&!R.vis)for(const p of R.people||[]){if(p.st!=="out"||!(p.x<-1))continue;if(outWallHid(p.x,p.y,6)){moved.push([p,p.x,p.y]);p.x=-9999;p.y=-9999}}}catch(e){}
+ try{return _dyo.apply(this,arguments)}finally{moved.forEach(([p,x,y])=>{p.x=x;p.y=y})}}}
