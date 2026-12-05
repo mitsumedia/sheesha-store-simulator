@@ -74,6 +74,7 @@ else if(z===6){/* 海沿い：お店の奥まで入り江を引き込み、灯�
  /* 店の前の道路（車道・白線・歩道）を、海の上の道に沿って奥までのばす */{const RD=GRD.filter(g=>g.d>=100&&g.d<400&&g.w<=30&&g.x>L-45&&g.x<L).map(g=>Object.assign({},g,{y:EY0,d:EY1-EY0}));GRD.splice(1+SEA.length+3,0,...RD)}
  for(let x=EX0+3;x<EX1;x+=8)for(let y=EY0+((x*7)%11);y<EY1;y+=13+((x*5)%7)){if(x>SX0-8&&x<SX1+8&&y>SY0-8&&y<SY1+8)continue;if(x<L+3)continue;const nr=x<SX1+30&&y>SY0-30&&y<SY1+30;GRD.push({x,y,w:1,d:nr?4.5:3.2,c:nr?"#bff0f5":"#7fc4ec"})}
  LMX.sea=[SX0,SY0,SX1,SY1];clear(L-62,y0,xe,y1);for(let i=SCN.length-1;i>=0;i--){const b=SCN[i];if(!b.keep&&b.x<L-27&&b.x>L-62&&b.y<y1+2&&b.y+b.d>y0-2)SCN.splice(i,1)}
+ /* 店の裏の古い砂浜の帯（道路と歩道にはみ出す）は消す */for(let i=GRD.length-1;i>=0;i--){const g=GRD[i];if(g.c==="#ead9a8"&&g.d===48&&g.x<L)GRD.splice(i,1)}
  /* 入り江をまたぐ橋（道路はそのまま橋の上を通す） */{const RDs=GRD.filter(g=>g.d>=100&&g.w<=30&&g.x>L-45&&g.x<L),bx0=Math.min(...RDs.map(g=>g.x)),bx1=L+2;
  gr(L-63,y0,bx0-(L-63),y1-y0,"#2fb3d6");gr(bx1,y0,xe-bx1,y1-y0,"#2fb3d6");for(let x=L-60;x<xe;x+=6)if(x<bx0-2||x>bx1+1)gr(x,y0+2+((x/6|0)%3)*7,2.5,.5,"#56aee0");
  for(const g of RDs)gr(g.x,y0,g.w,y1-y0,g.c);
