@@ -19,3 +19,8 @@ var CKANG=[{n:"↗ ななめ右",y:.22,p:.24,z:1},{n:"↖ ななめ左",y:-.42,p
 /* 手のポーズで、元の腕（細かい服のパーツも）をきちんと外す */
 ckStrip=function(a,ox,c,Y0){const C=["L","R"].map(s=>ox+ckArmX(c,s));return a.filter(v=>{const s=v[5]||1,cx=v[0]+s/2,cy=v[1]+s/2,cz=v[2]+s/2;if(cy<Y0+.9||cy>Y0+3.1||cz<4.3||cz>8.05)return true;return!C.some(x=>cx>=x-.02&&cx<=x+1.02)})};
 try{const st=document.createElement("style");st.textContent=`#ckp .ckrl{grid-column:1/-1;font-size:12px;font-weight:800;color:#6b5a9a;margin-top:2px}#ckp .ckrl b{font-weight:700;margin-left:6px}#ckp .cksp{grid-template-columns:repeat(3,minmax(0,1fr))!important}#ckp .cksp [data-sp]{grid-column:span 1}`;document.head.appendChild(st)}catch(e){}
+/* 場所を変えると画面の中心（TX,TY）が動く。絵の使い回しの目印に中心も入れて、壁や入口も一緒に動くように */
+{const _gk=glKey;glKey=function(){return _gk.apply(this,arguments)+"|"+TX+","+TY}}
+{const _sk=scnKey;scnKey=function(){return _sk.apply(this,arguments)+"|"+TX+","+TY}}
+{let BT="";const _db=drawBG;drawBG=function(){const t=TX+","+TY;if(t!==BT){BT=t;BGK=""}return _db.apply(this,arguments)}}
+{const _cd2=chekiDraw;chekiDraw=function(){const p=window.PF_OFF;window.PF_OFF=1;try{return _cd2.apply(this,arguments)}finally{window.PF_OFF=p;BGK="";try{R.camVer++}catch(e){}}}}
