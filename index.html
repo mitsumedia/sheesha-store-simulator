@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🗑 データをリセットする</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 2.0.5</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 2.0.6</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -2257,7 +2257,7 @@ function endVisit(c,p){if(spx(c)){if(p&&c.i!==83&&c.bye&&String(c.bye).trim()){N
 if(p){if(p.tp<lo){c.up=Math.min(100,c.up+5);c.hp=Math.max(0,c.hp-2);say(p,rnd(LS));log("😶 "+nm(c)+" は話しかけてもらえず物足りなさそう…")}else if(p.tp<=c.tl){c.hp=Math.min(100,c.hp+3);if(Math.random()<.5)say(p,rnd(LG))}}
 const m=(c.hp-c.up)/800;c.ret=Math.random()<Math.min(.97,c.repeat*mult(c)*(1+m)*(locM().rp||1))?1:0;
 if(c.up>=80&&Math.random()<(c.up-75)/150){c.quit=1;c.ret=0;log("💔 "+nm(c)+" はもう来なくなりそう…")}}
-function leaveNow(p){const c=p.c;if(p.st==="out")return;if(p.st==="sit"&&p.dl>0&&!p.drk){p.trip=p.dl;p.dl=0;p.drk=1;resolveDrink(p,1)}if(p.st==="peek"||p.st==="peekw"){p.st="out";p.path=[[-6,15]];return}if(p.seat.p===p)p.seat.p=null;const wasIn=p.st==="in";p.st="out";if(!wasIn)R.lastLeft={c,t:R.t};p.path=p.x<2?[[-6,15]]:[[p.x,15],[2,15],[-6,15]];if(!wasIn)endVisit(c,p);if(!wasIn&&c.i===83){p.uk={n:0,ph:"r0",w:0,op:p.x<2?[[-8,15],[-8,UKO]]:[[p.x,15],[2,15],[-8,15],[-8,UKO]]};p.path=[];NOGOBI=1;sayX(p,"アラシタ");NOGOBI=0;log("🚪 "+nm(c)+"：アラシタ")}}
+function leaveNow(p){const c=p.c;if(p.st==="out")return;if(p.st==="sit"&&p.dl>0&&!p.drk){p.trip=p.dl;p.dl=0;p.drk=1;resolveDrink(p,1)}if(p.st==="peek"||p.st==="peekw"){p.st="out";p.path=[[-6,15]];return}if(p.seat.p===p)p.seat.p=null;const wasIn=p.st==="in";p.st="out";if(!wasIn)R.lastLeft={c,t:R.t};p.path=p.x<2?[[-6,15]]:[[p.x,15],[2,15],[-6,15]];if(!wasIn)endVisit(c,p);if(!wasIn&&c.i===83){p.uk={n:0,ph:"r0",w:0,op:p.x<2?[[-11,15],[-11,UKO]]:[[p.x,15],[2,15],[-11,15],[-11,UKO]]};p.path=[];NOGOBI=1;sayX(p,"アラシタ");NOGOBI=0;log("🚪 "+nm(c)+"：アラシタ")}}
 function finish(p){if(p.sh){const o=p.sh.a===p?p.sh.b:p.sh.a;leaveNow(p);leaveNow(o);return}const c=p.c,fr=R.people.some(q=>q!==p&&q.st==="sit"&&bd(c.i,q.c.i)>=50);
 if(!p.done&&!R.coalOut&&!R.kashi&&!(p.gp&&p.gp.m.length>=3)&&p.orders<3&&Math.random()<refP(c,p.orders,fr)+(p.seat&&p.seat.kind==="bb"&&p.orders<2?.03:0)){order(p,1);if(fr)log("　（仲の良い人がいるのでもう1本）");return}
 if(p.gp){p.done=1;const m=p.gp.m;if(m.every(q=>q.done||q.st==="out")){m.forEach(q=>leaveNow(q));log("👋 "+m.length+"名で一緒に退店")}else{p.rem=1e9}return}
@@ -2966,8 +2966,8 @@ else if(A.some(c=>c.act)){log("💭 「"+f[0]+"」は誰かの好きなフレー
 const UKO=-46,UKI=4,UKMAX=10,UKL=["帰ります","本当に帰ります","帰りますね","髪切った？","もう来ないよ？","でさ〜ね〜","ママ…","もうええて！","ジェニファーロペスで〜す","帰るねw"];
 function ukMove(p,dt){const u=p.uk;if((u.ph==="r0"||u.ph==="r")&&(p.bt>0||p.bq))return true;if(u.ph==="r0"){u.ph="o";p.path=u.op;return false}
 if(u.w>0){u.w-=dt;if(u.w>0)return true;u.w=0;
-if(u.ph==="w"){if(u.lv){p.uk=null;p.path=[[-8,UKO-16]];log("🚪 "+nm(p.c)+" は本当に帰った（戻ってきた回数 "+u.n+"回）");return false}u.ph="b";p.path=[[-8,15],[UKI,15]];return false}
-if(u.ph==="r"){u.lv=u.n>=2&&(u.n>=UKMAX||Math.random()<.5);u.ph="o";p.path=[[2,15],[-8,15],[-8,UKO]];return false}}
+if(u.ph==="w"){if(u.lv){p.uk=null;p.path=[[-11,UKO-16]];log("🚪 "+nm(p.c)+" は本当に帰った（戻ってきた回数 "+u.n+"回）");return false}u.ph="b";p.path=[[-11,15],[UKI,15]];return false}
+if(u.ph==="r"){u.lv=u.n>=2&&(u.n>=UKMAX||Math.random()<.5);u.ph="o";p.path=[[2,15],[-11,15],[-11,UKO]];return false}}
 if(p.path.length)return false;
 if(u.ph==="o"){u.ph="w";u.w=.5;p.dir=1;return true}
 if(u.ph==="b"){u.n++;NOGOBI=1;sayX(p,UKL[Math.min(UKL.length,u.n)-1]);NOGOBI=0;u.ph="r";u.w=.3;p.dir=1;return true}
@@ -3688,7 +3688,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="2.0.5";
+const GVER="2.0.6";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}

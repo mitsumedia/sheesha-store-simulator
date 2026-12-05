@@ -73,8 +73,8 @@ else if(A.some(c=>c.act)){log("💭 「"+f[0]+"」は誰かの好きなフレー
 const UKO=-46,UKI=4,UKMAX=10,UKL=["帰ります","本当に帰ります","帰りますね","髪切った？","もう来ないよ？","でさ〜ね〜","ママ…","もうええて！","ジェニファーロペスで〜す","帰るねw"];
 function ukMove(p,dt){const u=p.uk;if((u.ph==="r0"||u.ph==="r")&&(p.bt>0||p.bq))return true;if(u.ph==="r0"){u.ph="o";p.path=u.op;return false}
 if(u.w>0){u.w-=dt;if(u.w>0)return true;u.w=0;
-if(u.ph==="w"){if(u.lv){p.uk=null;p.path=[[-8,UKO-16]];log("🚪 "+nm(p.c)+" は本当に帰った（戻ってきた回数 "+u.n+"回）");return false}u.ph="b";p.path=[[-8,15],[UKI,15]];return false}
-if(u.ph==="r"){u.lv=u.n>=2&&(u.n>=UKMAX||Math.random()<.5);u.ph="o";p.path=[[2,15],[-8,15],[-8,UKO]];return false}}
+if(u.ph==="w"){if(u.lv){p.uk=null;p.path=[[-11,UKO-16]];log("🚪 "+nm(p.c)+" は本当に帰った（戻ってきた回数 "+u.n+"回）");return false}u.ph="b";p.path=[[-11,15],[UKI,15]];return false}
+if(u.ph==="r"){u.lv=u.n>=2&&(u.n>=UKMAX||Math.random()<.5);u.ph="o";p.path=[[2,15],[-11,15],[-11,UKO]];return false}}
 if(p.path.length)return false;
 if(u.ph==="o"){u.ph="w";u.w=.5;p.dir=1;return true}
 if(u.ph==="b"){u.n++;NOGOBI=1;sayX(p,UKL[Math.min(UKL.length,u.n)-1]);NOGOBI=0;u.ph="r";u.w=.3;p.dir=1;return true}
