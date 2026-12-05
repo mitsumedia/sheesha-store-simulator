@@ -50,7 +50,7 @@ if(b.nt){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.dept
 g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(c,0,0);g.restore()}
 /* 店内の絵（家具・置物）をGLで作る。重なり判定用の一覧（items・tiles）は今までどおり作る */
 function glScnBuild(k){const t0=performance.now();const A=statFG(k);let ds="";const D=G.decor||[];for(const d of D)ds+=d.id+","+d.tx+","+d.ty+","+(d.r||0)+";";
-const gk=R.stV+"|"+ds+"|"+(R.ext?1:0)+"|"+A.length;if(GLR.sk!==gk){const L=A.map(o=>o.v);D.forEach(dd=>{const ox=dd.tx*6,oy=dd.ty*6,sl=decVox(dd.id,dd.r);if(sl)sl.forEach(s2=>s2.v.forEach(v=>L.push([v[0]+ox,v[1]+oy,v[2],v[3],undefined,v[5]||.5])))});glUpload("scn",L);GLR.sk=gk}
+const gk=R.stV+"|"+ds+"|"+(R.ext?1:0)+"|"+A.length+"|"+(R.ext?(k.cx>0?1:0)+""+(k.cy>0?1:0):"");if(GLR.sk!==gk){const L=A.map(o=>o.v);D.forEach(dd=>{const ox=dd.tx*6,oy=dd.ty*6,sl=decVox(dd.id,dd.r);if(sl)sl.forEach(s2=>s2.v.forEach(v=>L.push([v[0]+ox,v[1]+oy,v[2],v[3],undefined,v[5]||.5])))});glUpload("scn",L);GLR.sk=gk}
 const items=A.map(o=>{const v=o.v,s2=v[5]||1;return{v,d:o.d,bb:wbb(v[0],v[0]+s2,v[1],v[1]+s2,v[2],v[2]+s2,k)}});
 D.forEach(dd=>{const ox=dd.tx*6,oy=dd.ty*6,sl=decVox(dd.id,dd.r);if(!sl)return;sl.forEach(s2=>{const d=(ox+s2.cx)*k.cx+(oy+s2.cy)*k.cy+(s2.si+.5)*k.cz,b=s2.bb,bb=b?wbb(ox+b[0],ox+b[1],oy+b[2],oy+b[3],b[4],b[5],k):[0,0,W,CH];
 items.push({v:{fn:k2=>{const sp2=decSprite(dd.id,s2,k2,dd.r);if(!sp2){s2.v.map(v=>[v[0]+ox,v[1]+oy,v[2],v[3],undefined,.5]).map(v=>({v,d:dep(v,k2)})).sort((p,q)=>p.d-q.d).forEach(o=>dv(o.v,k2));return}const P0=P3(ox,oy,0,k2);cx.drawImage(sp2.c,P0[0]-sp2.ax,P0[1]-sp2.ay,sp2.w,sp2.h)}},d,bb})})});
@@ -89,7 +89,7 @@ const GLD={on:0,objs:[],bx:[],off:null,frame:0,cache:new Map()};
 function glObjBuf(L){let b=GLD.cache.get(L);if(!b){b={};glUpload(b,L,false);GLD.cache.set(L,b)}b.u=GLD.frame;return b}
 function glBind(b){const gl=GLR.gl;if(b.t2){gl.bindBuffer(gl.ARRAY_BUFFER,b.t2);gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,2,gl.FLOAT,false,0,0)}else gl.disableVertexAttribArray(2);gl.bindBuffer(gl.ARRAY_BUFFER,b.p);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,b.c);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,4,gl.UNSIGNED_BYTE,true,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.i)}
 function glStatic(k){const A=statFG(k);let ds="";const D=G.decor||[];for(const d of D)ds+=d.id+","+d.tx+","+d.ty+","+(d.r||0)+";";
-const gk=R.stV+"|"+ds+"|"+(R.ext?1:0)+"|"+A.length;if(GLR.sk!==gk){const L=A.map(o=>o.v);D.forEach(dd=>{const ox=dd.tx*6,oy=dd.ty*6,sl=decVox(dd.id,dd.r);if(sl)sl.forEach(s2=>s2.v.forEach(v=>L.push([v[0]+ox,v[1]+oy,v[2],v[3],undefined,v[5]||.5])))});glUpload("scn",L);GLR.sk=gk}return GLR.bufs.scn}
+const gk=R.stV+"|"+ds+"|"+(R.ext?1:0)+"|"+A.length+"|"+(R.ext?(k.cx>0?1:0)+""+(k.cy>0?1:0):"");if(GLR.sk!==gk){const L=A.map(o=>o.v);D.forEach(dd=>{const ox=dd.tx*6,oy=dd.ty*6,sl=decVox(dd.id,dd.r);if(sl)sl.forEach(s2=>s2.v.forEach(v=>L.push([v[0]+ox,v[1]+oy,v[2],v[3],undefined,v[5]||.5])))});glUpload("scn",L);GLR.sk=gk}return GLR.bufs.scn}
 function glFrame(k){const gl=GLR.gl;GLD.frame++;const st=glStatic(k);
 GLD.objs=[];GLD.bx=[];GLD.on=1;let raw;try{raw=dyn()}finally{GLD.on=0;GLD.off=null}const rest=GLS.slice();
 const rb=GLR.bufs.raw||(GLR.bufs.raw={});glUpload(rb,raw,true,GLD.bx);
