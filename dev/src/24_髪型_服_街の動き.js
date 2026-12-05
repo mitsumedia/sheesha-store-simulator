@@ -146,7 +146,7 @@ function areaScn(z){const xs=SFLT().map(t=>t[0]),ys=SFLT().map(t=>t[1]),L=Math.m
  const arch=(y,c,c2,txt)=>{bx(L-27,y,0,1.2,1.2,12,c,2);bx(L-10.2,y,0,1.2,1.2,12,c,2);bx(L-27.5,y-.2,12,18.4,1.6,2.6,c2,2,0,txt?1:0);bx(L-28,y-.4,14.6,19.4,2,.8,c,2)};
  const road=(c,line)=>{for(let i=GRD.length-1;i>=0;i--){const g=GRD[i];if(g.x>=L-26.5&&g.x<L-10&&g.w<=16.5)GRD.splice(i,1)}gr(L-26,Y0,16,Y1-Y0,c);if(line)for(let y=Y0;y<Y1;y+=8)gr(L-18.5,y,1,4,line)};
  if(z===0){/* 都心：超高層・アンテナ・大型ビジョン */SCN.filter(b=>b.t===2&&b.x<L-34&&b.h>20).forEach((b,i)=>{b.h=Math.round(b.h*1.6);if(i%3===0){bx(b.x+b.w/2-.5,b.y+b.d/2,b.z+b.h,1,1,10,"#b0bec5",2);bx(b.x+b.w/2-.6,b.y+b.d/2-.1,b.z+b.h+10,1.2,1.2,1,"#ff1744",2,0,1)}});
-  const t0=SCN.find(b=>b.t===2&&b.x<L-34&&b.y>T-20);if(t0){bx(t0.x+t0.w,t0.y+1,14,.6,Math.min(12,t0.d-2),8,"#263238",2);bx(t0.x+t0.w+.1,t0.y+1.6,14.6,.6,Math.min(10.8,t0.d-3.2),6.8,"#4fc3f7",2,0,1)}
+  /* 都心の大型ビジョンはなし（モニターは繁華街に） */
   for(let y=Y0;y<Y1;y+=10)tree(L-31,y+2,"#2e7d32");for(let y=T;y<B;y+=8)gr(L-26,y,16,.3,"#ffffff");GRD.base="#7d8790"}
  else if(z===1){/* 繁華街：ネオンだらけ・アーチ看板・提灯 */SCN.filter(b=>(b.t===2&&b.x<L-34)||b.t===1).forEach(b=>{if(b.h<8)return;b.c=pick(["#3a3346","#43394f","#2f2b3a","#4a3b47"]);const N=()=>pick(["#ff4fa3","#40c4ff","#ffd54f","#69f0ae","#b388ff","#ff7043","#ff1744"]);
    if(b.t===2){for(let k=0;k<3;k++)bx(b.x+b.w,b.y+1+rn()*(b.d-4),3+k*7+rn()*3,.7,2.6,5+rn()*3,N(),2,0,1);bx(b.x+b.w,b.y+.5,2,.8,b.d-1,1.6,N(),2,0,1)}else{bx(b.x+1,b.y+b.d,3+rn()*5,2.4,.7,6,N(),1,0,1)}});
