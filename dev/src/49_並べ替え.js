@@ -22,9 +22,9 @@ const byPrice=(L,r)=>`<div class="dgh">値段の安い順</div>`+L.slice().sort(
  /* 壁アイテムタブ */
  const wl=$("#wl");if(c==="wp"&&wl){const s=R.wsrt||"ser",A=wpAll(),all=A.buy.concat(A.ach,A.gif);let h=SRTB("w",s,[["ser","シリーズ別"],["tag","雰囲気別"],["price","値段順"],["how","手に入れ方別"]]);
   if(s==="ser"){SER.forEach(q=>{const L=q.it.filter(i=>i.startsWith("wp_")).concat(q.rel||[]).map(id=>WP.find(z=>z.id===id)).filter(Boolean);if(L.length)h+=`<div class="dgh">${esc(q.n)}シリーズ</div>`+L.map(wRs).join("")});
-   if(A.ach.length)h+=`<div class="dgh">🏆 実績で手に入る</div>`+A.ach.map(wR).join("");if(A.gif.length)h+=`<div class="dgh">🎁 もらったもの</div>`+A.gif.map(wR).join("")}
+   if(A.ach.length)h+=`<div class="dgh">🏆 実績で手に入る</div>`+A.ach.map(wR).join("");if(A.gif.length)h+=`<div class="dgh">🎁 もらいもの</div>`+A.gif.map(wR).join("")}
   else if(s==="tag")h+=grpTag(all,wR);else if(s==="price")h+=byPrice(all,wR);
-  else h+=`<div class="dgh">🛒 お店で買える<small style="font-weight:normal">（シリーズの関連アイテムなど）</small></div>`+A.buy.map(wR).join("")+`<div class="dgh">🏆 実績で手に入る</div>`+A.ach.map(wR).join("")+(A.gif.length?`<div class="dgh">🎁 もらったもの</div>`+A.gif.map(wR).join(""):"");
+  else h+=`<div class="dgh">🛒 お店で買える<small style="font-weight:normal">（シリーズの関連アイテムなど）</small></div>`+A.buy.map(wR).join("")+`<div class="dgh">🏆 実績で手に入る</div>`+A.ach.map(wR).join("")+(A.gif.length?`<div class="dgh">🎁 もらいもの</div>`+A.gif.map(wR).join(""):"");
   wl.innerHTML=h}}catch(e){}return r}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-srt]");if(!b)return;e.stopPropagation();if(b.dataset.srt==="o")R.osrt=b.dataset.sv;else R.wsrt=b.dataset.sv;try{rdeco()}catch(_){}},true);
 try{document.head.insertAdjacentHTML("beforeend",`<style>.srtb{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:11.5px;margin:2px 0 8px;color:var(--mut)}.srtb button{font-size:11.5px;padding:3px 9px;border-radius:999px}.srtb button.on{background:#7b4fd0;color:#fff;border-color:#7b4fd0}</style>`)}catch(e){}
