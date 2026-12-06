@@ -206,7 +206,7 @@ return r}}
 /* ===== 年齢を出さないお客さん／雲紅亭の好きなフレーバーをレモンに ===== */
 const NOAGE=["雲紅亭珍光","有馬 佑亮","さんてぃ","野郎シーシャ会"];
 function noAge(c){return c.job==="人外"||c.job==="シーシャ屋"||NOAGE.includes(c.name)}
-function ukoFix(){try{(G.cs||[]).forEach(c=>{if(c.name==="雲紅亭珍光"&&c.fl!==4)c.fl=4;if(c.sp==="kyo"&&c.bye==="ありがとうございました")c.bye="精進しろ"/* 京の帰りのセリフ */;if(c.name==="山本 悠斗"&&c.age===22)c.age=25/* 図鑑No.2の年齢 */})}catch(e){}}
+function ukoFix(){try{(G.cs||[]).forEach(c=>{if(c.name==="雲紅亭珍光"&&c.fl!==4)c.fl=4;if(c.sp==="kyo"&&c.bye==="ありがとうございました")c.bye="精進しろ"/* 京の帰りのセリフ */;if(c.name==="山本 悠斗"&&c.age===22)c.age=25/* 図鑑No.2の年齢 */;if(c.name==="まちゅぴちゅ"&&c.age===20)c.age=21/* 図鑑No.126の年齢 */})}catch(e){}}
 ukoFix();setTimeout(ukoFix,1500);{const _sc10=sched;sched=function(){ukoFix();return _sc10.apply(this,arguments)}}{const _rd10=rdex;rdex=function(){ukoFix();return _rd10.apply(this,arguments)}}
 
 /* ===== 趣味の変更（今のセーブにも反映） ===== */
