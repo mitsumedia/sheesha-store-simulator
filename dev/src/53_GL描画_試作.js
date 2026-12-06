@@ -98,9 +98,7 @@ if(GLD.frame%240===0){for(const[L,b]of GLD.cache){if(GLD.frame-(b.u||0)>480){try
 {const _sdg=scnDraw;scnDraw=function(k){if(glOn()&&glInit()){try{glFrame(k);return true}catch(e){GLR.fail=1;GLD.on=0;try{console.error("GL",e)}catch(_){}}}return _sdg.apply(this,arguments)}}
 
 /* ===== GL描画を全員の標準に：設定（模様替えカードの下）にON/OFFスイッチ。GLの時は回転の刻みや先読みはいらない ===== */
-{const _mcg=mvCard;mvCard=function(){_mcg.apply(this,arguments);const c=$("#mvcard");if(!c||$("#gltg"))return;const on=glOn(),ng=GLR.fail;
-c.insertAdjacentHTML("beforeend",`<div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px"><div style="flex:1">🎮 GL描画<span style="color:var(--mut)">（${ng?"この端末では使えません":"スマホのGPUで描いて、なめらか・軽くします。表示がおかしい時はOFFに"}）</span></div><button id="gltg" class="${on?"on":""}" style="flex:none"${ng?" disabled":""}>${on?"ON":"OFF"}</button></div>`)}}
-document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#gltg")){e.stopPropagation();if(GLR.fail)return;G.glOff=glOn()?1:0;save();try{SCNC.key="";BGK="";SCP.length=0;BGP.length=0}catch(_){}const t=$("#gltg");if(t&&t.parentNode)t.parentNode.remove();mvCard();try{toast(G.glOff?"GL描画をOFFにしました":"GL描画をONにしました")}catch(_){}}},true);
+/* （設定のGL描画スイッチは廃止：GL描画は常にON） */
 
 /* GLの時も、線で描く飾り（ネオンのヤシの木の葉）は上から描く */
 function glVecDraw(k){if(typeof SVEC==="undefined")return;const D=G.decor||[];for(const dd of D){if(!SVEC[dd.id])continue;const x=DEC.find(q=>q.id===dd.id);if(!x)continue;const ox=dd.tx*6,oy=dd.ty*6;
