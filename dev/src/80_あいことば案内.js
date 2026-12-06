@@ -6,7 +6,7 @@ const AGK="shisha_ag_dabuapo",AGIMG="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAA
 #agarw{position:fixed;z-index:130;pointer-events:none;transform:translateX(-50%);text-align:center}#agarw .b{display:inline-block;background:#ff5fa8;color:#fff;font-weight:900;font-size:14px;padding:7px 12px;border-radius:12px;white-space:nowrap;box-shadow:0 3px 0 #9c2a63}#agarw.up{display:flex;flex-direction:column-reverse;align-items:center}#agarw .a{font-size:26px;line-height:1;animation:agb .7s ease-in-out infinite alternate}
 @keyframes agb{from{transform:translateY(0)}to{transform:translateY(6px)}}`;document.head.appendChild(st)}
 function agDone(){try{localStorage.setItem(AGK,"1")}catch(e){}}
-function agReady(){try{return G&&G.tut>=3&&!TUT&&R.phase==="prep"&&!R.vis&&!document.getElementById("mtw")&&!document.getElementById("sysm")&&!document.getElementById("tutarw")&&!document.getElementById("agw")&&($("#ov")||{}).hidden!==false&&!$("#sheet").classList.contains("open")}catch(e){return false}}
+function agReady(){try{/* 新しく始めた人は、チュートリアルが終わって1日目の営業を終えてから */return G&&G.tut>=99&&(G.day||1)>=2&&!TUT&&R.phase==="prep"&&!R.vis&&!document.getElementById("mtw")&&!document.getElementById("sysm")&&!document.getElementById("tutarw")&&!document.getElementById("agw")&&($("#ov")||{}).hidden!==false&&!$("#sheet").classList.contains("open")}catch(e){return false}}
 function agShow(){agDone();const w=document.createElement("div");w.id="agw";w.innerHTML='<div class="bx"><img src="'+AGIMG+'" alt=""><div class="bt"><button class="no">あとで</button><button class="go">🎁 受け取りに行く</button></div></div>';document.body.appendChild(w);
  w.querySelector(".no").onclick=()=>w.remove();w.querySelector(".go").onclick=()=>{w.remove();agGuide()}}
 /* 矢印で案内：1=☰ 2=⚙️（その他） 3=データ・お知らせ 4=あいことば */
