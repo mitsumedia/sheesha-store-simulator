@@ -34,3 +34,7 @@ try{EXLOOK[30]=Object.assign({},EXLOOK[30],{aura:"#ffd54a",pants:"#e8b923",shoe:
 /* 今のセーブデータの EX30 も ネ申 に */
 function gmFix(){try{const c=(G.cs||[]).find(c=>c.ex&&c.exn===30),d=EXD[29];if(c&&c.name!==d.name)Object.assign(c,{name:d.name,job:d.job,sex:d.sex,ls:d.ls.slice(),hb:d.hb})}catch(e){}}
 gmFix();setTimeout(gmFix,1500);{const _ld=typeof exInit==="function"?exInit:null;if(_ld)exInit=function(){const r=_ld.apply(this,arguments);gmFix();return r}}
+/* ===== ネ申の来店：図鑑フルコンプ（2号店を開いて全員の図鑑100%）の7日後に必ず来る。正体が分かった後は1日1%。おかわりはしない ===== */
+spChk=function(){const sp=G.cs.find(c=>c.ex&&c.exn===30);if(!sp||G.gmDay!=null||!G.s2||!spOk())return;G.gmDay=(G.day|0)+7;sp.act=1;log("⚡ 図鑑がコンプリートした…どこからか、まばゆい気配がする")};
+{const _sc=sched;sched=function(){try{const c=G.cs.find(c=>c.ex&&c.exn===30);if(c&&G.gmDay!=null&&(G.day|0)>=G.gmDay&&!(G.shF||[]).some(x=>x.i===c.i)&&(!G.spB||Math.random()<.01))G.shF=(G.shF||[]).concat([{d:G.day,i:c.i}])}catch(e){}return _sc.apply(this,arguments)}}
+{const _rp=refP;refP=function(c){if(c&&c.ex&&c.exn===30)return -1;return _rp.apply(this,arguments)}}

@@ -185,7 +185,7 @@ G.cs.forEach(c=>{if(!c.ex)return;const d=EXD[c.exn-1];if(d&&d.gx)GIFT[c.i]=DEC.f
 if(G.s2)G.cs.forEach(c=>{if(c.ex&&c.exn<30)c.act=1});spChk()}
 function spOk(){return G.cs.filter(c=>!c.ex).every(c=>lv(c)>=NL)&&G.cs.filter(c=>c.ex&&c.exn<30).every(c=>lv(c)>=NL)}
 function spChk(){const sp=G.cs.find(c=>c.ex&&c.exn===30);if(sp&&!sp.act&&G.s2&&spOk()){sp.act=1;log("⚡ 2号店に、まばゆいお客さんが来るようになったらしい…")}}
-function exChk(p){const c=p&&p.c;if(!c||!c.ex||lv(c)<NL)return;
+function exChk(p){const c=p&&p.c;if(!c||!c.ex||(lv(c)<NL&&!(c.exn===30&&!G.spB)))return;
 if(c.est>=0&&!(G.exg||[]).includes(c.est)){G.exg=(G.exg||[]).concat([c.est]);const t=EXSTN[c.est];setTimeout(()=>say(p,"いつもありがとう。これ、お店に使ってください"),1600);log("🎁 "+nm(c)+" さんから"+t+"をもらった！（模様替えの壁紙・床から選べます）");try{toast("🎁 "+t+"をもらった！",3500)}catch(e){}save()}
 if(c.exn===30&&!G.spB){G.spB=1;ivAdd({t:"d",id:"gx_30"});setTimeout(()=>say(p,"日本一のシーシャ屋はキミだよ"),800);log("⚡ ？？？の正体は「ネ申」だった。ネ申から「黄金のシーシャ」をもらった！（📦 持ち物へ）");
 setTimeout(()=>{try{log("⚡ ネ申は、まばゆい光になって消えた…");leaveNow(p);p.gone=1}catch(e){}},4200);save()}

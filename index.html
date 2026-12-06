@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🗑 データをリセットする</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 2.0.14</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 2.0.15</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -2208,7 +2208,7 @@ tmul=w=>{const[d,n]=sh(w);return d+n>0?(d*wD+n*wN)/(d+n):0},
 at=w=>{const[d,n]=sh(w||"any"),night=d+n>0?Math.random()<n*wN/(d*wD+n*wN):lN>0,a=night?Math.max(o,N):o,b2=night?e:Math.min(e,N);let t,k=0;do{t=a+Math.floor(Math.random()*Math.max(1,b2-a));k++}while(used.has(t)&&k<80);if(R.minAt&&t<R.minAt&&e>R.minAt)t=R.minAt+Math.floor(Math.random()*(e-R.minAt));used.add(t);return t},
 ok=w=>w!==null&&tmul(w)>0;
 const AC=G.cs.filter(k=>k.act),sc=(14+Math.max(0,AC.length-14)*.3)/Math.max(1,AC.length)*stF();
-const pr=k=>k.ex?(G.at2&&k.act?(k.met?.4:.25)*(k.exn===30?(G.spB?.25:.5):1):0):!k.act||(G.s2&&G.s2.mgr===k.i)||(R.hallo&&(k.rar|0)>=4)?0:spx(k)?k.freq/7*(k.job==="シーシャ屋"&&k.met?k.repeat:1):k.quit||(k.banM!=null&&G.month<=k.banM)?0:(k.met?(k.ret?k.freq/7:.12):k.first*.5*(locM().f||1))*mult(k)*DEMAND*locM().d*WDM[G.wd]*(fc?1:wxm())*(k.bst?1.3:1)*sc*([6,9,2].includes(MN[G.month%12])?.75:1)*(typeof evM==="function"?evM():1);
+const pr=k=>k.ex?(G.at2&&k.act?(k.exn===30?0:(k.met?.4:.25))/* ネ申は別の決まりで来る（81_） */:0):!k.act||(G.s2&&G.s2.mgr===k.i)||(R.hallo&&(k.rar|0)>=4)?0:spx(k)?k.freq/7*(k.job==="シーシャ屋"&&k.met?k.repeat:1):k.quit||(k.banM!=null&&G.month<=k.banM)?0:(k.met?(k.ret?k.freq/7:.12):k.first*.5*(locM().f||1))*mult(k)*DEMAND*locM().d*WDM[G.wd]*(fc?1:wxm())*(k.bst?1.3:1)*sc*([6,9,2].includes(MN[G.month%12])?.75:1)*(typeof evM==="function"?evM():1);
 GROUPS.forEach(m=>{const ks=m.map(i=>G.cs[i]);ks.forEach(k=>taken.add(k.i));const w=jobWin(ks[0]);if(ok(w)&&ks.every(k=>k.act&&!k.quit&&ok(jobWin(k)))&&Math.random()<ks.reduce((s,k)=>s+pr(k),0)/ks.length*tmul(w)*(ks.length>=3&&G.furn.some(F=>F.k==="b")?1.2:1))R.sched.push({at:at(w),m:ks})});
 (G.shF||[]).filter(x=>x.d<=G.day).forEach(x=>{const k=G.cs[x.i];if(!k||taken.has(k.i))return;taken.add(k.i);k.act=1;R.sched.push({at:at("any"),m:[k]})});G.shF=(G.shF||[]).filter(x=>x.d>G.day);
 const so=G.cs.filter(k=>k.act&&k.g<0).sort(()=>Math.random()-.5);
@@ -3439,7 +3439,7 @@ G.cs.forEach(c=>{if(!c.ex)return;const d=EXD[c.exn-1];if(d&&d.gx)GIFT[c.i]=DEC.f
 if(G.s2)G.cs.forEach(c=>{if(c.ex&&c.exn<30)c.act=1});spChk()}
 function spOk(){return G.cs.filter(c=>!c.ex).every(c=>lv(c)>=NL)&&G.cs.filter(c=>c.ex&&c.exn<30).every(c=>lv(c)>=NL)}
 function spChk(){const sp=G.cs.find(c=>c.ex&&c.exn===30);if(sp&&!sp.act&&G.s2&&spOk()){sp.act=1;log("⚡ 2号店に、まばゆいお客さんが来るようになったらしい…")}}
-function exChk(p){const c=p&&p.c;if(!c||!c.ex||lv(c)<NL)return;
+function exChk(p){const c=p&&p.c;if(!c||!c.ex||(lv(c)<NL&&!(c.exn===30&&!G.spB)))return;
 if(c.est>=0&&!(G.exg||[]).includes(c.est)){G.exg=(G.exg||[]).concat([c.est]);const t=EXSTN[c.est];setTimeout(()=>say(p,"いつもありがとう。これ、お店に使ってください"),1600);log("🎁 "+nm(c)+" さんから"+t+"をもらった！（模様替えの壁紙・床から選べます）");try{toast("🎁 "+t+"をもらった！",3500)}catch(e){}save()}
 if(c.exn===30&&!G.spB){G.spB=1;ivAdd({t:"d",id:"gx_30"});setTimeout(()=>say(p,"日本一のシーシャ屋はキミだよ"),800);log("⚡ ？？？の正体は「ネ申」だった。ネ申から「黄金のシーシャ」をもらった！（📦 持ち物へ）");
 setTimeout(()=>{try{log("⚡ ネ申は、まばゆい光になって消えた…");leaveNow(p);p.gone=1}catch(e){}},4200);save()}
@@ -3688,7 +3688,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="2.0.14";
+const GVER="2.0.15";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -9255,6 +9255,10 @@ try{EXLOOK[30]=Object.assign({},EXLOOK[30],{aura:"#ffd54a",pants:"#e8b923",shoe:
 /* 今のセーブデータの EX30 も ネ申 に */
 function gmFix(){try{const c=(G.cs||[]).find(c=>c.ex&&c.exn===30),d=EXD[29];if(c&&c.name!==d.name)Object.assign(c,{name:d.name,job:d.job,sex:d.sex,ls:d.ls.slice(),hb:d.hb})}catch(e){}}
 gmFix();setTimeout(gmFix,1500);{const _ld=typeof exInit==="function"?exInit:null;if(_ld)exInit=function(){const r=_ld.apply(this,arguments);gmFix();return r}}
+/* ===== ネ申の来店：図鑑フルコンプ（2号店を開いて全員の図鑑100%）の7日後に必ず来る。正体が分かった後は1日1%。おかわりはしない ===== */
+spChk=function(){const sp=G.cs.find(c=>c.ex&&c.exn===30);if(!sp||G.gmDay!=null||!G.s2||!spOk())return;G.gmDay=(G.day|0)+7;sp.act=1;log("⚡ 図鑑がコンプリートした…どこからか、まばゆい気配がする")};
+{const _sc=sched;sched=function(){try{const c=G.cs.find(c=>c.ex&&c.exn===30);if(c&&G.gmDay!=null&&(G.day|0)>=G.gmDay&&!(G.shF||[]).some(x=>x.i===c.i)&&(!G.spB||Math.random()<.01))G.shF=(G.shF||[]).concat([{d:G.day,i:c.i}])}catch(e){}return _sc.apply(this,arguments)}}
+{const _rp=refP;refP=function(c){if(c&&c.ex&&c.exn===30)return -1;return _rp.apply(this,arguments)}}
 </script></body></html>
 
 </body></html>
