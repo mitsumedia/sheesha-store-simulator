@@ -5,10 +5,13 @@ const AGK="shisha_ag_dabuapo",AGIMG="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAA
 #agw .bt{display:flex;gap:8px;padding:12px}#agw button{flex:1;padding:12px 6px;border-radius:12px;font-weight:900;font-size:15px;border:0}#agw .go{background:#19b89c;color:#fff;box-shadow:0 4px 0 #0d6e5c}#agw .no{background:#e8e0d0;color:#5a4632}
 #agarw{position:fixed;z-index:130;pointer-events:none;transform:translateX(-50%);text-align:center}#agarw .b{display:inline-block;background:#ff5fa8;color:#fff;font-weight:900;font-size:14px;padding:7px 12px;border-radius:12px;white-space:nowrap;box-shadow:0 3px 0 #9c2a63}#agarw.up{display:flex;flex-direction:column-reverse;align-items:center}#agarw .a{font-size:26px;line-height:1;animation:agb .7s ease-in-out infinite alternate}
 @keyframes agb{from{transform:translateY(0)}to{transform:translateY(6px)}}`;document.head.appendChild(st)}
-function agDone(){try{localStorage.setItem(AGK,"1")}catch(e){}}
+/* 双林檎単品希望Tをまだ持っていない人に、1日1回まで出す。「もう表示しない」で止められる */
+const agToday=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+function agDone(){try{localStorage.setItem(AGK+"_d",agToday())}catch(e){}}
+function agSkip(){try{if(typeof owHas==="function"&&owHas("t21"))return true;return localStorage.getItem(AGK+"_never")==="1"||localStorage.getItem(AGK+"_d")===agToday()}catch(e){return false}}
 function agReady(){try{/* 新しく始めた人は、チュートリアルが終わって1日目の営業を終えてから */return G&&G.tut>=99&&(G.day||1)>=2&&!TUT&&R.phase==="prep"&&!R.vis&&!document.getElementById("mtw")&&!document.getElementById("sysm")&&!document.getElementById("tutarw")&&!document.getElementById("agw")&&($("#ov")||{}).hidden!==false&&!$("#sheet").classList.contains("open")}catch(e){return false}}
-function agShow(){agDone();const w=document.createElement("div");w.id="agw";w.innerHTML='<div class="bx"><img src="'+AGIMG+'" alt=""><div class="bt"><button class="no">あとで</button><button class="go">🎁 受け取りに行く</button></div></div>';document.body.appendChild(w);
- w.querySelector(".no").onclick=()=>w.remove();w.querySelector(".go").onclick=()=>{w.remove();agGuide()}}
+function agShow(){agDone();const w=document.createElement("div");w.id="agw";w.innerHTML='<div class="bx"><div style="padding:12px 10px 8px;text-align:center;font-weight:900;font-size:17px;color:#2a1f4a">🎁 双林檎単品希望Tシャツ、<br>もう受け取った？</div><img src="'+AGIMG+'" alt=""><div class="bt"><button class="no">あとで</button><button class="go">🎁 受け取りに行く</button></div><div style="text-align:center;padding:0 0 12px"><button class="nv" style="background:none;border:0;color:#8a7a68;font-size:13px;text-decoration:underline;padding:4px">もう表示しない</button></div></div>';document.body.appendChild(w);
+ w.querySelector(".no").onclick=()=>w.remove();w.querySelector(".nv").onclick=()=>{try{localStorage.setItem(AGK+"_never","1")}catch(e){}w.remove()};w.querySelector(".go").onclick=()=>{w.remove();agGuide()}}
 /* 矢印で案内：1=☰ 2=⚙️（その他） 3=データ・お知らせ 4=あいことば */
 let AGS=0;
 function agGuide(){AGS=1;let a=document.getElementById("agarw");if(!a){a=document.createElement("div");a.id="agarw";a.innerHTML='<div class="b"></div><div class="a">⬇</div>';document.body.appendChild(a)}agTick()}
@@ -23,4 +26,4 @@ function agTick(){if(!AGS)return;const a=document.getElementById("agarw");if(!a)
  if(t){const r=t.getBoundingClientRect(),up=AGS===4;a.classList.toggle("up",up);a.querySelector(".a").textContent=up?"⬆":"⬇";a.style.display=r.width?"":"none";/* 矢印は目標の真上（真下）に。吹き出しだけ画面からはみ出さないよう横にずらす */const cx0=r.left+r.width/2,bb=a.querySelector(".b"),bw=bb.offsetWidth;let off=0;if(cx0-bw/2<8)off=8-(cx0-bw/2);else if(cx0+bw/2>innerWidth-8)off=innerWidth-8-(cx0+bw/2);bb.style.transform="translateX("+off+"px)";a.style.left=cx0+"px";a.style.top=(up?r.bottom+2:r.top-a.offsetHeight-2)+"px";a.querySelector(".b").textContent=msg}else a.style.display="none";
  setTimeout(agTick,200)}
 document.addEventListener("click",e=>{if(AGS===4&&e.target.closest&&e.target.closest("#giftb2"))agEnd()},true);
-{let n=0;const iv=setInterval(()=>{n++;let done=false;try{done=localStorage.getItem(AGK)==="1"}catch(e){}if(done||n>600){clearInterval(iv);return}if(n>=3&&agReady()){clearInterval(iv);agShow()}},1000)}
+{let n=0;const iv=setInterval(()=>{n++;let done=false;try{done=agSkip()}catch(e){}if(done||n>600){clearInterval(iv);return}if(n>=3&&agReady()){clearInterval(iv);agShow()}},1000)}
