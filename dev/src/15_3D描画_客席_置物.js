@@ -12,7 +12,7 @@ const dep=(v,k)=>{const h=(v[5]||1)/2;return(v[0]+h)*k.cx+(v[1]+h)*k.cy+(v[2]+h)
 function box(a,x,y,z,w,d,h,c){for(let i=0;i<w;i++)for(let j=0;j<d;j++)for(let k=0;k<h;k++)a.push([x+i,y+j,z+k,c])}
 /* 大きさの違うボクセルが混ざったリスト用：同じ大きさの6方向がすべて埋まっている内側のボクセルを省く */
 function cullS(a){const K=(x,y,z,s)=>Math.round(x*4)+","+Math.round(y*4)+","+Math.round(z*4)+","+s,S=new Set(a.map(v=>K(v[0],v[1],v[2],v[5]||1)));
-return a.filter(v=>{const s=v[5]||1,x=v[0],y=v[1],z=v[2];return!(S.has(K(x+s,y,z,s))&&S.has(K(x-s,y,z,s))&&S.has(K(x,y+s,z,s))&&S.has(K(x,y-s,z,s))&&S.has(K(x,y,z+s,s))&&S.has(K(x,y,z-s,s)))})}
+return a.filter(v=>{const s=v[5]||1,x=v[0],y=v[1],z=v[2];/* Tシャツのロゴなど、とても小さいボクセルは消さない */if(s<.2)return true;return!(S.has(K(x+s,y,z,s))&&S.has(K(x-s,y,z,s))&&S.has(K(x,y+s,z,s))&&S.has(K(x,y-s,z,s))&&S.has(K(x,y,z+s,s))&&S.has(K(x,y,z-s,s)))})}
 /* 座っている人は、カメラが変わるまで1枚の絵にして使い回す（毎フレームのボクセル描画を減らす） */
 function sprPush(pc,a,pos){if(typeof document==="undefined"||!document.createElement){pc.l.forEach(v=>a.push(v));return}
 GLS.push({pos,fn:k=>{const ck=[k.s.toFixed(3),k.rx.toFixed(4),k.ry.toFixed(4),k.ux.toFixed(4),k.uy.toFixed(4),k.uz.toFixed(4),dpr].join();
