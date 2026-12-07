@@ -105,8 +105,8 @@ function rdecoSer(){sOwnInit();const toraOk=STORA.it.some(id=>{const x=WP.find(q
   if(s.rel&&s.rel.length){const rl=s.rel.map(id=>WP.find(q=>q.id===id)).filter(Boolean);if(rl.length)h+=`<div class="dgh">関連アイテム<small style="font-weight:normal">（シリーズの数には入りません）</small></div>`+rl.map(wpIt).join("")}}
  $("#dl").innerHTML=h}
 function rdecoGift(){const rev={};for(const i in GIFT){const x=GIFT[i];if(x)rev[x.id]=+i}const L=DEC.filter(x=>x.u&&x.u[0]==="gift"||String(x.id).startsWith("gx_")).concat(WP.filter(x=>x.u&&x.u[0]==="gift"));
- const got=L.filter(x=>(G.gfN&&G.gfN[x.id])||sOwn(x.id));let h=`<div class="dgh">🎁 もらいもの　${got.length}/${L.length}<small style="font-weight:normal">（お客さんやシーシャ屋さんからのプレゼント。持ち物から飾れます）</small></div>`;
- h+=got.map(x=>{const w=WP.includes(x),ic=w?(x.img||wpThumb(x)):decIcon(x.id),c=rev[x.id]!=null&&G.cs?G.cs[rev[x.id]]:null,from=c?nm(c):"";return`<div class="it dit">${ic?`<img src="${ic}" alt="" style="object-fit:contain">`:""}<span>${esc(x.n)}${w?" ［壁］":""}<small>${from?esc(from)+" さんから":""}</small></span></div>`}).join("");
+ const got=L.filter(x=>(G.gfN&&G.gfN[x.id])||sOwn(x.id));let h=`<div class="dgh">🎁 もらいもの　${got.length}/${L.length}<small style="font-weight:normal">（お客さんやシーシャ屋さんからのプレゼント。タップすると持ち物から取り出して飾れます）</small></div>`;
+ h+=got.map(x=>{const w=WP.includes(x),ic=w?(x.img||wpThumb(x)):decIcon(x.id),c=rev[x.id]!=null&&G.cs?G.cs[rev[x.id]]:null,from=c?nm(c):"",inv=(G.inv||[]).some(it=>it.t!=="f"&&it.id===x.id);return`<div class="it dit" data-gift="${esc(x.id)}" style="cursor:pointer">${ic?`<img src="${ic}" alt="" style="object-fit:contain">`:""}<span>${esc(x.n)}${w?" ［壁］":""}<small>${from?esc(from)+" さんから":""}${inv?'<br><b style="color:#2e9d4f">📦 タップで飾る</b>':"<br>飾ってあります"}</small></span></div>`}).join("");
  if(got.length<L.length)h+=`<div class="m" style="font-size:12px;margin:6px 2px">まだもらっていない物が ${L.length-got.length} 個あります。常連さんと仲良くなるともらえるかも</div>`;return h}
 rdecoList=function(){rdecoSer()};
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-dser]");if(!b)return;R.dser=b.dataset.dser;try{rdeco()}catch(_){}});

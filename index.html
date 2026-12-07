@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🗑 データをリセットする</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 2.0.22</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 2.0.23</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -3688,7 +3688,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="2.0.22";
+const GVER="2.0.23";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -7438,8 +7438,8 @@ function rdecoSer(){sOwnInit();const toraOk=STORA.it.some(id=>{const x=WP.find(q
   if(s.rel&&s.rel.length){const rl=s.rel.map(id=>WP.find(q=>q.id===id)).filter(Boolean);if(rl.length)h+=`<div class="dgh">関連アイテム<small style="font-weight:normal">（シリーズの数には入りません）</small></div>`+rl.map(wpIt).join("")}}
  $("#dl").innerHTML=h}
 function rdecoGift(){const rev={};for(const i in GIFT){const x=GIFT[i];if(x)rev[x.id]=+i}const L=DEC.filter(x=>x.u&&x.u[0]==="gift"||String(x.id).startsWith("gx_")).concat(WP.filter(x=>x.u&&x.u[0]==="gift"));
- const got=L.filter(x=>(G.gfN&&G.gfN[x.id])||sOwn(x.id));let h=`<div class="dgh">🎁 もらいもの　${got.length}/${L.length}<small style="font-weight:normal">（お客さんやシーシャ屋さんからのプレゼント。持ち物から飾れます）</small></div>`;
- h+=got.map(x=>{const w=WP.includes(x),ic=w?(x.img||wpThumb(x)):decIcon(x.id),c=rev[x.id]!=null&&G.cs?G.cs[rev[x.id]]:null,from=c?nm(c):"";return`<div class="it dit">${ic?`<img src="${ic}" alt="" style="object-fit:contain">`:""}<span>${esc(x.n)}${w?" ［壁］":""}<small>${from?esc(from)+" さんから":""}</small></span></div>`}).join("");
+ const got=L.filter(x=>(G.gfN&&G.gfN[x.id])||sOwn(x.id));let h=`<div class="dgh">🎁 もらいもの　${got.length}/${L.length}<small style="font-weight:normal">（お客さんやシーシャ屋さんからのプレゼント。タップすると持ち物から取り出して飾れます）</small></div>`;
+ h+=got.map(x=>{const w=WP.includes(x),ic=w?(x.img||wpThumb(x)):decIcon(x.id),c=rev[x.id]!=null&&G.cs?G.cs[rev[x.id]]:null,from=c?nm(c):"",inv=(G.inv||[]).some(it=>it.t!=="f"&&it.id===x.id);return`<div class="it dit" data-gift="${esc(x.id)}" style="cursor:pointer">${ic?`<img src="${ic}" alt="" style="object-fit:contain">`:""}<span>${esc(x.n)}${w?" ［壁］":""}<small>${from?esc(from)+" さんから":""}${inv?'<br><b style="color:#2e9d4f">📦 タップで飾る</b>':"<br>飾ってあります"}</small></span></div>`}).join("");
  if(got.length<L.length)h+=`<div class="m" style="font-size:12px;margin:6px 2px">まだもらっていない物が ${L.length-got.length} 個あります。常連さんと仲良くなるともらえるかも</div>`;return h}
 rdecoList=function(){rdecoSer()};
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-dser]");if(!b)return;R.dser=b.dataset.dser;try{rdeco()}catch(_){}});
@@ -9305,6 +9305,19 @@ function tbmBits(b){if(b.d)return b;const W=b[0],H=b[1],hx=b[2],o=new Uint8Array
  if(!TBM[t].d)TBM[t]=tbmBits(TBM[t]);const B=TBM[t],S=.0235,x0=2-B.w*S/2,z0=t===22?7.4:7.2;
  for(let r=0;r<B.h;r++)for(let q=0;q<B.w;q++)if(B.d[r*B.w+q])Q4(x0+q*S,FY+.02,z0-r*S,"#f4f4f0",S);
  Q4(1.94,FY+.03,7.62,"#e9dcc0",.125)}catch(e){}}}
+/* ===== もらいもの一覧から、そのまま飾れるようにする（2.0.23）
+   ・もらいものをタップ → 持ち物から「取り出す」と同じ状態にしてメニューを閉じる
+   ・もう店内に飾ってある物は、模様替えで動かせることを知らせる
+   ・装飾のボタンの列で「📦 持ち物」を「🪴 置物」のすぐ後ろに移す（横スクロールで隠れないように） ===== */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-gift]");if(!b)return;e.stopPropagation();
+ try{ivInit();const id=b.dataset.gift,i=G.inv.findIndex(it=>it.t!=="f"&&it.id===id);
+  const x=DEC.find(q=>q.id===id)||WP.find(q=>q.id===id),n=x?x.n:"";
+  if(i<0){toast("「"+esc(n)+"」はもう店内に飾ってあります（開店前に 🔧 模様替え で動かせます）",2800);return}
+  const it=G.inv[i],t=ivTool(it);if(R.tool==="mv"){try{mvOff()}catch(_){}}
+  R.tool=t;R.ivp={i,tool:t};R.dcat="inv";R.ivc=it.t;
+  const sh=$("#sheet");if(sh)sh.classList.remove("open");try{rdeco()}catch(_){}
+  toast(it.t==="w"?"📦「"+esc(n)+"」を選びました。店内の壁をタップして飾ってください":"📦「"+esc(n)+"」を選びました。店内の空いているマスをタップして置いてください",3000)}catch(err){console.error(err)}},true);
+(function(){const mv=()=>{document.querySelectorAll(".dcat").forEach(r=>{const o=r.querySelector("[data-dc=obj]"),v=r.querySelector("[data-dc=inv]");if(o&&v&&o.nextElementSibling!==v)o.after(v)})};try{mv()}catch(e){}document.addEventListener("click",()=>{try{mv()}catch(e){}},true)})();
 </script></body></html>
 
 </body></html>
