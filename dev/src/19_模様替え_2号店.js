@@ -87,17 +87,19 @@ ${mg?`<button data-s2m="-1" style="width:100%;margin-top:8px">店長をやめて
 function s2Enter(){G.s2p=0;s2Swap(true);if(G.ow)G.ow.acted=1;if(G.wx[G.wd]==="typhoon")G.wx[G.wd]="sun";ovOff();save();hud();rown&&rown();
 const mg=s2Mg();log("🏪 2号店にやってきた。準備ができたら「営業開始」！");
 ov(`<div class="card"><b>🏪 2号店に来ました</b><div style="font-size:13px;margin:8px 0;line-height:1.6">${G.s2.free?"最初の営業です。客席と置物は、2号店で最初に営業するまで制限なく置けます。<br>客席を置かないと営業できません。":"内装を整えて「営業開始」を押そう。"}${mg?"<br>店長の"+esc(nm(mg))+"さんが待っていました。":""}</div><button id="s2ok" class="on" style="width:100%">OK</button></div>`)}
-function s2Finish(mode,en){const s2=G.s2;G.s2r={mode,sales:en?en.sales:0,vis:en?en.visits:0};if(mode==="visit"&&en&&!en.closed){s2.lsv=en.sales;s2.free=0}G.s2m=G.month;G.s2p=0}
-function s2Acc(){const s2=G.s2,r=G.s2r||{mode:"off"},days=MDAYS[G.month%12],st=s2.st||{},mg=s2Mg();if(s2.rest&&r.mode!=="visit")return{rest:1,net:0,mode:"rest"};
-const m=mgSf(mg);let sales=0,auto=0,base=0;if(r.mode==="visit"){sales=r.sales;base=sales*(days-1)}else if(r.mode==="auto")base=(s2.lsv||0)*.8*days;auto=Math.round(base*m);const wage=r.mode==="off"?0:Math.max(S2WMIN,Math.round(base*(mg?.1:.2)));
+function s2Finish(mode,en){const s2=G.s2;G.s2r={mode,sales:en?en.sales:0,vis:en?en.visits:0};if(mode==="visit"&&en&&!en.closed){s2.lsv=en.sales;s2.free=0;const nr=Math.max(0,en.sales-(R.st&&R.st.regS||0));s2.lsH=(s2.lsH||[]).concat([nr]).slice(-3)}G.s2m=G.month;G.s2p=0}
+function s2Acc(){const s2=G.s2,r=G.s2r||{mode:"off"},days=MDAYS[G.month%12],st=s2.st||{},mg=s2Mg();if(s2.rep==null)s2.rep=20;const rep0=s2.rep,repUp=d=>{if(s2.repM!==G.month){s2.repM=G.month;s2.rep=Math.max(10,Math.min(100,s2.rep+d))}};
+if(s2.rest&&r.mode!=="visit"){repUp(-10);return{rest:1,net:0,mode:"rest",rep0,rep:s2.rep}}
+const lsH=(s2.lsH&&s2.lsH.length)?s2.lsH:[s2.lsv||0],avg=lsH.reduce((a,b)=>a+b,0)/lsH.length,rp=rep0/100;
+const m=mgSf(mg);let sales=0,auto=0,base=0;if(r.mode==="visit"){sales=r.sales;base=avg*rp*(days-1)}else if(r.mode==="auto")base=avg*.8*rp*days;auto=Math.round(base*m);const wage=r.mode==="off"?0:Math.max(S2WMIN,Math.round(base*(mg?.1:.2)));
 const e2=st.extra||0,seats=(st.furn||[]).reduce((a,F)=>a+((SDEF[F.k]||{n:0}).n),0),tot=sales+auto,
 rent=G.month===s2.m0?0:Math.round((RENT0+RENT_BLK*e2)*(st.loc&&typeof areaZ==="function"&&typeof AREA!=="undefined"?AREA[areaZ(st.loc)].r:locM().r)/1000)*1000,util=Math.round((UTIL0+UTIL_BLK*e2)*Math.max(.4,1+.1*(Math.max(1,(st.close??G.close??26)-(st.open??G.open??14))-10)))+SEATU*seats,tc=sales+Math.max(0,Math.round(base*(m-(mg?.1:.2)))),flv=Math.round(tc*FLV),coal=Math.round(tc*.03),
 net=auto-wage-rent-util-flv-coal,pf=tot-wage-rent-util-flv-coal;
-if(mg){s2.red=pf<0?(s2.red||0)+1:0;if(s2.red>=3)s2.ask=1}else s2.red=0;
-return{mode:r.mode,mg:mg?nm(mg):"",ty:mg?MGT[mgType(mg)][0]:"アルバイト",m:Math.round(m*100)/100,sales,auto,wage,rent,util,flv,coal,net,pf,vis:r.vis||0}}
+if(mg){s2.red=pf<0?(s2.red||0)+1:0;if(s2.red>=3)s2.ask=1}else s2.red=0;repUp(r.mode==="visit"?15:r.mode==="auto"?(mg&&mgType(mg)===1?8:5):-10);
+return{mode:r.mode,mg:mg?nm(mg):"",ty:mg?MGT[mgType(mg)][0]:"アルバイト",m:Math.round(m*100)/100,sales,auto,wage,rent,util,flv,coal,net,pf,vis:r.vis||0,rep0,rep:s2.rep}}
 function s2Rows(r,row){let h="";const x=r.s2;if(x){h+=`<div style="height:6px"></div><div class="m" style="font-size:12px;font-weight:700">🏪 2号店</div>`;
-if(x.rest)h+=row("休業中","¥0");else{h+=row(x.mode==="visit"?"見回りの日の売上（来店"+x.vis+"人）":x.mode==="auto"?"店長に任せた":"今月は開けなかった",x.mode==="visit"?yen(x.sales):"—");
-h+=row((x.mg?"店長 "+esc(x.mg)+"（"+x.ty+"×"+x.m+"）":"アルバイト（×"+(x.m||.7)+"）")+"の営業",x.mode==="off"?"¥0":"+"+yen(x.auto),"pos");if(x.wage)h+=row("人件費"+(x.mg?"（店長 "+esc(x.mg)+"）":"（アルバイト）"),"-"+yen(x.wage),"neg");
+if(x.rest)h+=row("休業中","¥0")+(x.rep0!=null?row("2号店の評判",x.rep0+"% → "+x.rep+"%"):"");else{h+=row(x.mode==="visit"?"見回りの日の売上（来店"+x.vis+"人）":x.mode==="auto"?"店長に任せた":"今月は開けなかった",x.mode==="visit"?yen(x.sales):"—");
+if(x.rep0!=null)h+=row("2号店の評判",x.rep0+"% → "+x.rep+"%");h+=row((x.mg?"店長 "+esc(x.mg)+"（"+x.ty+"×"+x.m+"）":"アルバイト（×"+(x.m||.7)+"）")+"の営業",x.mode==="off"?"¥0":"+"+yen(x.auto),"pos");if(x.wage)h+=row("人件費"+(x.mg?"（店長 "+esc(x.mg)+"）":"（アルバイト）"),"-"+yen(x.wage),"neg");
 h+=row(x.rent?"家賃":"家賃（初月フリーレント）","-"+yen(x.rent),"neg")+row("水道光熱費","-"+yen(x.util),"neg")+row("フレーバー代・炭代","-"+yen(x.flv+x.coal),"neg")+row("2号店の収支",(x.pf>=0?"+":"")+yen(x.pf),x.pf<0?"neg":"pos")}}
 if(r.resc)h+=`<div style="height:6px"></div>`+row("🤝 常連さんのカンパ（救済融資）","+"+yen(r.resc),"pos")+`<div class="m" style="font-size:11px">お店は続けられます。返済が終わるまで、置物は月3個までになります</div>`;
 if(G.s2&&!G.over)h+=`<div id="expc2" style="margin-top:6px"></div>`;return h}
