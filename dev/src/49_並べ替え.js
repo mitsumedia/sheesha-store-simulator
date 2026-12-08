@@ -34,3 +34,6 @@ try{document.head.insertAdjacentHTML("beforeend",`<style>.srtb{display:flex;flex
 {const _es=evStart;evStart=function(){const r=_es.apply(this,arguments);try{if(R.evE&&R.evE.id===47&&G.motoI){const forced=R.evEF;R.evE=null;R.evAt=null;R.evEF=0;const c=G.cs[G.motoI];if(forced&&c&&!c.quit){R.motoSoon=c;log("🛠 元恋人はもう図鑑にいるので、本人（"+c.name+"）が来店します")}}}catch(e){}return r}}
 
 {const _sc=sched;sched=function(){const r=_sc.apply(this,arguments);try{const c=R.motoSoon;if(c){R.motoSoon=null;R.sched.push({at:G.open*60+(R.late||0)+10,m:[c]});R.sched.sort((a,b)=>a.at-b.at)}}catch(e){}return r}}
+/* ===== 元恋人：プレイ30〜60日目のどこかで必ず1回来る。すでに30日目を過ぎている人は、これから1〜7日のうちに来る ===== */
+{const _es2=evStart;evStart=function(){let mf=0;try{const done=G.motoI||(G.evDex||{})[47];if(!done){if(G.motoED==null)G.motoED=(G.day|0)>=30?(G.day|0)+1+Math.floor(Math.random()*7):30+Math.floor(Math.random()*31);if((G.day|0)>=G.motoED&&!R.evRunForce){R.evRunForce=47;mf=1}}}catch(e){}
+ const r=_es2.apply(this,arguments);if(mf)R.evEF=0;return r}}
