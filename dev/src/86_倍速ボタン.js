@@ -1,0 +1,4 @@
+/* ===== 倍速ボタンを見やすく：不透明の丸＋白ふち、速さごとに色（×1 紺／×2 オレンジ／×4 赤／⏸ 灰） ===== */
+{const st=document.createElement("style");st.textContent=`html body #bar .spd{box-shadow:none!important;border-radius:50%!important;background:transparent!important;backdrop-filter:none!important}
+html body #bar .spd button.on{background:#2b2440!important;color:#fff!important;border:3px solid #fff!important;font-weight:900!important;font-size:18px!important;opacity:1!important;box-shadow:0 3px 8px rgba(0,0,0,.35)!important;backdrop-filter:none!important;text-shadow:none!important}
+html body #bar .spd button.on[data-s="2"]{background:#e8890c!important}html body #bar .spd button.on[data-s="4"]{background:#e04848!important}html body #bar .spd button.on[data-s="0"]{background:#6b6878!important}`;document.head.appendChild(st)}
