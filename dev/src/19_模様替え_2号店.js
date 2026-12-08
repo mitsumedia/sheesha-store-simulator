@@ -54,10 +54,10 @@ try{furnRebuild()}catch(e){}
 
 /* ===== 2号店 ===== */
 function s1v(k){return(G.at2&&G.s1st?G.s1st[k]:G[k])||0}
-const S2K=["fl","furn","decor","wall","fcl","wcl","extra","exN","plm","pln","spm","spn","loc","dirt","rev"],S2COST=10000000,S2ASK=15000000,S2DEX=100;
+const S2K=["fl","furn","decor","wall","fcl","wcl","extra","exN","plm","pln","spm","spn","loc","dirt","rev","open","close"],S2COST=10000000,S2ASK=15000000,S2DEX=100;
 const s2Pick=()=>{const o={};S2K.forEach(k=>{if(G[k]!==undefined)o[k]=G[k]});return o};
-function s2Swap(to2,nob){if(!G.s2||!!G.at2===!!to2)return;if(to2){G.s1st=s2Pick();S2K.forEach(k=>delete G[k]);Object.assign(G,G.s2.st||{});delete G.s2.st;G.at2=1}else{G.s2.st=s2Pick();S2K.forEach(k=>delete G[k]);Object.assign(G,G.s1st||{});delete G.s1st;G.at2=0}
-if(!G.fl)G.fl=DEFFL();G.furn=G.furn||[];G.decor=G.decor||[];G.wall=G.wall||[];G.extra=G.extra||0;syncFl();if(!nob){furnRebuild();build();R.camVer++;try{rdeco()}catch(e){}hud()}}
+function s2Swap(to2,nob){if(!G.s2||!!G.at2===!!to2)return;if(to2){G.s1st=s2Pick();S2K.forEach(k=>delete G[k]);Object.assign(G,G.s2.st||{});delete G.s2.st;G.at2=1;if(G.open==null)G.open=G.s1st.open;if(G.close==null)G.close=G.s1st.close}else{G.s2.st=s2Pick();S2K.forEach(k=>delete G[k]);const h2=G.s2.st||{};Object.assign(G,G.s1st||{});delete G.s1st;G.at2=0;if(G.open==null)G.open=h2.open;if(G.close==null)G.close=h2.close}
+try{const a=$("#op"),b=$("#cl");if(a&&G.open!=null)a.value=G.open;if(b&&G.close!=null)b.value=G.close;if(typeof rhrs==="function")rhrs()}catch(e){}if(!G.fl)G.fl=DEFFL();G.furn=G.furn||[];G.decor=G.decor||[];G.wall=G.wall||[];G.extra=G.extra||0;syncFl();if(!nob){furnRebuild();build();R.camVer++;try{rdeco()}catch(e){}hud()}}
 const s2Ok=()=>!G.s2&&dexN()>=S2DEX;
 const mgType=c=>c.pe%3;const MGT=[["接客型","売上は月によって少し上下（×0.95〜1.15）・人件費は売上の10%（最低30万円）"],["職人型","売上が安定（×1.0）・人件費は売上の10%（最低30万円）"],["ムードメーカー型","売上の波が大きい（×0.7〜1.5）・人件費は売上の10%（最低30万円）"]];
 const mgMul=c=>{if(!c)return .5;const t=mgType(c);return t===1?.9:t===0?.85+Math.random()*.2:.6+Math.random()*.8};
@@ -91,7 +91,7 @@ function s2Finish(mode,en){const s2=G.s2;G.s2r={mode,sales:en?en.sales:0,vis:en?
 function s2Acc(){const s2=G.s2,r=G.s2r||{mode:"off"},days=MDAYS[G.month%12],st=s2.st||{},mg=s2Mg();if(s2.rest&&r.mode!=="visit")return{rest:1,net:0,mode:"rest"};
 const m=mgSf(mg);let sales=0,auto=0,base=0;if(r.mode==="visit"){sales=r.sales;base=sales*(days-1)}else if(r.mode==="auto")base=(s2.lsv||0)*.8*days;auto=Math.round(base*m);const wage=r.mode==="off"?0:Math.max(S2WMIN,Math.round(base*(mg?.1:.2)));
 const e2=st.extra||0,seats=(st.furn||[]).reduce((a,F)=>a+((SDEF[F.k]||{n:0}).n),0),tot=sales+auto,
-rent=G.month===s2.m0?0:Math.round((RENT0+RENT_BLK*e2)*(st.loc&&typeof areaZ==="function"&&typeof AREA!=="undefined"?AREA[areaZ(st.loc)].r:locM().r)/1000)*1000,util=Math.round((UTIL0+UTIL_BLK*e2)*Math.max(.4,1+.1*(hrsNow()-10)))+SEATU*seats,tc=sales+Math.max(0,Math.round(base*(m-(mg?.1:.2)))),flv=Math.round(tc*FLV),coal=Math.round(tc*.03),
+rent=G.month===s2.m0?0:Math.round((RENT0+RENT_BLK*e2)*(st.loc&&typeof areaZ==="function"&&typeof AREA!=="undefined"?AREA[areaZ(st.loc)].r:locM().r)/1000)*1000,util=Math.round((UTIL0+UTIL_BLK*e2)*Math.max(.4,1+.1*(Math.max(1,(st.close??G.close??26)-(st.open??G.open??14))-10)))+SEATU*seats,tc=sales+Math.max(0,Math.round(base*(m-(mg?.1:.2)))),flv=Math.round(tc*FLV),coal=Math.round(tc*.03),
 net=auto-wage-rent-util-flv-coal,pf=tot-wage-rent-util-flv-coal;
 if(mg){s2.red=pf<0?(s2.red||0)+1:0;if(s2.red>=3)s2.ask=1}else s2.red=0;
 return{mode:r.mode,mg:mg?nm(mg):"",ty:mg?MGT[mgType(mg)][0]:"アルバイト",m:Math.round(m*100)/100,sales,auto,wage,rent,util,flv,coal,net,pf,vis:r.vis||0}}
