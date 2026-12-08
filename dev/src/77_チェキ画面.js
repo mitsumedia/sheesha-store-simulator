@@ -24,3 +24,7 @@ try{const st=document.createElement("style");st.textContent=`#ckp .ckrl{grid-col
 {const _sk=scnKey;scnKey=function(){return _sk.apply(this,arguments)+"|"+TX+","+TY}}
 {let BT="";const _db=drawBG;drawBG=function(){const t=TX+","+TY;if(t!==BT){BT=t;BGK=""}return _db.apply(this,arguments)}}
 {const _cd2=chekiDraw;chekiDraw=function(){const p=window.PF_OFF;window.PF_OFF=1;try{return _cd2.apply(this,arguments)}finally{window.PF_OFF=p;BGK="";try{R.camVer++}catch(e){}}}}
+/* ===== 置物でいっぱいのお店でも「次の場所」で場所が変わるように：空いた2マスが無い時は、床を順番に回って、その場所の置物を一時的に下げて撮る ===== */
+{const _sp=ckSpots;ckSpots=function(){const L=_sp.apply(this,arguments);if(L.length>=3)return L;const F=FLT.slice().sort((a,b)=>(b[1]-a[1])||(a[0]-b[0])).filter(([x,y])=>FLS.has((x+1)+","+y)),pick=[],seen=new Set(L.map(p=>p.join()));for(const p of F){if(seen.has(p.join()))continue;if(pick.every(q=>Math.abs(q[0]-p[0])+Math.abs(q[1]-p[1])>=3))pick.push(p);if(pick.length>=6)break}return L.concat(pick)}}
+{const _cd3=chekiDraw;chekiDraw=function(cv,c,pi){let dsv=null;try{const pose=CKP[pi]&&CKP[pi][1];if(pose&&!pose.sit){const SPS=ckSpots(),i=SPS.length?(((R.ckSp||0)%SPS.length)+SPS.length)%SPS.length:0,s=SPS[i];if(s){const[x,y]=s,hit=d=>d.tx>=x-1&&d.tx<=x+2&&d.ty>=y&&d.ty<=y+2;if((G.decor||[]).some(hit)){dsv=G.decor;G.decor=G.decor.filter(d=>!hit(d));build()}}}}catch(e){}
+ try{return _cd3.apply(this,arguments)}finally{if(dsv){G.decor=dsv;try{build()}catch(e){}}/* 撮ったあとは、店の床・壁の絵を必ず作り直す（レイアウト崩れ防止） */try{GLR.sk="";GLR.wk="";BGK="";FAR.k="";R.camVer++}catch(e){}}}}
