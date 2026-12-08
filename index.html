@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🗑 データをリセットする</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 2.0.23</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 2.0.24</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -3688,7 +3688,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="2.0.23";
+const GVER="2.0.24";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -9319,6 +9319,14 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   const sh=$("#sheet");if(sh)sh.classList.remove("open");try{rdeco()}catch(_){}
   toast(it.t==="w"?"📦「"+esc(n)+"」を選びました。店内の壁をタップして飾ってください":"📦「"+esc(n)+"」を選びました。店内の空いているマスをタップして置いてください",3000)}catch(err){console.error(err)}},true);
 (function(){const mv=()=>{document.querySelectorAll(".dcat").forEach(r=>{const o=r.querySelector("[data-dc=obj]"),v=r.querySelector("[data-dc=inv]");if(o&&v&&o.nextElementSibling!==v)o.after(v)})};try{mv()}catch(e){}document.addEventListener("click",()=>{try{mv()}catch(e){}},true)})();
+/* ===== メニューで置物を選んだ時、「置く ▶」の横に「📦 しまう」。押すとその場で買って持ち物へ（メニューは閉じない） ===== */
+{const st=document.createElement("style");st.textContent="#fmb button.iv{flex:1.3;background:#fff7e0!important;color:#8a5a00!important;border-color:#d4a017!important;font-size:14px!important}";document.head.appendChild(st)}
+function fmIvBtn(){const bb=$("#fmb");if(!bb)return;let b=bb.querySelector("[data-fb=iv]");if(!b){b=document.createElement("button");b.dataset.fb="iv";b.className="iv";b.hidden=true;bb.insertBefore(b,bb.querySelector("[data-fb=go]"))}
+ const go=bb.querySelector("[data-fb=go]"),id=FMTAB==="deco"?FMSEL.deco:null,by=id&&go&&!go.hidden?ivBuyInfo(id):null;b.hidden=!by;if(by)b.textContent="📦 しまう ¥"+by.p.toLocaleString()}
+{const _fb=fmBtn;fmBtn=function(){const r=_fb.apply(this,arguments);try{fmIvBtn()}catch(e){}return r}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#fmb [data-fb=iv]");if(!b)return;e.stopPropagation();e.preventDefault();
+ const id=FMSEL.deco;if(!id)return;const by=ivBuyInfo(id);if(!by)return;const sv=R.tool,inv0=(G.inv||[]).length;R.tool=id;const t=document.createElement("button");t.id="ivbuy";t.hidden=true;document.body.appendChild(t);try{t.click()}finally{t.remove()}
+ if((G.inv||[]).length>inv0){toast("📦 「"+by.n+"」をしまいました");R.tool=null}else R.tool=sv;setTimeout(()=>{try{if(FMSEL.deco===id&&$("#sheet").classList.contains("open"))fmBtn("置く ▶");else fmIvBtn()}catch(_){}},0)},true);
 </script></body></html>
 
 </body></html>
