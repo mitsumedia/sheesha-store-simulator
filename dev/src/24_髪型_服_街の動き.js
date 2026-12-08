@@ -156,7 +156,7 @@ function areaScn(z){const xs=SFLT().map(t=>t[0]),ys=SFLT().map(t=>t[1]),L=Math.m
   for(let i=SCN.length-1;i>=0;i--){const b=SCN[i];if(b.y+b.d>T-40&&b.y<T-1&&b.t!==2)SCN.splice(i,1)}
   const VY=T-17,VX0=L-160,VX1=Rr+160,vn0=SCN.length;for(let x=VX0;x<VX1;x+=14){bx(x,VY+1,0,1.6,6,13,"#b0aaa2",0)}
   for(let x=VX0;x<VX1;x+=14){bx(x,VY,13,14,8,1.4,"#c9c3bb",0);for(const ry of[VY+1.6,VY+3.2,VY+4.8,VY+6.4])bx(x,ry,14.4,14,.3,.25,"#9e9e9e",0);bx(x,VY-.3,14.4,14,.3,1.4,"#d7d2cb",0);bx(x,VY+8,14.4,14,.3,1.4,"#d7d2cb",0)}
-  for(let x=VX0;x<VX1;x+=28){bx(x,VY+.2,15.8,.3,.3,5,"#78909c",0);bx(x,VY+.2,20.6,.3,7.6,.3,"#78909c",0)}SCN.slice(vn0).forEach(b=>b.keep=1);
+  for(let x=VX0;x<VX1;x+=28){bx(x,VY+.2,15.8,.3,.3,5,"#78909c",0);bx(x,VY+.2,20.6,.3,7.6,.3,"#78909c",0)}SCN.slice(vn0).forEach(b=>{b.keep=1;b.kx=(L+Rr)/2;b.ky=b.y+b.d/2});/* 高架は店の手前側に来る向きなら、店の幅に関係なく丸ごと切り取る */
   gr(L-58,Y0,23,Y1-Y0,"#d6d2cc");for(let y=Y0;y<Y1;y+=4)gr(L-58,y,23,.3,"#c4bfb8");gr(L-54,MY-14,13,28,"#9e9e9e");gr(L-51,MY-11,7,22,"#81c784");
   bx(L-84,T-12,0,24,36,13,"#efebe9",2,"#9fc3d9");bx(L-85,T-13,13,26,38,1.5,"#37474f",2);bx(L-76,T+2,14.5,4,4,9,"#efebe9",2);bx(L-72.2,T+3,18,.4,2,2,"#ffffff",2);bx(L-72.1,T+3.6,18.4,.4,.8,.8,"#212121",2);bx(L-60.4,T-2,8,.4,16,2.6,"#1565c0",2,0,1);
   for(let y=B;y<B+40;y+=10){bx(L-38,y,0,.5,.5,4.5,"#757575",2);bx(L-38.8,y-.4,4.5,2,1.6,1.4,"#f9a825",2)}GRD.base="#8a8178"}
