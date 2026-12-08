@@ -74,7 +74,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("#loc0");if(!b)re
 function canAct(){const o=G.ow;return!!(o&&R.phase==="prep"&&!o.acted&&G.setup&&!G.over&&!(G.last&&!G.last.seen))}
 function showMorning(){if(!canAct())return;if(typeof evMorning==="function"&&evMorning())return;const snsL=(evx().sns||0)>G.day;const o=G.ow,w=WXI[G.wx[G.wd]],e=G.ev[G.wd],ty=G.wx[G.wd]==="typhoon",bt=(k,ic,t,d,ok)=>`<button data-o="${k}" ${ok?"":"disabled"} style="width:100%;text-align:left;margin-top:6px"><b>${ic} ${t}</b><small style="display:block;color:var(--mut)">${d}</small></button>`;
 ov(`<div class="card"><b>🌅 開店前：今日の行動を選ぼう</b><div class="m" style="font-size:12px;margin:4px 0 8px">${MN[G.month%12]}月${WD[G.wd]}曜　${w[0]} ${w[1]}${e?"／"+esc(e.n):""}　所持金 ${moneyTxt(G.money)}</div>
-<div class="grid" style="grid-template-columns:repeat(5,1fr);font-size:12px"><div>知名度<br><b>${Math.round(o.fame)}</b></div><div>スター性<br><b>${o.star}</b></div><div>技術<br><b>${sk1(o.skill)}</b></div><div>フォロワー<br><b>${o.fol.toLocaleString()}</b></div></div>
+<div class="grid" style="grid-template-columns:repeat(5,1fr);font-size:12px"><div>知名度<br><b>${sk1(o.fame)}</b></div><div>スター性<br><b>${o.star}</b></div><div>技術<br><b>${sk1(o.skill)}</b></div><div>フォロワー<br><b>${o.fol.toLocaleString()}</b></div></div>
 ${bt("sns","📱","SNS更新（無料）",snsL?"スマホが壊れていて更新できない（あと"+((evx().sns)-G.day)+"日）":"知名度とフォロワーが上がる。たまにバズる。更新しない日はフォロワーが減ります",!snsL)}
 ${bt("prac","🔥","シーシャの練習（¥500）","技術が上がって、美味しい一本が出やすくなる（"+tierTxt(o.skill)+"）",G.money>=500)}
 
