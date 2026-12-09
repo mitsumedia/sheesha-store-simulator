@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🗑 データをリセットする</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 2.0.41</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 2.0.42</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -2254,7 +2254,7 @@ G.fls=G.fls||{};mix.forEach(i=>G.fls[i]=(G.fls[i]||0)+1);p.mix=mix;const mn=mixN
 if(p.sh)p.sh.rem=p.rem;log((refill?"🔁 おかわり ":p.sh?"💨 シェア ":"💨 ")+nm(c)+"："+mn+(fav?(spx(c)?"（好物入り）":"（好物入り❤️ 親密度アップ）"):"")+" ¥"+pr)}
 /* 退店処理：満足度でリピート/来なくなる確率が変わる */
 function endVisit(c,p){if(spx(c)){if(p&&c.i!==83&&c.bye&&String(c.bye).trim()){NOGOBI=1;sayX(p,c.bye);NOGOBI=0}c.ret=1;c.quit=0;c.hp=c.up=0;c.fp=(c.job==="シーシャ屋"&&(c.vn||0)>=3?100:0);return}c.fp+=3;const lo=Math.max(1,Math.ceil(c.tl/3));
-if(p){if(p.tp<lo){c.up=Math.min(100,c.up+5);c.hp=Math.max(0,c.hp-2);say(p,rnd(LS));log("😶 "+nm(c)+" は話しかけてもらえず物足りなさそう…")}else if(p.tp<=c.tl){c.hp=Math.min(100,c.hp+3);if(Math.random()<.5)say(p,rnd(LG))}}
+if(p){if(p.tp<lo){c.up=Math.min(100,c.up+5);c.hp=Math.max(0,c.hp-2);say(p,rnd((typeof xmL==="function"?xmL(c,"LS",LS):LS)));log("😶 "+nm(c)+" は話しかけてもらえず物足りなさそう…")}else if(p.tp<=c.tl){c.hp=Math.min(100,c.hp+3);if(Math.random()<.5)say(p,rnd((typeof xmL==="function"?xmL(c,"LG",LG):LG)))}}
 const m=(c.hp-c.up)/800;c.ret=Math.random()<Math.min(.97,c.repeat*mult(c)*(typeof revB==="function"?revB(2):1)*(1+m)*(locM().rp||1))?1:0;
 if(c.up>=80&&Math.random()<(c.up-75)/150){c.quit=1;c.ret=0;log("💔 "+nm(c)+" はもう来なくなりそう…")}}
 function leaveNow(p){const c=p.c;if(p.st==="out")return;if(p.st==="sit"&&p.dl>0&&!p.drk){p.trip=p.dl;p.dl=0;p.drk=1;resolveDrink(p,1)}if(p.st==="peek"||p.st==="peekw"){p.st="out";p.path=[[-6,15]];return}if(p.seat.p===p)p.seat.p=null;const wasIn=p.st==="in";p.st="out";if(!wasIn)R.lastLeft={c,t:R.t};p.path=p.x<2?[[-6,15]]:[[p.x,15],[2,15],[-6,15]];if(!wasIn)endVisit(c,p);if(!wasIn&&c.i===83){p.uk={n:0,ph:"r0",w:0,op:p.x<2?[[-11,15],[-11,UKO]]:[[p.x,15],[2,15],[-11,15],[-11,UKO]]};p.path=[];NOGOBI=1;sayX(p,"アラシタ");NOGOBI=0;log("🚪 "+nm(c)+"：アラシタ")}}
@@ -2271,8 +2271,8 @@ function resolveDrink(p,nw){const c=p.c,d=DR[c.fd],have=G.menu.includes(d.id),dn
 const n=Math.max(1,p.trip||1),xn=n>1?"×"+n:"",talky=Math.random()<.2,take=x=>{R.st.drinks+=n;R.st.dc=(R.st.dc||0)+x.p*n};
 if(have){take(d);c.hp=Math.min(100,c.hp+2);if(talky)say(p,rnd(DY).replace("{d}",dn));log("🥤 "+nm(c)+"："+(lv(c)>=4?d.n:"ドリンク")+(n>1?xn:"を1本"))}
 else{const alt=G.menu.map(id=>DR.find(x=>x.id===id));
-if(alt.length){const x=rnd(alt);take(x);c.hp=Math.min(100,c.hp+1);c.up=Math.min(100,c.up+1);if(talky)say(p,rnd(DS).replace("{d}",dn).replace("{a}",lv(c)>=4?x.n:"別のドリンク"));R.st.miss++;log("🥤 "+nm(c)+"：好きなドリンクがなく"+(lv(c)>=4?x.n:"別のドリンク")+xn+"で我慢")}
-else if(spx(c)){}else{c.up=Math.min(100,c.up+3);R.st.miss++;if(talky)say(p,rnd(DE));log("😞 "+nm(c)+" は飲み物が何もなくて不満…")}}
+if(alt.length){const x=rnd(alt);take(x);c.hp=Math.min(100,c.hp+1);c.up=Math.min(100,c.up+1);if(talky)say(p,rnd((typeof xmL==="function"?xmL(c,"DS",DS):DS)).replace("{d}",dn).replace("{a}",lv(c)>=4?x.n:"別のドリンク"));R.st.miss++;log("🥤 "+nm(c)+"：好きなドリンクがなく"+(lv(c)>=4?x.n:"別のドリンク")+xn+"で我慢")}
+else if(spx(c)){}else{c.up=Math.min(100,c.up+3);R.st.miss++;if(talky)say(p,rnd((typeof xmL==="function"?xmL(c,"DE",DE):DE)));log("😞 "+nm(c)+" は飲み物が何もなくて不満…")}}
 if(nw)return;const sx=p.seat.px+2;p.st="ret";p.path=[[FX,15],[sx,15],[sx,p.seat.Y0+3]]}
 function move(p,dt){
 if(p.st==="drink"){p.dt-=dt;if(p.dt<=0)resolveDrink(p);return}
@@ -2293,7 +2293,7 @@ else if(Math.random()<.5*lm){addB(a.i,b.i,3);a.hp=Math.min(100,a.hp+1);b.hp=Math
 const TI=ORD.findIndex(o=>o[0]==="話しかけ適正回数");
 function talk(p){const c=p.c,b=lv(c);if(R.away!=null){log("店主は不在です…");return}if(p.st==="out"||p.st==="in"||p.st==="peek"||p.st==="peekw")return;c.taps++;p.tp=(p.tp||0)+1;const sh="";if(spx(c)){G.talkN=(G.talkN||0)+1;const cl=(c.ls||[]).filter(x=>x&&x.trim());NOGOBI=1;sayX(p,cl.length?rnd(cl):"……");NOGOBI=0;giftTry(p);return}
 if(c.moto){G.talkN=(G.talkN||0)+1;c.hp=Math.min(100,c.hp+1);NOGOBI=1;sayX(p,rnd(MOTOL));NOGOBI=0;return}
-if(p.tp>c.tl&&c.fp<40){c.up=Math.min(100,c.up+4);c.hp=Math.max(0,c.hp-1);say(p,rnd(LT)+sh);if(p.tp===c.tl+1){R.st.miss++;log("😣 "+nm(c)+" に話しかけすぎた…（不満）")};return}
+if(p.tp>c.tl&&c.fp<40){c.up=Math.min(100,c.up+4);c.hp=Math.max(0,c.hp-1);say(p,rnd((typeof xmL==="function"?xmL(c,"LT",LT):LT))+sh);if(p.tp===c.tl+1){R.st.miss++;log("😣 "+nm(c)+" に話しかけすぎた…（不満）")};return}
 {const tm=(p.seat&&p.seat.kind==="c"?1.5:1)*(G.focusD===G.day?1.5:1);c.fpx=(c.fpx||0)+tm;const w=Math.floor(c.fpx+1e-9);c.fp+=w*(c.ex&&c.exn!==31?4:1);c.fpx-=w}G.talkN=(G.talkN||0)+1;c.hp=Math.min(100,c.hp+1);if(p.seat&&p.seat.kind==="c"){c.hp=Math.min(100,c.hp+1)}say(p,line(c)+sh);if(c.fp>=50&&Math.random()<.01){const t=!flOpen(c.fl)&&FL[c.fl][2]<=flMax()+1?c.fl:flPick(Math.min(5,(c.rar||2)+1));if(t>=0&&!flOpen(t)){say(p,"「"+FL[t][0]+"」って知ってます？おいしいですよ");flUnlock(t,nm(c)+"に教わった")}}giftTry(p);if(lv(c)>b)log("📖 "+nm(c)+" の新しい情報が解禁！（図鑑）")}
 function endDay(){const s=R.st,dl=(R.dl||[]).slice();R.dl=null;evEnd(s);log(`—— ${MN[G.month%12]}月${WD[G.wd]}曜 終了：売上${yen(s.sales)} 来店${s.visits}人 取り逃し${s.lost}人 ドリンク${s.drinks}杯 不満${s.miss}件${s.q?"　味 まずい"+s.q[0]+"/通常"+s.q[1]+"/美味しい"+s.q[2]:""} ——`);
 
@@ -3691,7 +3691,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="2.0.41";
+const GVER="2.0.42";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -9473,6 +9473,24 @@ setTimeout(()=>{xmGive();xmGiveT()},2500);{const _h=hud;hud=function(){const r=_
 {const _rp=refP;refP=function(c){if(c&&c.exn===31)return -1;return _rp.apply(this,arguments)}}
 /* 満席で入れなかった時は、次の営業日にまた来る */
 {const _ar=arrive;arrive=function(m){const r=_ar.apply(this,arguments);try{if(m&&m.some(c=>c.exn===31)&&R.people.some(p=>p.c&&p.c.exn===31&&/^peek/.test(p.st))&&G.xm){G.xm.vk=null;log("🎅 満席でサンタさんが入れなかった…次の営業日にまた来るぞい")}}catch(e){}return r}}
+/* サンタ専用のセリフ */
+const XML={LG:["ホッホッホー、楽しいのう","今年もたくさんの子にプレゼントを配るぞい","おぬし、なかなか話し上手じゃのう"],LT:["すまんのう、少しひと休みさせてくれんか","ホッホ…ちとしゃべり疲れたわい","プレゼントのリストを見直したいんじゃが…"],LS:["今日は誰も話しかけてくれんのう…","ホッホー…ちと寂しいのう"],DS:["{d}はないのか…まあ、これで我慢するかのう"],DE:["のどがカラカラじゃ…"]};
+function xmL(c,k,def){return c&&c.exn===31&&XML[k]?XML[k]:def}
+{const _ar2=arrive;arrive=function(m){const r=_ar2.apply(this,arguments);try{if(m&&m.some(c=>c.exn===31)){const p=R.people.find(p=>p.c&&p.c.exn===31&&/^peek/.test(p.st));if(p)p.nl=["おや、満席かのう。また来るぞい"]}}catch(e){}return r}}
+/* トナカイのソリ：店の前まで来て止まり、サンタが帰るとまた走り去る */
+function xmSleighP(rider){const P=[],B=(x,y,z,w,d,h,c)=>P.push([x,y,z,w,d,h,c]),RD="#c62828",GD="#ffca28",BR="#8d6e63",DK="#5d4037";
+ B(.2,0,0,.4,7,.4,GD);B(3.4,0,0,.4,7,.4,GD);B(.2,6.6,.4,.4,.6,.8,GD);B(3.4,6.6,.4,.4,.6,.8,GD);
+ B(0,.5,1,4,5.5,1.6,RD);B(0,.5,2.6,4,1,2.2,RD);B(0,.5,4.6,4,1,.3,GD);B(0,6,1,4,.5,2,RD);B(-.1,.5,2.5,.2,5.5,.3,GD);B(3.9,.5,2.5,.2,5.5,.3,GD);
+ B(.5,1.6,2.6,1.4,1.4,1.4,"#43a047");B(.7,2.15,2.6,1,.3,1.45,GD);
+ if(rider){B(1.2,2.5,2.6,1.6,1.6,2.6,RD);B(1.2,2.5,3.1,1.6,1.6,.3,"#212121");B(1.3,2.6,5.2,1.4,1.4,1.4,"#f1c9a5");B(1.3,3.95,4.6,1.4,.3,1.3,"#fafafa");B(1.2,2.5,6.6,1.6,1.6,.4,"#fafafa");B(1.5,2.8,7,1,1,.9,RD);B(1.8,3.1,7.9,.4,.4,.4,"#fafafa")}
+ B(1.85,7,2,.3,2.2,.2,DK);B(1.4,9,1.6,1.2,3.2,1.4,BR);for(const[x,y]of[[1.4,9.2],[2.3,9.2],[1.4,11.7],[2.3,11.7]])B(x,y,0,.3,.3,1.6,DK);
+ B(1.55,11.9,2.8,.9,.9,1.4,BR);B(1.5,12.3,3.9,1,1.4,.9,BR);B(1.85,13.6,4.1,.3,.3,.3,"#ff1744");B(1.3,12.4,4.8,.2,.2,1.2,DK);B(2.5,12.4,4.8,.2,.2,1.2,DK);B(1,12.3,5.6,.5,.2,.2,DK);B(2.7,12.3,5.6,.5,.2,.2,DK);B(1.4,11.4,3.2,1.2,.3,.3,GD);
+ return P}
+const XMSL={id:"xmsleigh",n:"トナカイのソリ",k:"car",r:0,sp:16,l:14,mk:()=>xmSleighP(1)};
+{const _md=mbDraw;mbDraw=function(k){try{if(xmOn()&&typeof MB!=="undefined"&&mbOn()){const g=mbGeo(),c=G.cs&&G.cs.find(c=>c.exn===31);let m=MB.L.find(q=>q.T===XMSL);
+ const p=c&&R.people.find(q=>q.c===c&&!q.gone),due=c&&R.sched.find(e=>e.m.includes(c)),soon=due&&due.at-R.t<40;
+ if(!m&&(p||soon)){m={T:XMSL,s:1,x:g.L-13,y:p?15:Math.max(g.Y0-10,15-45),a:1,t:0,sp:16,tag:1,seen:1};MB.L.push(m)}
+ if(m){if(p||soon){if(m.y>=15-.01||(p&&!m.st)){m.y=15;m.sp=0;m.st=1}}else if(m.st===1){m.st=2;m.sp=16}m._P=xmSleighP(m.sp>0)}}}catch(e){}return _md.apply(this,arguments)}}
 </script></body></html>
 
 </body></html>

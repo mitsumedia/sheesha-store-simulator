@@ -85,7 +85,7 @@ G.fls=G.fls||{};mix.forEach(i=>G.fls[i]=(G.fls[i]||0)+1);p.mix=mix;const mn=mixN
 if(p.sh)p.sh.rem=p.rem;log((refill?"🔁 おかわり ":p.sh?"💨 シェア ":"💨 ")+nm(c)+"："+mn+(fav?(spx(c)?"（好物入り）":"（好物入り❤️ 親密度アップ）"):"")+" ¥"+pr)}
 /* 退店処理：満足度でリピート/来なくなる確率が変わる */
 function endVisit(c,p){if(spx(c)){if(p&&c.i!==83&&c.bye&&String(c.bye).trim()){NOGOBI=1;sayX(p,c.bye);NOGOBI=0}c.ret=1;c.quit=0;c.hp=c.up=0;c.fp=(c.job==="シーシャ屋"&&(c.vn||0)>=3?100:0);return}c.fp+=3;const lo=Math.max(1,Math.ceil(c.tl/3));
-if(p){if(p.tp<lo){c.up=Math.min(100,c.up+5);c.hp=Math.max(0,c.hp-2);say(p,rnd(LS));log("😶 "+nm(c)+" は話しかけてもらえず物足りなさそう…")}else if(p.tp<=c.tl){c.hp=Math.min(100,c.hp+3);if(Math.random()<.5)say(p,rnd(LG))}}
+if(p){if(p.tp<lo){c.up=Math.min(100,c.up+5);c.hp=Math.max(0,c.hp-2);say(p,rnd((typeof xmL==="function"?xmL(c,"LS",LS):LS)));log("😶 "+nm(c)+" は話しかけてもらえず物足りなさそう…")}else if(p.tp<=c.tl){c.hp=Math.min(100,c.hp+3);if(Math.random()<.5)say(p,rnd((typeof xmL==="function"?xmL(c,"LG",LG):LG)))}}
 const m=(c.hp-c.up)/800;c.ret=Math.random()<Math.min(.97,c.repeat*mult(c)*(typeof revB==="function"?revB(2):1)*(1+m)*(locM().rp||1))?1:0;
 if(c.up>=80&&Math.random()<(c.up-75)/150){c.quit=1;c.ret=0;log("💔 "+nm(c)+" はもう来なくなりそう…")}}
 function leaveNow(p){const c=p.c;if(p.st==="out")return;if(p.st==="sit"&&p.dl>0&&!p.drk){p.trip=p.dl;p.dl=0;p.drk=1;resolveDrink(p,1)}if(p.st==="peek"||p.st==="peekw"){p.st="out";p.path=[[-6,15]];return}if(p.seat.p===p)p.seat.p=null;const wasIn=p.st==="in";p.st="out";if(!wasIn)R.lastLeft={c,t:R.t};p.path=p.x<2?[[-6,15]]:[[p.x,15],[2,15],[-6,15]];if(!wasIn)endVisit(c,p);if(!wasIn&&c.i===83){p.uk={n:0,ph:"r0",w:0,op:p.x<2?[[-11,15],[-11,UKO]]:[[p.x,15],[2,15],[-11,15],[-11,UKO]]};p.path=[];NOGOBI=1;sayX(p,"アラシタ");NOGOBI=0;log("🚪 "+nm(c)+"：アラシタ")}}
@@ -102,8 +102,8 @@ function resolveDrink(p,nw){const c=p.c,d=DR[c.fd],have=G.menu.includes(d.id),dn
 const n=Math.max(1,p.trip||1),xn=n>1?"×"+n:"",talky=Math.random()<.2,take=x=>{R.st.drinks+=n;R.st.dc=(R.st.dc||0)+x.p*n};
 if(have){take(d);c.hp=Math.min(100,c.hp+2);if(talky)say(p,rnd(DY).replace("{d}",dn));log("🥤 "+nm(c)+"："+(lv(c)>=4?d.n:"ドリンク")+(n>1?xn:"を1本"))}
 else{const alt=G.menu.map(id=>DR.find(x=>x.id===id));
-if(alt.length){const x=rnd(alt);take(x);c.hp=Math.min(100,c.hp+1);c.up=Math.min(100,c.up+1);if(talky)say(p,rnd(DS).replace("{d}",dn).replace("{a}",lv(c)>=4?x.n:"別のドリンク"));R.st.miss++;log("🥤 "+nm(c)+"：好きなドリンクがなく"+(lv(c)>=4?x.n:"別のドリンク")+xn+"で我慢")}
-else if(spx(c)){}else{c.up=Math.min(100,c.up+3);R.st.miss++;if(talky)say(p,rnd(DE));log("😞 "+nm(c)+" は飲み物が何もなくて不満…")}}
+if(alt.length){const x=rnd(alt);take(x);c.hp=Math.min(100,c.hp+1);c.up=Math.min(100,c.up+1);if(talky)say(p,rnd((typeof xmL==="function"?xmL(c,"DS",DS):DS)).replace("{d}",dn).replace("{a}",lv(c)>=4?x.n:"別のドリンク"));R.st.miss++;log("🥤 "+nm(c)+"：好きなドリンクがなく"+(lv(c)>=4?x.n:"別のドリンク")+xn+"で我慢")}
+else if(spx(c)){}else{c.up=Math.min(100,c.up+3);R.st.miss++;if(talky)say(p,rnd((typeof xmL==="function"?xmL(c,"DE",DE):DE)));log("😞 "+nm(c)+" は飲み物が何もなくて不満…")}}
 if(nw)return;const sx=p.seat.px+2;p.st="ret";p.path=[[FX,15],[sx,15],[sx,p.seat.Y0+3]]}
 function move(p,dt){
 if(p.st==="drink"){p.dt-=dt;if(p.dt<=0)resolveDrink(p);return}
@@ -124,7 +124,7 @@ else if(Math.random()<.5*lm){addB(a.i,b.i,3);a.hp=Math.min(100,a.hp+1);b.hp=Math
 const TI=ORD.findIndex(o=>o[0]==="話しかけ適正回数");
 function talk(p){const c=p.c,b=lv(c);if(R.away!=null){log("店主は不在です…");return}if(p.st==="out"||p.st==="in"||p.st==="peek"||p.st==="peekw")return;c.taps++;p.tp=(p.tp||0)+1;const sh="";if(spx(c)){G.talkN=(G.talkN||0)+1;const cl=(c.ls||[]).filter(x=>x&&x.trim());NOGOBI=1;sayX(p,cl.length?rnd(cl):"……");NOGOBI=0;giftTry(p);return}
 if(c.moto){G.talkN=(G.talkN||0)+1;c.hp=Math.min(100,c.hp+1);NOGOBI=1;sayX(p,rnd(MOTOL));NOGOBI=0;return}
-if(p.tp>c.tl&&c.fp<40){c.up=Math.min(100,c.up+4);c.hp=Math.max(0,c.hp-1);say(p,rnd(LT)+sh);if(p.tp===c.tl+1){R.st.miss++;log("😣 "+nm(c)+" に話しかけすぎた…（不満）")};return}
+if(p.tp>c.tl&&c.fp<40){c.up=Math.min(100,c.up+4);c.hp=Math.max(0,c.hp-1);say(p,rnd((typeof xmL==="function"?xmL(c,"LT",LT):LT))+sh);if(p.tp===c.tl+1){R.st.miss++;log("😣 "+nm(c)+" に話しかけすぎた…（不満）")};return}
 {const tm=(p.seat&&p.seat.kind==="c"?1.5:1)*(G.focusD===G.day?1.5:1);c.fpx=(c.fpx||0)+tm;const w=Math.floor(c.fpx+1e-9);c.fp+=w*(c.ex&&c.exn!==31?4:1);c.fpx-=w}G.talkN=(G.talkN||0)+1;c.hp=Math.min(100,c.hp+1);if(p.seat&&p.seat.kind==="c"){c.hp=Math.min(100,c.hp+1)}say(p,line(c)+sh);if(c.fp>=50&&Math.random()<.01){const t=!flOpen(c.fl)&&FL[c.fl][2]<=flMax()+1?c.fl:flPick(Math.min(5,(c.rar||2)+1));if(t>=0&&!flOpen(t)){say(p,"「"+FL[t][0]+"」って知ってます？おいしいですよ");flUnlock(t,nm(c)+"に教わった")}}giftTry(p);if(lv(c)>b)log("📖 "+nm(c)+" の新しい情報が解禁！（図鑑）")}
 function endDay(){const s=R.st,dl=(R.dl||[]).slice();R.dl=null;evEnd(s);log(`—— ${MN[G.month%12]}月${WD[G.wd]}曜 終了：売上${yen(s.sales)} 来店${s.visits}人 取り逃し${s.lost}人 ドリンク${s.drinks}杯 不満${s.miss}件${s.q?"　味 まずい"+s.q[0]+"/通常"+s.q[1]+"/美味しい"+s.q[2]:""} ——`);
 

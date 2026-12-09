@@ -104,3 +104,21 @@ setTimeout(()=>{xmGive();xmGiveT()},2500);{const _h=hud;hud=function(){const r=_
 {const _rp=refP;refP=function(c){if(c&&c.exn===31)return -1;return _rp.apply(this,arguments)}}
 /* 満席で入れなかった時は、次の営業日にまた来る */
 {const _ar=arrive;arrive=function(m){const r=_ar.apply(this,arguments);try{if(m&&m.some(c=>c.exn===31)&&R.people.some(p=>p.c&&p.c.exn===31&&/^peek/.test(p.st))&&G.xm){G.xm.vk=null;log("🎅 満席でサンタさんが入れなかった…次の営業日にまた来るぞい")}}catch(e){}return r}}
+/* サンタ専用のセリフ */
+const XML={LG:["ホッホッホー、楽しいのう","今年もたくさんの子にプレゼントを配るぞい","おぬし、なかなか話し上手じゃのう"],LT:["すまんのう、少しひと休みさせてくれんか","ホッホ…ちとしゃべり疲れたわい","プレゼントのリストを見直したいんじゃが…"],LS:["今日は誰も話しかけてくれんのう…","ホッホー…ちと寂しいのう"],DS:["{d}はないのか…まあ、これで我慢するかのう"],DE:["のどがカラカラじゃ…"]};
+function xmL(c,k,def){return c&&c.exn===31&&XML[k]?XML[k]:def}
+{const _ar2=arrive;arrive=function(m){const r=_ar2.apply(this,arguments);try{if(m&&m.some(c=>c.exn===31)){const p=R.people.find(p=>p.c&&p.c.exn===31&&/^peek/.test(p.st));if(p)p.nl=["おや、満席かのう。また来るぞい"]}}catch(e){}return r}}
+/* トナカイのソリ：店の前まで来て止まり、サンタが帰るとまた走り去る */
+function xmSleighP(rider){const P=[],B=(x,y,z,w,d,h,c)=>P.push([x,y,z,w,d,h,c]),RD="#c62828",GD="#ffca28",BR="#8d6e63",DK="#5d4037";
+ B(.2,0,0,.4,7,.4,GD);B(3.4,0,0,.4,7,.4,GD);B(.2,6.6,.4,.4,.6,.8,GD);B(3.4,6.6,.4,.4,.6,.8,GD);
+ B(0,.5,1,4,5.5,1.6,RD);B(0,.5,2.6,4,1,2.2,RD);B(0,.5,4.6,4,1,.3,GD);B(0,6,1,4,.5,2,RD);B(-.1,.5,2.5,.2,5.5,.3,GD);B(3.9,.5,2.5,.2,5.5,.3,GD);
+ B(.5,1.6,2.6,1.4,1.4,1.4,"#43a047");B(.7,2.15,2.6,1,.3,1.45,GD);
+ if(rider){B(1.2,2.5,2.6,1.6,1.6,2.6,RD);B(1.2,2.5,3.1,1.6,1.6,.3,"#212121");B(1.3,2.6,5.2,1.4,1.4,1.4,"#f1c9a5");B(1.3,3.95,4.6,1.4,.3,1.3,"#fafafa");B(1.2,2.5,6.6,1.6,1.6,.4,"#fafafa");B(1.5,2.8,7,1,1,.9,RD);B(1.8,3.1,7.9,.4,.4,.4,"#fafafa")}
+ B(1.85,7,2,.3,2.2,.2,DK);B(1.4,9,1.6,1.2,3.2,1.4,BR);for(const[x,y]of[[1.4,9.2],[2.3,9.2],[1.4,11.7],[2.3,11.7]])B(x,y,0,.3,.3,1.6,DK);
+ B(1.55,11.9,2.8,.9,.9,1.4,BR);B(1.5,12.3,3.9,1,1.4,.9,BR);B(1.85,13.6,4.1,.3,.3,.3,"#ff1744");B(1.3,12.4,4.8,.2,.2,1.2,DK);B(2.5,12.4,4.8,.2,.2,1.2,DK);B(1,12.3,5.6,.5,.2,.2,DK);B(2.7,12.3,5.6,.5,.2,.2,DK);B(1.4,11.4,3.2,1.2,.3,.3,GD);
+ return P}
+const XMSL={id:"xmsleigh",n:"トナカイのソリ",k:"car",r:0,sp:16,l:14,mk:()=>xmSleighP(1)};
+{const _md=mbDraw;mbDraw=function(k){try{if(xmOn()&&typeof MB!=="undefined"&&mbOn()){const g=mbGeo(),c=G.cs&&G.cs.find(c=>c.exn===31);let m=MB.L.find(q=>q.T===XMSL);
+ const p=c&&R.people.find(q=>q.c===c&&!q.gone),due=c&&R.sched.find(e=>e.m.includes(c)),soon=due&&due.at-R.t<40;
+ if(!m&&(p||soon)){m={T:XMSL,s:1,x:g.L-13,y:p?15:Math.max(g.Y0-10,15-45),a:1,t:0,sp:16,tag:1,seen:1};MB.L.push(m)}
+ if(m){if(p||soon){if(m.y>=15-.01||(p&&!m.st)){m.y=15;m.sp=0;m.st=1}}else if(m.st===1){m.st=2;m.sp=16}m._P=xmSleighP(m.sp>0)}}}catch(e){}return _md.apply(this,arguments)}}
