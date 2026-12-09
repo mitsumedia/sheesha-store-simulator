@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🗑 データをリセットする</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 2.0.33</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 2.0.34</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -3311,7 +3311,7 @@ function s1v(k){return(G.at2&&G.s1st?G.s1st[k]:G[k])||0}
 const S2K=["fl","furn","decor","wall","fcl","wcl","extra","exN","plm","pln","spm","spn","loc","dirt","rev","open","close"],S2COST=10000000,S2ASK=15000000,S2DEX=100;
 const s2Pick=()=>{const o={};S2K.forEach(k=>{if(G[k]!==undefined)o[k]=G[k]});return o};
 function s2Swap(to2,nob){if(!G.s2||!!G.at2===!!to2)return;if(to2){G.s1st=s2Pick();S2K.forEach(k=>delete G[k]);Object.assign(G,G.s2.st||{});delete G.s2.st;G.at2=1;if(G.open==null)G.open=G.s1st.open;if(G.close==null)G.close=G.s1st.close}else{G.s2.st=s2Pick();S2K.forEach(k=>delete G[k]);const h2=G.s2.st||{};Object.assign(G,G.s1st||{});delete G.s1st;G.at2=0;if(G.open==null)G.open=h2.open;if(G.close==null)G.close=h2.close}
-try{const a=$("#op"),b=$("#cl");if(a&&G.open!=null)a.value=G.open;if(b&&G.close!=null)b.value=G.close;if(typeof rhrs==="function")rhrs()}catch(e){}if(!G.fl)G.fl=DEFFL();G.furn=G.furn||[];G.decor=G.decor||[];G.wall=G.wall||[];G.extra=G.extra||0;syncFl();if(!nob){furnRebuild();build();R.camVer++;try{rdeco()}catch(e){}hud()}}
+try{const a=$("#op"),b=$("#cl");if(a&&G.open!=null)a.value=G.open;if(b&&G.close!=null)b.value=G.close;if(typeof rhrs==="function")rhrs()}catch(e){}setTimeout(()=>{try{ratm()}catch(e){}},0);if(!G.fl)G.fl=DEFFL();G.furn=G.furn||[];G.decor=G.decor||[];G.wall=G.wall||[];G.extra=G.extra||0;syncFl();if(!nob){furnRebuild();build();R.camVer++;try{rdeco()}catch(e){}hud()}}
 const s2Ok=()=>!G.s2&&dexN()>=S2DEX;
 const mgType=c=>c.pe%3;const MGT=[["接客型","売上は月によって少し上下（×0.95〜1.15）・人件費は売上の10%（最低30万円）"],["職人型","売上が安定（×1.0）・人件費は売上の10%（最低30万円）"],["ムードメーカー型","売上の波が大きい（×0.7〜1.5）・人件費は売上の10%（最低30万円）"]];
 const mgMul=c=>{if(!c)return .5;const t=mgType(c);return t===1?.9:t===0?.85+Math.random()*.2:.6+Math.random()*.8};
@@ -3365,7 +3365,7 @@ c.innerHTML=o.length?`<div class="m" style="font-size:12px;margin-bottom:2px">�
 function s2Expand(k){if(G.loan.bal>0||!G.s2||G.s2.exm===G.month)return;s2Swap(true,1);const x=exOpts().o.find(q=>q.k===k);if(x){x.t.forEach(t=>{if(!G.fl.includes(t))G.fl.push(t)});G.extra+=x.t.length;G.exN=(G.exN||0)+1}s2Swap(false,1);syncFl();if(!x)return;
 G.loan.bal+=G.lotto?0:x.cost;G.loan.pay=Math.ceil(x.cost/6.3/10000)*10000;G.s2.exm=G.month;if(G.last)G.last.bal=G.loan.bal;save();hud();rfin();log("🏗 2号店を"+x.n+"増築しました（+"+x.t.length+"マス・増築ローン "+yen(x.cost)+"）");showResult()}
 {const _st=settle;settle=function(){if(G.s2&&!G.at2&&G.s2m!==G.month){G.s2p=1;save();return}let x=null;if(G.s2){x=s2Acc();G.money+=x.net;G.s2r=null}_st();if(x&&G.last){G.last.s2=x;G.last.before-=x.net;save();showResult()}}}
-{const _dd=dayDone;dayDone=function(en){if(!G.at2)return _dd(en);s2Finish("visit",en);s2Swap(false);if(G.ow)G.ow.acted=0;R.phase="prep";$("#go").disabled=false;$("#go").textContent="営業開始";$("#op").disabled=$("#cl").disabled=false;try{halloOff()}catch(e){}settle();rdex();rfr();rfin()}}
+{const _dd=dayDone;dayDone=function(en){if(!G.at2)return _dd(en);s2Finish("visit",en);s2Swap(false);if(G.ow){G.ow.acted=0;G.ow.bad=0}R.phase="prep";$("#go").disabled=false;$("#go").textContent="営業開始";$("#op").disabled=$("#cl").disabled=false;try{halloOff()}catch(e){}settle();rdex();rfr();rfin()}}
 {const _sm=showMorning;showMorning=function(){const pre=R.phase==="prep"&&G.setup&&G.ow&&!G.over&&!(G.last&&!G.last.seen);
 if(pre&&G.s2p&&!G.at2){s2Card();return}if(pre&&!G.at2&&s2Ok()&&!G.s2no&&G.money>=S2ASK&&!G.ow.acted){s2Ask();return}
 _sm();if(s2Ok()&&G.s2no){const cd=$("#ov .card");if(cd&&!$("#s2open"))cd.insertAdjacentHTML("beforeend",`<button id="s2open" style="width:100%;margin-top:6px" ${G.money>=S2COST?"":"disabled"}><b>🏪 2号店を開業する（${yen(S2COST)}）</b></button>`)}}}
@@ -3691,7 +3691,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="2.0.33";
+const GVER="2.0.34";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -6334,7 +6334,7 @@ const cut=(k,r)=>{const b=o.fol;o.fol=Math.floor(o.fol*(1-r));D[k]=(D[k]||0)+(b-
 const st=!en.closed&&R.st;if(st&&st.q&&st.q[2]>=5){D.kc=folAdd(o,.01,5);log("🗣 「とても美味しい」が口コミで広がった：フォロワー+"+D.kc)}
 if(o.sns){G.snsSt=(G.snsSt||0)+1;if(G.snsSt%3===0){D.st=folAdd(o,.03,10);log("🔥 SNS "+G.snsSt+"日連続更新ボーナス：フォロワー+"+D.st)}}else if(G.visD!==G.day)G.snsSt=0;
 if(!o.sns&&G.visD!==G.day)cut("ns",.01);
-if(o.bad)cut("bad",.03*Math.min(3,o.bad));
+if(o.bad&&G.visD!==G.day)cut("bad",.03*Math.min(3,o.bad));
 if(o.star>20&&!o.sns&&G.visD!==G.day)cut("calm",(5+Math.random()*5)/1000);
 D.f0=f0;D.f1=o.fol;G.folD=D;G.fol0=o.fol;G.folX=0}
 /* 今日の営業おつかれさまにフォロワーの内訳を出す */

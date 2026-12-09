@@ -16,7 +16,7 @@ const cut=(k,r)=>{const b=o.fol;o.fol=Math.floor(o.fol*(1-r));D[k]=(D[k]||0)+(b-
 const st=!en.closed&&R.st;if(st&&st.q&&st.q[2]>=5){D.kc=folAdd(o,.01,5);log("🗣 「とても美味しい」が口コミで広がった：フォロワー+"+D.kc)}
 if(o.sns){G.snsSt=(G.snsSt||0)+1;if(G.snsSt%3===0){D.st=folAdd(o,.03,10);log("🔥 SNS "+G.snsSt+"日連続更新ボーナス：フォロワー+"+D.st)}}else if(G.visD!==G.day)G.snsSt=0;
 if(!o.sns&&G.visD!==G.day)cut("ns",.01);
-if(o.bad)cut("bad",.03*Math.min(3,o.bad));
+if(o.bad&&G.visD!==G.day)cut("bad",.03*Math.min(3,o.bad));
 if(o.star>20&&!o.sns&&G.visD!==G.day)cut("calm",(5+Math.random()*5)/1000);
 D.f0=f0;D.f1=o.fol;G.folD=D;G.fol0=o.fol;G.folX=0}
 /* 今日の営業おつかれさまにフォロワーの内訳を出す */
