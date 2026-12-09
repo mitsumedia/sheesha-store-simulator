@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🗑 データをリセットする</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 2.0.42</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 2.0.43</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -3691,7 +3691,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="2.0.42";
+const GVER="2.0.43";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -9367,8 +9367,8 @@ function revB(k){const t=revTier();return[[1,1.15,1.25],[0,.1,.2],[1,1.1,1.2]][k
 {const _rv=revPanel;revPanel=function(){_rv.apply(this,arguments);try{const t=revTier(),d=$("#visp .xh");if(!d)return;const s=document.createElement("div");s.style.cssText="text-align:center;font-size:12px;margin:2px 0 6px;line-height:1.6;color:"+(t?"#2e7d32":"var(--mut)");
  s.innerHTML=t?`🏅 口コミボーナス（★${t===2?"4.8":"4.5"}以上）<br>単価+${t===2?20:10}%・トップ替え×${t===2?"1.25":"1.15"}・リピート×${t===2?"1.2":"1.1"}`:`★4.5以上（口コミ10件以上）で、単価・トップ替え・リピートが上がります`;
  const av=d.nextElementSibling;(av&&av.style&&av.style.textAlign==="center"?av:d).after(s)}catch(e){}}}
-/* ===== クリスマス・年末年始イベント（現実の日付 12/20〜1/3）：雪・イルミネーション・毎日サンタが来店・12/25以降にプレゼント ===== */
-function xmY(d){d=d||new Date();const m=d.getMonth()+1,dd=d.getDate();if(m===12&&dd>=20)return d.getFullYear();if(m===1&&dd<=3)return d.getFullYear()-1;return null}
+/* ===== クリスマス・年末年始イベント（現実の日付 12/20〜12/25）：雪・イルミネーション・毎日サンタが来店・12/25以降にプレゼント ===== */
+function xmY(d){d=d||new Date();const m=d.getMonth()+1,dd=d.getDate();if(m===12&&dd>=20&&dd<=25)return d.getFullYear();return null}
 function xmOn(){try{if(G&&G.xmT)return true}catch(e){}return xmY()!=null}
 function xmYear(){const y=xmY();if(y!=null)return y;const d=new Date();return d.getMonth()===11?d.getFullYear():d.getFullYear()-1}
 /* --- 雪：期間中はゲーム内が何月でも降る --- */
@@ -9448,11 +9448,11 @@ function xmLv(c){const q=xmPct(c);return q>=100?4:q>=60?3:q>=30?2:1}
  const c=xmSanta();d.innerHTML=`<b>🎅 今日はサンタさんが来るよ</b>（友好度 ${xmPct(c)}%）<br>好きなフレーバー：${esc(p.fh.join("・"))}<br>好きなドリンク：${esc(p.dh.join("・"))} のどれか<br>おしゃべり：${esc(p.th)}`;ov.appendChild(d)}}}}catch(e){}return r}}
 /* 毎日1回来店 */
 {const _sc=sched;sched=function(fc){try{if(xmOn()&&!G.at2&&!fc){const c=xmSanta();if(c&&xmToday()&&G.xmD!==G.day){xmPrep();G.xmD=G.day;G.xm.vk=xmDK();G.xm.vd=G.day;if(!(G.shF||[]).some(x=>x.i===c.i)){G.shF=(G.shF||[]).concat([{d:G.day,i:c.i}]);log(xmHint(G.xm.p))}}}}catch(e){}return _sc.apply(this,arguments)}}
-/* 採点：その日の最初の来店だけ。フレーバー+7・ドリンク+7・話しかけぴったり+6（1回ずれ+2）。外しても下がらない */
+/* 採点：その日の最初の来店だけ。フレーバー+9・ドリンク+9・話しかけぴったり+7（1回ずれ+3）。外しても下がらない */
 {const _rd=resolveDrink;resolveDrink=function(p){try{const c=p&&p.c;if(c&&c.exn===31&&G.menu.includes(DR[c.fd].id)){if(!p.xmD)say(p,"おお、"+DR[c.fd].n+"！わかっておるのう");p.xmD=1}}catch(e){}return _rd.apply(this,arguments)}}
 {const _or=order;order=function(p,refill){const c=p&&p.c,f0=c&&c.exn===31?c.fp:null;const r=_or.apply(this,arguments);try{if(f0!=null){if(c.fp>f0){if(!p.xmF)say(p,"このフレーバー、今日の気分にぴったりじゃ！");p.xmF=1}else if(Math.random()<.5)say(p,"うーむ、今日の気分とはちょっと違うのう")}}catch(e){}return r}}
-{const _ev=endVisit;endVisit=function(c,p){const r=_ev.apply(this,arguments);try{if(c&&c.exn===31&&G.xm){if(p&&G.xm.sc!==xmDK()){G.xm.sc=xmDK();const t=p.tp|0,dt=Math.abs(t-c.tl),a=p.xmF?7:0,b=p.xmD?7:0,k=dt===0?6:dt===1?2:0,g=a+b+k,b0=G.xm.pct|0;G.xm.pct=Math.min(100,b0+g);
- log("🎅 サンタさんの友好度 +"+g+"%（フレーバー"+(a?"◎":"×")+"・ドリンク"+(b?"◎":"×")+"・おしゃべり"+(k===6?"◎":k?"△":"×")+"）→ "+G.xm.pct+"%"+(G.xm.pct>=100&&b0<100?"　🎉 100%達成！":""))}
+{const _ev=endVisit;endVisit=function(c,p){const r=_ev.apply(this,arguments);try{if(c&&c.exn===31&&G.xm){if(p&&G.xm.sc!==xmDK()){G.xm.sc=xmDK();const t=p.tp|0,dt=Math.abs(t-c.tl),a=p.xmF?9:0,b=p.xmD?9:0,k=dt===0?7:dt===1?3:0,g=a+b+k,b0=G.xm.pct|0;G.xm.pct=Math.min(100,b0+g);
+ log("🎅 サンタさんの友好度 +"+g+"%（フレーバー"+(a?"◎":"×")+"・ドリンク"+(b?"◎":"×")+"・おしゃべり"+(k===7?"◎":k?"△":"×")+"）→ "+G.xm.pct+"%"+(G.xm.pct>=100&&b0<100?"　🎉 100%達成！":""))}
  c.fp=Math.floor(Math.min(100,G.xm.pct|0)/100*NL)*4;save()}}catch(e){}return r}}
 /* 2号店のお礼の仕組みからは外す */
 {const _ec=exChk;exChk=function(p){if(p&&p.c&&p.c.exn===31)return;return _ec.apply(this,arguments)}}
