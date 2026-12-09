@@ -92,6 +92,9 @@ try{ORD.forEach(o=>{const f=o[1];if(o[0]==="好きなフレーバー")o[1]=c=>c&
 /* --- プレゼント：12/25以降にログインした時（期間中に会っていれば1/3以降も） --- */
 function xmGive(){try{const c=G.cs&&G.cs.find(c=>c.ex&&c.exn===31);if(!c||!c.met||!G.xm||G.xm.got)return;const d=new Date(),y=G.xm.y;if(d<new Date(y,11,25))return;
  const n=xmLv(c);G.xm.got=n;for(let k=0;k<n;k++){const [id,nm2]=XMG[k];ivAdd({t:"d",id});(G.gfN=G.gfN||{})[id]=1;gpAdd(c,nm2+"（Lv"+(k+1)+"）",ivIcon({t:"d",id}));GPQ[GPQ.length-1].who="サンタさん"}
- if(n>=4){owUnlock("t"+XMT,"クリスマスのサンタ");gpAdd(c,"サンタT（着せ替え）","","メニュー ▶ 店主 の見た目から選べます");GPQ[GPQ.length-1].who="サンタさん"}
+ 
  log("🎁 サンタさんからプレゼントが届いた！（友好度 "+xmPct(c)+"%・Lv"+n+"）");save()}catch(e){}}
-setTimeout(xmGive,2500);{const _h=hud;hud=function(){const r=_h.apply(this,arguments);try{if(G.xm&&!G.xm.got)xmGive()}catch(e){}return r}}
+/* サンタT：12/25以降にログインした全員に */
+function xmGiveT(){try{const d=new Date(),m=d.getMonth()+1,y=m===12?d.getFullYear():d.getFullYear()-1;if(m===12&&d.getDate()<25)return;if(m>1&&m<12)return;if(G.xmTG===y)return;G.xmTG=y;
+ const fresh=owUnlock("t"+XMT,"クリスマスのサンタ");if(fresh!==null){const c=G.cs&&G.cs.find(c=>c.exn===31);gpAdd(c||null,"サンタT（着せ替え）","","メニュー ▶ 店主 の見た目から選べます");GPQ[GPQ.length-1].who="サンタさん"}save()}catch(e){}}
+setTimeout(()=>{xmGive();xmGiveT()},2500);{const _h=hud;hud=function(){const r=_h.apply(this,arguments);try{if(G.xm&&!G.xm.got)xmGive();if(G.xmTG==null||G.xmTG!==(new Date().getMonth()===11?new Date().getFullYear():new Date().getFullYear()-1))xmGiveT()}catch(e){}return r}}
