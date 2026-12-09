@@ -64,19 +64,19 @@ function xmSanta(){if(!G||!G.cs)return null;let c=G.cs.find(c=>c.ex&&c.exn===31)
 /* その日の好み（毎日変わる）とヒント */
 function xmRnd(n){let x=Math.sin(n*12.9898+78.233)*43758.5453;return x-Math.floor(x)}
 function xmPrep(){const c=xmSanta();if(!c)return null;const y=xmYear();G.xm=G.xm||{};if(G.xm.y!==y){G.xm={y,got:0,pct:0};c.fp=0;c.fpx=0}
- if(G.xm.dk===xmDK()&&G.xm.p)return G.xm.p;const sd=xmDK()*7+y,fls=FL.map((f,i)=>i).filter(i=>flOpen(i)),pick=(L,k)=>L[Math.floor(xmRnd(sd+k)*L.length)%L.length];
+ if(G.xm.dk===xmDK()&&G.xm.p)return G.xm.p;const sd=xmDK()*7+y,fls0=FL.map((f,i)=>i).filter(i=>flOpen(i)),fls=fls0.filter(i=>FL[i][2]<4).length?fls0.filter(i=>FL[i][2]<4):fls0,pick=(L,k)=>L[Math.floor(xmRnd(sd+k)*L.length)%L.length];
  const fl=pick(fls,1),fd=Math.floor(xmRnd(sd+2)*DR.length)%DR.length,tl=1+Math.floor(xmRnd(sd+3)*7);
  const three=(L,ans,k)=>{const o=[ans];let j=0;while(o.length<Math.min(3,L.length)&&j<50){const v=pick(L,k+10+j++);if(!o.includes(v))o.push(v)}return o.sort((a,b)=>xmRnd(sd+a*3+k)-xmRnd(sd+b*3+k))};
- const p={fl,fd,tl,fh:three(fls,fl,20).map(i=>FL[i][0]),dh:three(DR.map((d,i)=>i),fd,40).map(i=>DR[i].n),th:tl<=2?"ちょっとだけ（1〜2回）":tl<=4?"ほどほど（3〜4回）":"たくさん（5〜7回）"};
+ const p={fl,fd,tl,fh:[FL[fl][0]],dh:three(DR.map((d,i)=>i),fd,40).map(i=>DR[i].n),th:tl<=2?"ちょっとだけ（1〜2回）":tl<=4?"ほどほど（3〜4回）":"たくさん（5〜7回）"};
  Object.assign(c,{fl,fd,tl});G.xm.dk=xmDK();G.xm.p=p;return p}
 function xmDK(){const d=new Date();return d.getFullYear()*400+d.getMonth()*32+d.getDate()}
 function xmToday(){return G.xm&&G.xm.vk===xmDK()?G.xm.vd===G.day:true}
-function xmHint(p){return `🎅 今日のサンタのヒント：フレーバーは「${p.fh.join("・")}」のどれか／ドリンクは「${p.dh.join("・")}」のどれか／おしゃべりは${p.th}`}
+function xmHint(p){return `🎅 今日のサンタのヒント：フレーバーは「${p.fh.join("・")}」／ドリンクは「${p.dh.join("・")}」のどれか／おしゃべりは${p.th}`}
 function xmPct(c){return Math.min(100,(G.xm&&G.xm.pct)|0)}
 function xmLv(c){const q=xmPct(c);return q>=100?4:q>=60?3:q>=30?2:1}
 /* 朝の画面にヒント */
 {const _sm=showMorning;showMorning=function(){const r=_sm.apply(this,arguments);try{if(xmOn()&&!G.at2&&xmToday()){const p=xmPrep();if(p){const ov=$("#ov .card")||$("#ov");if(ov&&!$("#xmh")){const d=document.createElement("div");d.id="xmh";d.style.cssText="margin:8px 0;padding:8px 10px;border-radius:10px;background:#fff1f1;border:2px solid #e53935;font-size:12px;line-height:1.6;color:#5a1d1d;text-align:left";
- const c=xmSanta();d.innerHTML=`<b>🎅 今日はサンタさんが来るよ</b>（友好度 ${xmPct(c)}%）<br>好きなフレーバー：${esc(p.fh.join("・"))} のどれか<br>好きなドリンク：${esc(p.dh.join("・"))} のどれか<br>おしゃべり：${esc(p.th)}`;ov.appendChild(d)}}}}catch(e){}return r}}
+ const c=xmSanta();d.innerHTML=`<b>🎅 今日はサンタさんが来るよ</b>（友好度 ${xmPct(c)}%）<br>好きなフレーバー：${esc(p.fh.join("・"))}<br>好きなドリンク：${esc(p.dh.join("・"))} のどれか<br>おしゃべり：${esc(p.th)}`;ov.appendChild(d)}}}}catch(e){}return r}}
 /* 毎日1回来店 */
 {const _sc=sched;sched=function(fc){try{if(xmOn()&&!G.at2&&!fc){const c=xmSanta();if(c&&xmToday()&&G.xmD!==G.day){xmPrep();G.xmD=G.day;G.xm.vk=xmDK();G.xm.vd=G.day;if(!(G.shF||[]).some(x=>x.i===c.i)){G.shF=(G.shF||[]).concat([{d:G.day,i:c.i}]);log(xmHint(G.xm.p))}}}}catch(e){}return _sc.apply(this,arguments)}}
 /* 採点：その日の最初の来店だけ。フレーバー+7・ドリンク+7・話しかけぴったり+6（1回ずれ+2）。外しても下がらない */
@@ -98,3 +98,9 @@ function xmGive(){try{const c=G.cs&&G.cs.find(c=>c.ex&&c.exn===31);if(!c||!c.met
 function xmGiveT(){try{const d=new Date(),m=d.getMonth()+1,y=m===12?d.getFullYear():d.getFullYear()-1;if(m===12&&d.getDate()<25)return;if(m>1&&m<12)return;if(G.xmTG===y)return;G.xmTG=y;
  const fresh=owUnlock("t"+XMT,"クリスマスのサンタ");if(fresh!==null){const c=G.cs&&G.cs.find(c=>c.exn===31);gpAdd(c||null,"サンタT（着せ替え）","","メニュー ▶ 店主 の見た目から選べます");GPQ[GPQ.length-1].who="サンタさん"}save()}catch(e){}}
 setTimeout(()=>{xmGive();xmGiveT()},2500);{const _h=hud;hud=function(){const r=_h.apply(this,arguments);try{if(G.xm&&!G.xm.got)xmGive();if(G.xmTG==null||G.xmTG!==(new Date().getMonth()===11?new Date().getFullYear():new Date().getFullYear()-1))xmGiveT()}catch(e){}return r}}
+
+/* サンタ：好きなフレーバーを持っていれば必ず選ぶ・おかわりはしない */
+{const _fm=flMix;flMix=function(c){const m=_fm.apply(this,arguments);try{if(c&&c.exn===31&&flOpen(c.fl)&&!m.includes(c.fl)){if(m.length)m[0]=c.fl;else m.push(c.fl)}}catch(e){}return m}}
+{const _rp=refP;refP=function(c){if(c&&c.exn===31)return -1;return _rp.apply(this,arguments)}}
+/* 満席で入れなかった時は、次の営業日にまた来る */
+{const _ar=arrive;arrive=function(m){const r=_ar.apply(this,arguments);try{if(m&&m.some(c=>c.exn===31)&&R.people.some(p=>p.c&&p.c.exn===31&&/^peek/.test(p.st))&&G.xm){G.xm.vk=null;log("🎅 満席でサンタさんが入れなかった…次の営業日にまた来るぞい")}}catch(e){}return r}}
