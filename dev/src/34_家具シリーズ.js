@@ -29,7 +29,7 @@ const SMULTI={sb_mcar:1,sb_pcar:1,sb_vgate:1,sb_wheel:1,sb_kare:1,sb_turn:1,sb_m
 const SROT0={s_medal:0,s_punch:0,s_rhythm:0,sb_lion:0,s_door:1};const sRb=id=>SROT0[id]!==undefined?SROT0[id]:3;
 const SANIM={sb_shark:"tail",s_wakame:"sway"};
 function sRaw(x){if(x._vx)return x._vx;const[m,k]=x.m.split("."),a=[];try{SDZ[m][k]((X,Y,Z,c,s)=>{if(c)a.push([X,Y,Z,c,s||.5])})}catch(e){}
- let mx=0,my=0;a.forEach(v=>{mx=Math.max(mx,v[0]+v[4]);my=Math.max(my,v[1]+v[4])});x.fw=SMULTI[x.id]?Math.min(2,Math.max(1,Math.ceil((mx-.01)/6))):1;x.fh=SMULTI[x.id]?Math.min(2,Math.max(1,Math.ceil((my-.01)/6))):1;
+ let mx=0,my=0;a.forEach(v=>{mx=Math.max(mx,v[0]+v[4]);my=Math.max(my,v[1]+v[4])});x.fw=SMULTI[x.id]?Math.min(3,Math.max(1,Math.ceil((mx-.01)/6))):1;x.fh=SMULTI[x.id]?Math.min(3,Math.max(1,Math.ceil((my-.01)/6))):1;
  let L=a;const rb=sRb(x.id);if(rb){const W=x.fw*6,H=x.fh*6;L=a.map(v=>serRot(v,rb,W,H));if(rb&1){const t=x.fw;x.fw=x.fh;x.fh=t}}
  if(SANIM[x.id]==="tail")L=L.filter(v=>!sTail(v));if(SANIM[x.id]==="sway")L=L.filter(v=>!sFrond(v));return x._vx=L}
 function serRot(v,r,W,H){const[x0,y0,z,c,s]=v;return r===1?[H-y0-s,x0,z,c,s]:r===2?[W-x0-s,H-y0-s,z,c,s]:r===3?[y0,W-x0-s,z,c,s]:[x0,y0,z,c,s]}
