@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🗑 データをリセットする</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 2.0.35</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 2.0.36</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -2255,7 +2255,7 @@ if(p.sh)p.sh.rem=p.rem;log((refill?"🔁 おかわり ":p.sh?"💨 シェア ":"
 /* 退店処理：満足度でリピート/来なくなる確率が変わる */
 function endVisit(c,p){if(spx(c)){if(p&&c.i!==83&&c.bye&&String(c.bye).trim()){NOGOBI=1;sayX(p,c.bye);NOGOBI=0}c.ret=1;c.quit=0;c.hp=c.up=0;c.fp=(c.job==="シーシャ屋"&&(c.vn||0)>=3?100:0);return}c.fp+=3;const lo=Math.max(1,Math.ceil(c.tl/3));
 if(p){if(p.tp<lo){c.up=Math.min(100,c.up+5);c.hp=Math.max(0,c.hp-2);say(p,rnd(LS));log("😶 "+nm(c)+" は話しかけてもらえず物足りなさそう…")}else if(p.tp<=c.tl){c.hp=Math.min(100,c.hp+3);if(Math.random()<.5)say(p,rnd(LG))}}
-const m=(c.hp-c.up)/800;c.ret=Math.random()<Math.min(.97,c.repeat*mult(c)*(1+m)*(locM().rp||1))?1:0;
+const m=(c.hp-c.up)/800;c.ret=Math.random()<Math.min(.97,c.repeat*mult(c)*(typeof revB==="function"?revB(2):1)*(1+m)*(locM().rp||1))?1:0;
 if(c.up>=80&&Math.random()<(c.up-75)/150){c.quit=1;c.ret=0;log("💔 "+nm(c)+" はもう来なくなりそう…")}}
 function leaveNow(p){const c=p.c;if(p.st==="out")return;if(p.st==="sit"&&p.dl>0&&!p.drk){p.trip=p.dl;p.dl=0;p.drk=1;resolveDrink(p,1)}if(p.st==="peek"||p.st==="peekw"){p.st="out";p.path=[[-6,15]];return}if(p.seat.p===p)p.seat.p=null;const wasIn=p.st==="in";p.st="out";if(!wasIn)R.lastLeft={c,t:R.t};p.path=p.x<2?[[-6,15]]:[[p.x,15],[2,15],[-6,15]];if(!wasIn)endVisit(c,p);if(!wasIn&&c.i===83){p.uk={n:0,ph:"r0",w:0,op:p.x<2?[[-11,15],[-11,UKO]]:[[p.x,15],[2,15],[-11,15],[-11,UKO]]};p.path=[];NOGOBI=1;sayX(p,"アラシタ");NOGOBI=0;log("🚪 "+nm(c)+"：アラシタ")}}
 function finish(p){if(p.sh){const o=p.sh.a===p?p.sh.b:p.sh.a;leaveNow(p);leaveNow(o);return}const c=p.c,fr=R.people.some(q=>q!==p&&q.st==="sit"&&bd(c.i,q.c.i)>=50);
@@ -3691,7 +3691,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="2.0.35";
+const GVER="2.0.36";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -9358,6 +9358,15 @@ const RARE_FIX={"弦本 ひびき":{p:3},"ハル":{v:15,p:3},"さよならうみ
 function rareFix(){try{(G.cs||[]).forEach(c=>{if(!c||c.ed||c.cu||!c.ap)return;const f=RARE_FIX[c.name];if(!f)return;if(f.v!=null)c.ap.v=f.v;if(f.p!=null)c.ap.p=f.p})}catch(e){}}
 rareFix();
 {const _ap=appear;appear=function(){rareFix();return _ap.apply(this,arguments)}}
+/* ===== 口コミ★が高い店は「単価・トップ替え・リピート」で稼げる（★4.5以上／★4.8以上、口コミ10件以上） ===== */
+function revTier(){try{const a=revAvg();if(!a||a.n<10)return 0;return a.a>=4.8?2:a.a>=4.5?1:0}catch(e){return 0}}
+/* k: 0=トップ替え倍率 1=単価の上乗せ率 2=リピート倍率 */
+function revB(k){const t=revTier();return[[1,1.15,1.25],[0,.1,.2],[1,1.1,1.2]][k][t]}
+{const _rp=refP;refP=function(){const v=_rp.apply(this,arguments);return Math.min(.6,v*revB(0))}}
+{const _or=order;order=function(p,refill){const m0=G.money;const r=_or.apply(this,arguments);try{const d=G.money-m0,b=revB(1);if(d>0&&b>0){const x=Math.round(d*b/100)*100;if(x>0){G.money+=x;if(R.st)R.st.sales+=x}}}catch(e){}return r}}
+{const _rv=revPanel;revPanel=function(){_rv.apply(this,arguments);try{const t=revTier(),d=$("#visp .xh");if(!d)return;const s=document.createElement("div");s.style.cssText="text-align:center;font-size:12px;margin:2px 0 6px;line-height:1.6;color:"+(t?"#2e7d32":"var(--mut)");
+ s.innerHTML=t?`🏅 口コミボーナス（★${t===2?"4.8":"4.5"}以上）<br>単価+${t===2?20:10}%・トップ替え×${t===2?"1.25":"1.15"}・リピート×${t===2?"1.2":"1.1"}`:`★4.5以上（口コミ10件以上）で、単価・トップ替え・リピートが上がります`;
+ const av=d.nextElementSibling;(av&&av.style&&av.style.textAlign==="center"?av:d).after(s)}catch(e){}}}
 </script></body></html>
 
 </body></html>

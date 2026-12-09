@@ -86,7 +86,7 @@ if(p.sh)p.sh.rem=p.rem;log((refill?"🔁 おかわり ":p.sh?"💨 シェア ":"
 /* 退店処理：満足度でリピート/来なくなる確率が変わる */
 function endVisit(c,p){if(spx(c)){if(p&&c.i!==83&&c.bye&&String(c.bye).trim()){NOGOBI=1;sayX(p,c.bye);NOGOBI=0}c.ret=1;c.quit=0;c.hp=c.up=0;c.fp=(c.job==="シーシャ屋"&&(c.vn||0)>=3?100:0);return}c.fp+=3;const lo=Math.max(1,Math.ceil(c.tl/3));
 if(p){if(p.tp<lo){c.up=Math.min(100,c.up+5);c.hp=Math.max(0,c.hp-2);say(p,rnd(LS));log("😶 "+nm(c)+" は話しかけてもらえず物足りなさそう…")}else if(p.tp<=c.tl){c.hp=Math.min(100,c.hp+3);if(Math.random()<.5)say(p,rnd(LG))}}
-const m=(c.hp-c.up)/800;c.ret=Math.random()<Math.min(.97,c.repeat*mult(c)*(1+m)*(locM().rp||1))?1:0;
+const m=(c.hp-c.up)/800;c.ret=Math.random()<Math.min(.97,c.repeat*mult(c)*(typeof revB==="function"?revB(2):1)*(1+m)*(locM().rp||1))?1:0;
 if(c.up>=80&&Math.random()<(c.up-75)/150){c.quit=1;c.ret=0;log("💔 "+nm(c)+" はもう来なくなりそう…")}}
 function leaveNow(p){const c=p.c;if(p.st==="out")return;if(p.st==="sit"&&p.dl>0&&!p.drk){p.trip=p.dl;p.dl=0;p.drk=1;resolveDrink(p,1)}if(p.st==="peek"||p.st==="peekw"){p.st="out";p.path=[[-6,15]];return}if(p.seat.p===p)p.seat.p=null;const wasIn=p.st==="in";p.st="out";if(!wasIn)R.lastLeft={c,t:R.t};p.path=p.x<2?[[-6,15]]:[[p.x,15],[2,15],[-6,15]];if(!wasIn)endVisit(c,p);if(!wasIn&&c.i===83){p.uk={n:0,ph:"r0",w:0,op:p.x<2?[[-11,15],[-11,UKO]]:[[p.x,15],[2,15],[-11,15],[-11,UKO]]};p.path=[];NOGOBI=1;sayX(p,"アラシタ");NOGOBI=0;log("🚪 "+nm(c)+"：アラシタ")}}
 function finish(p){if(p.sh){const o=p.sh.a===p?p.sh.b:p.sh.a;leaveNow(p);leaveNow(o);return}const c=p.c,fr=R.people.some(q=>q!==p&&q.st==="sit"&&bd(c.i,q.c.i)>=50);
