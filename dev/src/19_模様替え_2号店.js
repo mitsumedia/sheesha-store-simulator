@@ -66,7 +66,7 @@ const s2Mg=()=>G.s2&&G.s2.mgr!=null?G.cs[G.s2.mgr]:null;
 function s2Open(){if(!s2Ok()||G.money<S2COST)return;G.money-=S2COST;const l=G.loc||{a:1,t:1,v:0};
 G.s2={st:{fl:DEFFL(),furn:[],decor:[],wall:[],fcl:0,wcl:0,extra:0,exN:0,loc:{a:l.a,t:l.t,v:((l.v|0)+7)%NVAR}},free:1,m0:G.month,mgr:null,red:0};
 log("🏪 2号店を開業しました！（-"+yen(S2COST)+"）");save();hud();rfin()}
-function s2Ask(){ov(`<div class="card"><b>🏪 2号店を開業しますか？</b><div class="m" style="font-size:13px;margin:8px 0;line-height:1.6">開業費 <b>${yen(S2COST)}</b>（客席・置物の代金は別）<br>2号店は毎月、月末精算の前に1日営業します。<br>最初は床と壁だけの空っぽのお店です。最初に2号店で営業するまでは、客席と置物を制限なく置けます。<br>新しい壁紙6種と床材6種も解禁されます。</div>
+function s2Ask(){ov(`<div class="card"><b>🏪 2号店を開業しますか？</b><div class="m" style="font-size:13px;margin:8px 0;line-height:1.6">開業費 <b>${yen(S2COST)}</b>（客席・置物の代金は別）<br>月に1回、朝の行動「🏪 2号店を見回る」で2号店を1日営業できます（その日の本店は店長が代わりに営業）。<br>最初は床と壁だけの空っぽのお店です。最初に2号店で営業するまでは、客席と置物を制限なく置けます。<br>新しい壁紙6種と床材6種も解禁されます。</div>
 <button id="s2y" class="on" style="width:100%" ${G.money>=S2COST?"":"disabled"}>開業する</button><button id="s2n" style="width:100%;margin-top:6px">しない（あとで開業できます）</button></div>`)}
 function s2Card(){const s2=G.s2,mg=s2Mg(),bt=(id,ic,t,d,ok)=>`<button id="${id}" ${ok?"":"disabled"} style="width:100%;text-align:left;margin-top:6px"><b>${ic} ${t}</b><small style="display:block;color:var(--mut)">${d}</small></button>`;
 if(s2.ask&&mg){ov(`<div class="card"><b>🏪 2号店の日</b><div style="font-size:13px;margin:8px 0;line-height:1.6">店長の${esc(nm(mg))}さんから相談です。<br>「3か月続けて赤字です…。しばらく2号店を休業しますか？」</div>${bt("s2rest","💤","休業する","家賃や光熱費がかからなくなります。いつでも再開できます",1)}${bt("s2keep","💪","続ける","このまま営業を続けます",1)}</div>`);return}
@@ -75,8 +75,8 @@ const lsv=s2.lsv||0,first=s2.free;
 ov(`<div class="card"><b>🏪 2号店の日（月末精算の前）</b>
 <div class="m" style="font-size:12px;margin:6px 0">${mg?`店長：<b>${esc(nm(mg))}</b>（${MGT[mgType(mg)][0]}）`:"店長はいません。店長がいない日はアルバイトに任せます（売上×0.7・人件費は売上の20%、最低30万円）"}</div>
 ${mg&&lsv?`<div style="font-size:12px;background:var(--bg);border-radius:10px;padding:6px 8px;margin-bottom:4px">店長より：「今月もお店は回しておきました。前回の見回りの日は ${yen(lsv)} でしたよ」</div>`:""}
-${bt("s2go","🚶","見回り営業（2号店で1日営業）",first?"最初の営業です。客席と置物を制限なく置けます":"今日の売上 × 店長の力 × 残りの日数分が、2号店の月の売上になります",1)}
-${bt("s2auto","🧑‍💼","店長に任せる",!mg?"店長がいないと任せられません":!lsv?"一度見回り営業をすると任せられます":"前回の見回りの売上の80%で計算します（"+yen(lsv)+"）",!!mg&&lsv>0)}
+${s2.vm===G.month?bt("s2vd","📋","月末精算へ（今月は見回り済み）","見回りの日の売上をもとに、2号店の月の売上を計算します",1):`<div class="m" style="font-size:11px;margin:4px 0">🚶 見回り営業は、朝の行動「🏪 2号店を見回る」から月に1回できます</div>`}
+${s2.vm===G.month?"":bt("s2auto","🧑‍💼","店長に任せる",!mg?"店長がいないと任せられません":!lsv?"一度見回り営業をすると任せられます":"前回の見回りの売上の80%で計算します（"+yen(lsv)+"）",!!mg&&lsv>0)}
 ${bt("s2off","💤","今月は2号店を開けない","売上は0。家賃や光熱費はかかります",1)}
 ${bt("s2mg","👔",mg?"店長を交代する":"店長をスカウトする","親密度100の常連さんから選べます",1)}</div>`)}
 function s2MgPanel(){const L=G.cs.filter(c=>!c.ex&&c.met&&lv(c)>=NL&&c.job!=="シーシャ屋"&&!spx(c)),mg=s2Mg();
@@ -126,6 +126,7 @@ else if(id==="s2open")s2Ask();
 else if(id==="s2ok2"){ovOff();showMorning()}
 else if(id==="s2ok")ovOff();
 else if(id==="s2go")s2Enter();
+else if(id==="s2vd"){ovOff();settle()}
 else if(id==="s2auto"){s2Finish("auto");ovOff();settle()}
 else if(id==="s2off"){s2Finish("off");ovOff();settle()}
 else if(id==="s2skip"){s2Finish("rest");ovOff();settle()}
