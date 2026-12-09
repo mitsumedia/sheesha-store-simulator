@@ -220,7 +220,7 @@ else if(ph>=2.0){const ag=(ph-2.0)/3;for(let q=0;q<7;q++){const a2=ag-q*.07;if(a
 /* 天気の演出 */
 {const wk=G.wx&&G.wx[G.wd];if(wk){if(wk==="typhoon"){cx.fillStyle="rgba(30,40,60,.28)";cx.fillRect(0,0,W,CH)}
 if(wk==="rain"||wk==="typhoon"){const n=wk==="typhoon"?80:45;cx.strokeStyle="rgba(150,175,220,.55)";cx.lineWidth=1;cx.beginPath();for(let i=0;i<n;i++){const x=(i*53+T*(wk==="typhoon"?220:90))%(W+40)-20,y=(i*97+T*(wk==="typhoon"?420:300))%CH;cx.moveTo(x,y);cx.lineTo(x-4,y+9)}cx.stroke()}
-if(wk==="snow"){cx.fillStyle="rgba(255,255,255,.9)";for(let i=0;i<90;i++){const sp=55+(i%6)*12,sz=1.2+(i%4)*.5,x=((i*61+T*14+Math.sin(T*1.3+i)*10)%(W+20)+W+20)%(W+20)-10,y=(i*89+T*sp)%(CH+10)-5;cx.beginPath();cx.arc(x,y,sz,0,7);cx.fill()}}
+if(wk==="snow"||(wk!=="rain"&&wk!=="typhoon"&&!R.vis&&typeof xmOn==="function"&&xmOn())){cx.fillStyle="rgba(255,255,255,.9)";for(let i=0;i<90;i++){const sp=55+(i%6)*12,sz=1.2+(i%4)*.5,x=((i*61+T*14+Math.sin(T*1.3+i)*10)%(W+20)+W+20)%(W+20)-10,y=(i*89+T*sp)%(CH+10)-5;cx.beginPath();cx.arc(x,y,sz,0,7);cx.fill()}}
 }}
 auraDraw(k,1);leakDraw(s,T);drawSmoke(T);darkDraw(s,T);
 if(R.vent>0){cx.strokeStyle="rgba(255,255,255,.7)";cx.lineWidth=2;cx.beginPath();for(let i=0;i<7;i++){const y=40+i*50,x=((T*160+i*70)%(W+80))-40;cx.moveTo(x,y);cx.lineTo(x+34,y)}cx.stroke()}
