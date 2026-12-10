@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🗑 データをリセットする</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 2.0.44</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 2.0.45</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -3692,7 +3692,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="2.0.44";
+const GVER="2.0.45";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -9519,6 +9519,10 @@ function s2Help(){if(!G.s2||G.s2help)return;G.s2help=1;save();const mg=s2Mg();
  const show=()=>{if(!$("#ov").hidden&&!(R.phase==="prep"&&R.mOpen)){setTimeout(show,800);return}ov(h);const b=$("#s2hok");if(b)b.onclick=()=>{ovOff();try{if(R.phase==="prep"&&G.ow&&!G.ow.acted)showMorning()}catch(e){}}};show()}
 {const _so=s2Open;s2Open=function(){const r=_so.apply(this,arguments);try{if(G.s2){G.s2help=0;setTimeout(s2Help,300)}}catch(e){}return r}}
 setTimeout(()=>{try{if(G.s2&&!G.s2help)s2Help()}catch(e){}},3000);
+/* 2号店の地域のランドマーク：店長（アルバイト）に任せている日も進む（月7日分。見回った月は見回りの日を除く6日分） */
+{const _sa=s2Acc;s2Acc=function(){const x=_sa.apply(this,arguments);try{const s2=G.s2;if(x&&!x.rest&&x.mode!=="off"&&s2&&s2.st&&s2.lmM!==G.month&&typeof lmD==="function"){s2.lmM=G.month;
+ const z=areaZ(s2.st.loc);if(z>=0&&z<=6&&lmD(z)<TKDAYS){const n=x.mode==="visit"?6:7,p0=lmP(z);if(z===0)G.tkD=Math.min(TKDAYS,(G.tkD|0)+n);else{G.lmD=G.lmD||{};G.lmD[z]=Math.min(TKDAYS,(G.lmD[z]|0)+n)}const p1=lmP(z);
+ log(LME[z]+" 2号店のある地域の"+LMN[z]+(p1>=1?"が完成しました！":"の工事が進みました（"+Math.round(p0*100)+"% → "+Math.round(p1*100)+"%）"));x.lm=[z,Math.round(p0*100),Math.round(p1*100)]}}}catch(e){}return x}}
 </script></body></html>
 
 </body></html>

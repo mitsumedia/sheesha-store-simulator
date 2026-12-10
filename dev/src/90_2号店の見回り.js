@@ -25,3 +25,7 @@ function s2Help(){if(!G.s2||G.s2help)return;G.s2help=1;save();const mg=s2Mg();
  const show=()=>{if(!$("#ov").hidden&&!(R.phase==="prep"&&R.mOpen)){setTimeout(show,800);return}ov(h);const b=$("#s2hok");if(b)b.onclick=()=>{ovOff();try{if(R.phase==="prep"&&G.ow&&!G.ow.acted)showMorning()}catch(e){}}};show()}
 {const _so=s2Open;s2Open=function(){const r=_so.apply(this,arguments);try{if(G.s2){G.s2help=0;setTimeout(s2Help,300)}}catch(e){}return r}}
 setTimeout(()=>{try{if(G.s2&&!G.s2help)s2Help()}catch(e){}},3000);
+/* 2号店の地域のランドマーク：店長（アルバイト）に任せている日も進む（月7日分。見回った月は見回りの日を除く6日分） */
+{const _sa=s2Acc;s2Acc=function(){const x=_sa.apply(this,arguments);try{const s2=G.s2;if(x&&!x.rest&&x.mode!=="off"&&s2&&s2.st&&s2.lmM!==G.month&&typeof lmD==="function"){s2.lmM=G.month;
+ const z=areaZ(s2.st.loc);if(z>=0&&z<=6&&lmD(z)<TKDAYS){const n=x.mode==="visit"?6:7,p0=lmP(z);if(z===0)G.tkD=Math.min(TKDAYS,(G.tkD|0)+n);else{G.lmD=G.lmD||{};G.lmD[z]=Math.min(TKDAYS,(G.lmD[z]|0)+n)}const p1=lmP(z);
+ log(LME[z]+" 2号店のある地域の"+LMN[z]+(p1>=1?"が完成しました！":"の工事が進みました（"+Math.round(p0*100)+"% → "+Math.round(p1*100)+"%）"));x.lm=[z,Math.round(p0*100),Math.round(p1*100)]}}}catch(e){}return x}}
