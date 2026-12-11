@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🗑 データをリセットする</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 2.0.46</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 2.0.47</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -3692,7 +3692,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="2.0.46";
+const GVER="2.0.47";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -4100,7 +4100,7 @@ const legs=(fn)=>{for(const lx of[1,2])for(let x=lx;x<lx+1-1e-6;x+=.25)for(let z
 if(b===1){legs((x,z)=>(Math.abs(x-1.5)<.13||Math.abs(x-2.5)<.13)?pal:(z>3.5&&(x<1.25||x>=2.75))?pad:null);for(const lx of[1,2])Q4(lx+.375,FY+.01,1.25,pal,.125)}
 else if(b===2){for(let z=1;z<3.6;z+=.25)for(const[xx,yy]of[[.75,1],[.75,1.5],[.75,2],[.75,2.5],[3,1],[3,1.5],[3,2],[3,2.5]])Q4(xx,yy,z,pa);for(let z=1;z<3.6;z+=.25)for(let x=.75;x<3.3;x+=.25){Q4(x,.75,z,pa);Q4(x,FY,z,x>1.9&&x<2.1?pad:pa)}}
 else if(b===3){for(const xx of[.75,3])for(let z=2;z<3;z+=.25)for(let y=1.5;y<2.6;y+=.25)Q4(xx,y,z,pad);for(const xx of[.75,3])Q4(xx,2,2.75,dkHex(pa,.5),.125)}
-else if(b===4){const C=["#4b5320","#7a6a3a","#2f3a22","#8a8a5a"];let r=7;const rn=()=>(r=(r*9301+49297)%233280)/233280;legs((x,z)=>z<2?sk:C[Math.floor(rn()*4)]);for(const xx of[.75,3])for(let z=2;z<4;z+=.25)for(let y=1;y<3;y+=.25)Q4(xx,y,z,C[Math.floor(rn()*4)])}
+else if(b===4){const C=["#4b5320","#7a6a3a","#2f3a22","#8a8a5a"];let r=7;const rn=()=>(r=(r*9301+49297)%233280)/233280;legs((x,z)=>z<2?sk:C[Math.floor(rn()*4)]);for(const xx of[.75,3])for(let z=2;z<4;z+=.25)for(let y=1;y<3;y+=.25)Q4(xx,y,z,C[Math.floor(rn()*4)]);for(let x=.75;x<3.3;x+=.25)for(let z=2;z<4;z+=.25)Q4(x,.75,z,C[Math.floor(rn()*4)])}
 else if(b===5){for(let z=1;z<4;z+=.25){Q4(1,FY+.01,z,"#ffffff");Q4(2.75,FY+.01,z,"#ffffff")}legs((x,z)=>z<1.25?pad:null)}
 else if(b===6){for(let z=.75;z<4;z+=.25){const w=.25+(4-z)*.12;for(let x=1-w;x<3+w;x+=.25){Q4(x,FY+w*.3,z,pa);Q4(x,.75-w*.3,z,pa)}for(let y=.75;y<3.2;y+=.25){Q4(1-w,y,z,pa);Q4(2.75+w,y,z,pa)}}}
 else if(b===7){for(let z=2.5;z<4;z+=.25){const w=.25+(4-z)*.2;for(let x=1-w;x<3+w;x+=.25){Q4(x,FY+w*.4,z,(Math.round(x*4)%2)?pa:pad);Q4(x,.75-w*.3,z,pa)}for(let y=.75;y<3.2;y+=.25){Q4(1-w,y,z,pa);Q4(2.75+w,y,z,pa)}}legs((x,z)=>z<2.5?sk:null)}
@@ -8536,7 +8536,7 @@ const TOPHD={};for(let i=1;i<=20;i++)TOPHD[i]=1;
   loops(pd);F(1,3,1,1.25,(x)=>x>=1.875&&x<2.125?null:pl);SD(1,3.75,(y)=>y>=1.875&&y<2.125?GD:null)}
  else if(b===2){/* ワイド：タック・ウエストのベルト・すその折り目 */F(1,3,3.75,4,()=>pl);for(const x of[1.375,2.5])F(x,x+q,2.5,3.75,()=>pd);SD(1,3.75,(y,z)=>y>=1.875&&y<2.125?pd:null)}
  else if(b===3){/* カーゴ：ポケットのふたとボタン・ひざのパッチ・すそのドローコード */for(const xx of[1-q-.02,3.02]){for(let y=1.5;y<2.625;y+=q)Q4(xx,y,3.0,pd,q);Q4(xx,2.0,2.875,"#3b3420",q)}F(1.125,1.875,2,2.5,(x,z)=>(x<1.25||x>=1.75||z<2.125||z>=2.375)?pd:null);F(2.125,2.875,2,2.5,(x,z)=>(x<2.25||x>=2.75||z<2.125||z>=2.375)?pd:null);F(1,3,1,1.25,(x)=>x>=1.875&&x<2.125?null:p9);Q4(1.5,FY+.05,1.0,W,q);Q4(2.5,FY+.05,1.0,W,q);loops(pd)}
- else if(b===4){/* 迷彩ハーフ：すその折り返し・横ポケット */F(1,3,2,2.25,(x)=>x>=1.875&&x<2.125?null:"#5a6230",FY+.06);for(const xx of[1-q-.02,3.02])for(let y=1.5;y<2.5;y+=q)for(let z=2.75;z<3.375;z+=q)Q4(xx,y,z,(z>=3.25||y<1.625||y>=2.375)?"#2f3a22":null||"#4b5320",q);loops("#2f3a22")}
+ else if(b===4){/* 迷彩ハーフ：すその折り返し・横ポケット */F(1,3,2,2.25,(x)=>x>=1.875&&x<2.125?null:"#5a6230",FY+.06);F(.75,3.25,2,2.25,()=>"#5a6230",.75-q-.01);for(const xx of[1-q-.02,3.02])for(let y=1.5;y<2.5;y+=q)for(let z=2.75;z<3.375;z+=q)Q4(xx,y,z,(z>=3.25||y<1.625||y>=2.375)?"#2f3a22":null||"#4b5320",q);loops("#2f3a22")}
  else if(b===5){/* ジャージ：ウエストのひも・すそのリブ */F(1,3,3.75,4,()=>pd);F(1.875,2.125,3.375,3.75,(x)=>W);F(1,3,1,1.25,(x)=>x>=1.875&&x<2.125?null:((x*8|0)%2?pd:p9))}
  else if(b===6){/* ロングスカート：ウエスト・すそのレース */F(1,3,3.75,4,()=>pd,FY+.25);for(let x=.875;x<3.2;x+=.25)Q4(x,FY+.45,.75,W,q)}
  else if(b===7){/* プリーツ：ウエストとボタン */F(1,3,3.75,4,()=>pd,FY+.3);Q4(2.625,FY+.33,3.8,GD,q)}
