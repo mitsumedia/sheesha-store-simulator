@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 <div class="row">営業時間 <select id="op"></select>〜<select id="cl"></select></div>
 <div id="hrsi" class="m" style="font-size:12px;margin:4px 0"></div><div class="m" style="font-size:12px">シーシャ3500円／おかわり2000円／ドリンクはフリー。閉店1時間前に入店停止、閉店時刻で全員退店。</div>
 <div class="row"><button id="devreset">🗑 データをリセットする</button></div></div></details>
-<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 2.0.51</div></div></details>
+<details class="cd" id="d-sys"><summary>🔑 データ・お知らせ</summary><div class="card"><button id="cdb" style="width:100%;margin-bottom:6px">🔑 引き継ぎコード</button><button id="giftb2" style="width:100%;margin-bottom:6px">🎁 あいことば</button><button id="polb" style="width:100%">📄 規約・プライバシー・お問い合わせ</button><div id="verl" class="m" style="text-align:center;font-size:11px;margin-top:10px;user-select:none">Ver 2.0.52</div></div></details>
 <span id="smk"></span>
 </div>
 <div id="p-deco" hidden><div class="card"><div class="dcat"><button data-dc="obj">🪴 置物</button><button data-dc="wp">🖼 壁アイテム</button><button data-dc="fl">🟫 床</button><button data-dc="wl">🧱 壁紙</button><button data-dc="seat" id="dcseat" class="dcw" hidden>🛋 客席</button><button data-dc="inv" class="dcw">📦 持ち物</button><button id="rm" class="dcw">🔧 模様替え（移動・回転・しまう）</button></div><div class="m" id="plc" style="font-size:12px;margin-top:6px"></div></div><div class="card" id="sec-obj"><div class="m" style="margin-bottom:6px">アイテムを選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。</div><div class="grid" id="dl"></div></div><div class="card" id="sec-seat" hidden><div class="m" style="margin-bottom:6px;font-size:12px">席を選んで、店内の<span style="color:#ff6b6b">赤いマス</span>をタップして設置。席の前の1列はシーシャ台を置く場所として使います。</div><div class="m" id="spc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="sl"></div></div><div class="card" id="sec-wp" hidden><div class="m" style="font-size:12px;margin:2px 0 6px">選んでから、店内の壁をタップして貼ります（1区画に1枚）。見えている壁にだけ貼れるので、視点を回すと反対側にも貼れます。</div><div class="m" id="wc" style="font-size:12px;margin-bottom:6px"></div><div class="grid" id="wl"></div></div><div class="card" id="sec-inv" hidden><div id="ivl"></div></div><div class="card" id="sec-clr" hidden><div class="m" style="font-size:12px">選ぶと店内でお試し表示されます。「購入する」で購入（¥5,000〜）。店の雰囲気には影響しません。</div><div id="clr"></div></div></div>
@@ -237,7 +237,7 @@ const DY=["{d}、うま〜い！","これこれ、{d}！","ふう、生き返る
 const LQ=["{o}さん、これ最高に美味しいです！","煙がまろやか…{o}さん天才","今日の一本は当たりですね"],LB=["ちょっと味が薄い…かな","焦げ臭いような…","う〜ん、{o}さん今日は調子悪いのかな"];
 const LO=["{o}さんのシーシャ、毎回ワクワクします","{o}さんってSNSやってますよね？見ました！","{o}さん、今日も髪型決まってますね","{o}さんに会いに来たようなものです","{o}さんの接客、ほんと落ち着きます"],LOS=["{o}さんって、あのSNSで有名な…！","友達に{o}さんの店のこと自慢しました","{o}さん、サインください（冗談です）"];
 const OL=["{o}です。今日もよろしくお願いします","フォロワーは{f}人。ありがとうございます！","煙の量なら任せてください","（技術は{s}…もっと練習しなきゃ）","SNSの更新、忘れてないかな…","いらっしゃいませ〜、ごゆっくり"];
-const mkOw=(name,age,sex)=>({name:name||"店長",age:+age||28,sex:sex||"男性",hs:0,hair:"#161616",skin:"#f1c7a0",shirt:"#2b2b3a",acc:0,accC:"#333333",fame:10,star:10,skill:10,fol:0,acted:0,sns:0,bad:0});
+const mkOw=(name,age,sex)=>({name:name||"店長",age:Math.max(20,+age||28),sex:sex||"男性",hs:0,hair:"#161616",skin:"#f1c7a0",shirt:"#2b2b3a",acc:0,accC:"#333333",fame:10,star:10,skill:10,fol:0,acted:0,sns:0,bad:0});
 const starFor=f=>[[30000,95],[10000,80],[3000,60],[1000,45],[300,30],[100,20]].find(([n])=>f>=n)?.[1]||10;
 const LF=["そのフレーバー、いい香りですね","よく来られるんですか？","煙の輪っか、コツありますか？","{w}"],LA=["…（気まずい）","（スマホをいじるふり）","（そっと椅子を離す）","（目が合って会釈）","（煙が相手にかかって無言…）","あ、すみません…","（話しかけようとしてやめる）","（ホースが絡まって気まずい）","…ど、どうも"];
 const LT=["…ちょっと話しかけすぎじゃないですか？","あの、ゆっくりさせてください","さっきから何度も…","ひとりで吸わせてください…"],LS=["今日はあまり話せなかったな…","ちょっと寂しかったです","もう少し話したかったかも"],LG=["今日はいっぱい話せて楽しかった！","いい距離感でした、ありがとう"],DS=["{d}がないから{a}で我慢か…","{a}か、まあいいや","本当は{d}がよかったけど{a}で"];
@@ -2393,7 +2393,7 @@ const OWD0=()=>({shop:"",name:"",age:28,sex:"男性",hs:0,eye:0,hair:"#161616",s
 const OWF=[["shop","text","店名"],["name","text","名前"],["sex","sel","性別",["男性","女性"]],["age","num","年齢"],["hs","sel","髪型",HSN],["hair","col","髪の色"],["skin","col","肌の色"],["shirt","col","服の色"],["top","sel","服の種類",TOPN],["bot","sel","ズボンの種類",BOTN],["pants","col","ズボンの色"],["eye","sel","目",EYN],["acc","sel","装飾品",ACCN],["accC","col","装飾品の色"]];
 const ownForm=()=>{R.od=R.od||OWD0();const c=R.od;return`<div class="ed"><canvas id="owcv" width="160" height="170" style="width:160px;height:170px;display:block;margin:4px auto"></canvas><div class="row" style="justify-content:center"><button data-ow="L">◀</button><button data-ow="R">▶</button></div>`+OWF.map(([k,t,l,o])=>{
 if(t==="text")return`<label><span>${l}</span><input type="text" data-ok="${k}" maxlength="${k==="shop"?14:8}" placeholder="${k==="shop"?"シーシャ屋さん":"店長"}" value="${esc(c[k]||"")}"></label>`;
-if(t==="num")return`<label><span>${l}</span><input type="number" data-ok="${k}" min="18" max="80" value="${c[k]}"></label>`;
+if(t==="num")return`<label><span>${l}</span><input type="number" data-ok="${k}" min="20" max="80" value="${c[k]}"></label>`;
 if(t==="col")return`<label><span>${l}</span><input type="color" data-ok="${k}" value="${c[k]}"></label>`;
 if(k==="hs"||k==="top"||k==="bot")return owSel(k,l,o,c);const v=k==="sex"?(c.sex==="男性"?0:1):c[k];return`<label><span>${l}</span><select data-ok="${k}">${o.map((n,i)=>`<option value="${i}" ${i===v?"selected":""}>${esc(n)}</option>`).join("")}</select></label>`}).join("")+`</div>`};
 const mkOwFromForm=()=>{const c=R.od||OWD0();return Object.assign(mkOw(c.name.trim(),c.age,c.sex),{shop:[...(c.shop||"").trim()].slice(0,10).join(""),eye:c.eye||0,hs:c.hs,hair:c.hair,skin:c.skin,shirt:c.shirt,top:c.top|0,bot:c.bot|0,pants:c.pants,acc:c.acc,accC:c.accC,h2:c.h2|0,t2:c.t2|0,b2:c.b2|0})};
@@ -2522,7 +2522,7 @@ if(b.dataset.fc!==undefined||b.dataset.wc!==undefined){const fl=b.dataset.fc!==u
 if(b.dataset.d){R.tool=R.tool===b.dataset.d?null:b.dataset.d;if(R.tool){const sh=$("#sheet");if(sh)sh.classList.remove("open")}if(G.dnew&&G.dnew.includes(b.dataset.d)){G.dnew=G.dnew.filter(q=>q!==b.dataset.d);save();decBadge()}rdeco()}
 if(b.id==="rm"){mvToggle()}
 if(b.dataset.dxm){R.dxm=b.dataset.dxm;rdex()}if(b.dataset.c!==undefined){R.sel=+b.dataset.c;rdex()}});
-document.addEventListener("input",e=>{const ok=e.target.dataset&&e.target.dataset.ok;if(ok&&R.od){const c=R.od,v=e.target.value;if(ok==="name")c.name=v;else if(ok==="age")c.age=clamp(+v||28,18,80);else if(ok==="sex")c.sex=+v?"女性":"男性";else if(ok==="hs"||ok==="top"||ok==="bot"){const n=+v,m={hs:"h2",top:"t2",bot:"b2"}[ok];if(n>=100)c[m]=n-99;else{c[m]=0;c[ok]=n}}else if(["acc","eye"].includes(ok))c[ok]=+v;else c[ok]=v;prevO();return}
+document.addEventListener("input",e=>{const ok=e.target.dataset&&e.target.dataset.ok;if(ok&&R.od){const c=R.od,v=e.target.value;if(ok==="name")c.name=v;else if(ok==="age")c.age=clamp(+v||28,20,80);else if(ok==="sex")c.sex=+v?"女性":"男性";else if(ok==="hs"||ok==="top"||ok==="bot"){const n=+v,m={hs:"h2",top:"t2",bot:"b2"}[ok];if(n>=100)c[m]=n-99;else{c[m]=0;c[ok]=n}}else if(["acc","eye"].includes(ok))c[ok]=+v;else c[ok]=v;prevO();return}
 const k=e.target.dataset&&e.target.dataset.k;if(k&&R.mk){mkRead(k,e.target);prevC()}});
 document.addEventListener("change",e=>{if(e.target.id==="mkE"){R.mkE=+e.target.value;R.mk=R.mkE>=0?Object.assign({},G.cs[R.mkE],{ap:Object.assign({},G.cs[R.mkE].ap),ls:[...(G.cs[R.mkE].ls||[]),"","",""].slice(0,3)}):mkRand();rmk()}});
 /* ===== カメラ操作：ドラッグ回転・ピンチ/ホイールで拡大縮小・タップで会話/設置 ===== */
@@ -3694,7 +3694,7 @@ if(b.dataset.gt){try{await aapi({a:"a_gift_toggle",id:b.dataset.gt});admGifts()}
 });
 
 /* ===== 更新チェック：起動時・アプリに戻ったとき・30分ごと。新しい版があればお知らせを出して選んでもらう ===== */
-const GVER="2.0.51";
+const GVER="2.0.52";
 let updV=null,updLater=null,updBusy=0;
 async function updCheck(){if(updBusy||!/^https?:/.test(location.protocol))return;updBusy=1;try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!v||v===GVER)return;updV=v;updShow()}catch(e){}finally{updBusy=0}}
 function updShow(){if(!updV||updLater===updV||document.getElementById("updm"))return;if(R.phase==="run"||!$("#ov").hidden||document.getElementById("sysm")){setTimeout(updShow,5000);return}
@@ -4590,7 +4590,7 @@ const pl=(k,l,arr)=>`<div class="owr"><div class="owl">${l}</div><div class="owp
 po.innerHTML=`<div id="owcat">${Object.entries(OWCAT).filter(([k])=>k!=="kg"||(G.kgH||[]).length).map(([k,c])=>`<button data-owk="${k}">${c[4]} ${c[0]}</button>`).join("")}<button data-owk="edit" class="on">🎨 色・名前</button></div>
 <div id="owed"><div class="owr"><div class="owl">名前</div><input type="text" data-owt="name" maxlength="8" value="${esc(d.name)}" placeholder="店長"></div>
 <div class="owr"><div class="owl">店名</div><input type="text" data-owt="shop" maxlength="10" value="${esc(d.shop)}" placeholder="シーシャ屋さん"></div>
-<div class="owr"><div class="owl">年齢</div><input type="number" data-owt="age" min="18" max="80" value="${d.age}"></div>
+<div class="owr"><div class="owl">年齢</div><input type="number" data-owt="age" min="20" max="80" value="${d.age}"></div>
 <div class="owr"><div class="owl">性別</div><div class="owpl">${["男性","女性"].map(x=>`<button data-owsx="${x}" class="${d.sex===x?"on":""}">${x}</button>`).join("")}</div>${sw("hair","髪の色")}${HC2.includes(OW.c.h2|0)?sw("hc2","髪の2色目"):""}${sw("skin","肌の色")}${sw("shirt","服の色")}${sw("pants","ズボンの色")}${pl("eye","目",EYN)}${pa("accE","目元",ACC_E)}${d.accE?sw("accCE","目元の色"):""}${pa("accH","頭",ACC_H)}${d.accH?sw("accCH","頭の色"):""}${pa("accM","口元",ACC_M)}${d.accM?sw("accCM","口元の色"):""}${+d.accH===8?`<div class="owr" style="font-size:11px;color:#8a8a8a">フルフェイスヘルメットの時は目元を付けられません</div>`:""}${kgRow(d)}
 </div></div>`;
 po.onclick=e=>{const k=e.target.closest("[data-owk]");if(k){e.stopPropagation();if(k.dataset.owk!=="edit"){OWD=null;OWK=k.dataset.owk;OWPV=null;owRender();owStage();fmBtn(null)}return}
@@ -4599,7 +4599,7 @@ const p2=e.target.closest("[data-owp]");if(p2){e.stopPropagation();OWD[p2.datase
 const x2=e.target.closest("[data-owsx]");if(x2){e.stopPropagation();OWD.sex=x2.dataset.owsx;owEdRender();owEdStage();return}};
 po.oninput=e=>{const t=e.target;if(t.dataset.owc){OWD[t.dataset.owc]=t.value;owEdStage();po.querySelectorAll(`[data-ows="${t.dataset.owc}"]`).forEach(b=>b.classList.remove("on"))}else if(t.dataset.owt){OWD[t.dataset.owt]=t.dataset.owt==="age"?(+t.value||28):t.value;owEdStage(1)}}}
 function owEdStage(noStage){if(!noStage){const L=Object.assign({},OW.c,{hair:OWD.hair,skin:OWD.skin,shirt:OWD.shirt,pants:OWD.pants,eye:OWD.eye},owAccLook(OWD));const keep=FMS.ang;fmsSet("p",L,`<div class="tl" style="background:none;padding:0;font-size:15px">${esc(OWD.name||"店長")}<div style="font-size:10.5px;color:#8fc9bc;font-weight:700">${owDirty()?"変更中…（まだ保存していません）":esc(OWD.shop||shopNm())+" の店主"}</div></div>`);FMS.ang=keep}fmBtn(owDirty()?"保存する ▶":null)}
-function owEdSave(){const o=G.ow;if(!o||!OWD)return;const d=OWD;o.name=(d.name||"").trim()||o.name||"店長";o.shop=[...(d.shop||"").trim()].slice(0,10).join("");o.age=Math.max(18,Math.min(80,+d.age||28));o.sex=d.sex;Object.assign(o,{hair:d.hair,skin:d.skin,shirt:d.shirt,pants:d.pants,eye:+d.eye,acc:+d.acc,accC:d.accC});applyOwLook();save();OWD=null;owEdRender();owEdStage();try{shopLine();hud()}catch(e){}try{toast("🎨 店主の見た目を保存しました")}catch(e){}}
+function owEdSave(){const o=G.ow;if(!o||!OWD)return;const d=OWD;o.name=(d.name||"").trim()||o.name||"店長";o.shop=[...(d.shop||"").trim()].slice(0,10).join("");o.age=Math.max(20,Math.min(80,+d.age||28));o.sex=d.sex;Object.assign(o,{hair:d.hair,skin:d.skin,shirt:d.shirt,pants:d.pants,eye:+d.eye,acc:+d.acc,accC:d.accC});applyOwLook();save();OWD=null;owEdRender();owEdStage();try{shopLine();hud()}catch(e){}try{toast("🎨 店主の見た目を保存しました")}catch(e){}}
 /* 「色・名前」タブを開いたら前の画面ではなく、この場の編集を出す */
 {const _or=owRender;owRender=function(){const r=_or.apply(this,arguments);const po=$("#p-own2");if(po){const old=po.onclick;po.onclick=e=>{const k=e.target.closest("[data-owk]");if(k&&k.dataset.owk==="edit"){e.stopPropagation();OWD=owDraft();OWPV=null;owEdRender();owEdStage();return}return old&&old(e)}}return r}}
 {const _fg3=fmGo;fmGo=function(){if(FMTAB==="owner"&&OWD){owEdSave();return}return _fg3.apply(this,arguments)}}
@@ -4703,7 +4703,7 @@ const pl=(k,l,arr,cur)=>`<div class="ofrw"><div class="oflb">${l}</div><input ty
 return`<div class="owf2"><div class="ofstg"><canvas id="owcv" width="160" height="170"></canvas><button type="button" data-ow="L">◀</button><button type="button" data-ow="R">▶</button></div>
 <div class="ofsec"><div class="ofrw"><div class="oflb">店名</div><input type="text" data-ok="shop" maxlength="10" placeholder="シーシャ屋さん" value="${esc(c.shop||"")}"></div>
 <div class="ofrw"><div class="oflb">名前</div><input type="text" data-ok="name" maxlength="8" placeholder="店長" value="${esc(c.name||"")}"></div>
-<div class="ofrw"><div class="oflb">年齢</div><input type="number" data-ok="age" min="18" max="80" value="${c.age}"></div>
+<div class="ofrw"><div class="oflb">年齢</div><input type="number" data-ok="age" min="20" max="80" value="${c.age}"></div>
 ${pl("sex","性別",["男性","女性"],c.sex==="女性"?1:0)}</div>
 <div class="ofsec"><div class="ofrw">${owSel("hs","髪型",HSN,c)}</div><div class="ofrw">${owSel("top","服の種類",TOPN,c)}</div><div class="ofrw">${owSel("bot","ズボンの種類",BOTN,c)}</div></div>
 <div class="ofsec">${sw("hair","髪の色")}${HC2.includes(OW.c.h2|0)?sw("hc2","髪の2色目"):""}${sw("skin","肌の色")}${sw("shirt","服の色")}${sw("pants","ズボンの色")}${pl("eye","目",EYN,c.eye||0)}${pl("acc","装飾品",ACCN,c.acc||0)}${sw("accC","装飾品の色")}</div></div>`};

@@ -319,7 +319,7 @@ const pl=(k,l,arr)=>`<div class="owr"><div class="owl">${l}</div><div class="owp
 po.innerHTML=`<div id="owcat">${Object.entries(OWCAT).filter(([k])=>k!=="kg"||(G.kgH||[]).length).map(([k,c])=>`<button data-owk="${k}">${c[4]} ${c[0]}</button>`).join("")}<button data-owk="edit" class="on">🎨 色・名前</button></div>
 <div id="owed"><div class="owr"><div class="owl">名前</div><input type="text" data-owt="name" maxlength="8" value="${esc(d.name)}" placeholder="店長"></div>
 <div class="owr"><div class="owl">店名</div><input type="text" data-owt="shop" maxlength="10" value="${esc(d.shop)}" placeholder="シーシャ屋さん"></div>
-<div class="owr"><div class="owl">年齢</div><input type="number" data-owt="age" min="18" max="80" value="${d.age}"></div>
+<div class="owr"><div class="owl">年齢</div><input type="number" data-owt="age" min="20" max="80" value="${d.age}"></div>
 <div class="owr"><div class="owl">性別</div><div class="owpl">${["男性","女性"].map(x=>`<button data-owsx="${x}" class="${d.sex===x?"on":""}">${x}</button>`).join("")}</div>${sw("hair","髪の色")}${HC2.includes(OW.c.h2|0)?sw("hc2","髪の2色目"):""}${sw("skin","肌の色")}${sw("shirt","服の色")}${sw("pants","ズボンの色")}${pl("eye","目",EYN)}${pa("accE","目元",ACC_E)}${d.accE?sw("accCE","目元の色"):""}${pa("accH","頭",ACC_H)}${d.accH?sw("accCH","頭の色"):""}${pa("accM","口元",ACC_M)}${d.accM?sw("accCM","口元の色"):""}${+d.accH===8?`<div class="owr" style="font-size:11px;color:#8a8a8a">フルフェイスヘルメットの時は目元を付けられません</div>`:""}${kgRow(d)}
 </div></div>`;
 po.onclick=e=>{const k=e.target.closest("[data-owk]");if(k){e.stopPropagation();if(k.dataset.owk!=="edit"){OWD=null;OWK=k.dataset.owk;OWPV=null;owRender();owStage();fmBtn(null)}return}
@@ -328,7 +328,7 @@ const p2=e.target.closest("[data-owp]");if(p2){e.stopPropagation();OWD[p2.datase
 const x2=e.target.closest("[data-owsx]");if(x2){e.stopPropagation();OWD.sex=x2.dataset.owsx;owEdRender();owEdStage();return}};
 po.oninput=e=>{const t=e.target;if(t.dataset.owc){OWD[t.dataset.owc]=t.value;owEdStage();po.querySelectorAll(`[data-ows="${t.dataset.owc}"]`).forEach(b=>b.classList.remove("on"))}else if(t.dataset.owt){OWD[t.dataset.owt]=t.dataset.owt==="age"?(+t.value||28):t.value;owEdStage(1)}}}
 function owEdStage(noStage){if(!noStage){const L=Object.assign({},OW.c,{hair:OWD.hair,skin:OWD.skin,shirt:OWD.shirt,pants:OWD.pants,eye:OWD.eye},owAccLook(OWD));const keep=FMS.ang;fmsSet("p",L,`<div class="tl" style="background:none;padding:0;font-size:15px">${esc(OWD.name||"店長")}<div style="font-size:10.5px;color:#8fc9bc;font-weight:700">${owDirty()?"変更中…（まだ保存していません）":esc(OWD.shop||shopNm())+" の店主"}</div></div>`);FMS.ang=keep}fmBtn(owDirty()?"保存する ▶":null)}
-function owEdSave(){const o=G.ow;if(!o||!OWD)return;const d=OWD;o.name=(d.name||"").trim()||o.name||"店長";o.shop=[...(d.shop||"").trim()].slice(0,10).join("");o.age=Math.max(18,Math.min(80,+d.age||28));o.sex=d.sex;Object.assign(o,{hair:d.hair,skin:d.skin,shirt:d.shirt,pants:d.pants,eye:+d.eye,acc:+d.acc,accC:d.accC});applyOwLook();save();OWD=null;owEdRender();owEdStage();try{shopLine();hud()}catch(e){}try{toast("🎨 店主の見た目を保存しました")}catch(e){}}
+function owEdSave(){const o=G.ow;if(!o||!OWD)return;const d=OWD;o.name=(d.name||"").trim()||o.name||"店長";o.shop=[...(d.shop||"").trim()].slice(0,10).join("");o.age=Math.max(20,Math.min(80,+d.age||28));o.sex=d.sex;Object.assign(o,{hair:d.hair,skin:d.skin,shirt:d.shirt,pants:d.pants,eye:+d.eye,acc:+d.acc,accC:d.accC});applyOwLook();save();OWD=null;owEdRender();owEdStage();try{shopLine();hud()}catch(e){}try{toast("🎨 店主の見た目を保存しました")}catch(e){}}
 /* 「色・名前」タブを開いたら前の画面ではなく、この場の編集を出す */
 {const _or=owRender;owRender=function(){const r=_or.apply(this,arguments);const po=$("#p-own2");if(po){const old=po.onclick;po.onclick=e=>{const k=e.target.closest("[data-owk]");if(k&&k.dataset.owk==="edit"){e.stopPropagation();OWD=owDraft();OWPV=null;owEdRender();owEdStage();return}return old&&old(e)}}return r}}
 {const _fg3=fmGo;fmGo=function(){if(FMTAB==="owner"&&OWD){owEdSave();return}return _fg3.apply(this,arguments)}}
@@ -432,7 +432,7 @@ const pl=(k,l,arr,cur)=>`<div class="ofrw"><div class="oflb">${l}</div><input ty
 return`<div class="owf2"><div class="ofstg"><canvas id="owcv" width="160" height="170"></canvas><button type="button" data-ow="L">◀</button><button type="button" data-ow="R">▶</button></div>
 <div class="ofsec"><div class="ofrw"><div class="oflb">店名</div><input type="text" data-ok="shop" maxlength="10" placeholder="シーシャ屋さん" value="${esc(c.shop||"")}"></div>
 <div class="ofrw"><div class="oflb">名前</div><input type="text" data-ok="name" maxlength="8" placeholder="店長" value="${esc(c.name||"")}"></div>
-<div class="ofrw"><div class="oflb">年齢</div><input type="number" data-ok="age" min="18" max="80" value="${c.age}"></div>
+<div class="ofrw"><div class="oflb">年齢</div><input type="number" data-ok="age" min="20" max="80" value="${c.age}"></div>
 ${pl("sex","性別",["男性","女性"],c.sex==="女性"?1:0)}</div>
 <div class="ofsec"><div class="ofrw">${owSel("hs","髪型",HSN,c)}</div><div class="ofrw">${owSel("top","服の種類",TOPN,c)}</div><div class="ofrw">${owSel("bot","ズボンの種類",BOTN,c)}</div></div>
 <div class="ofsec">${sw("hair","髪の色")}${HC2.includes(OW.c.h2|0)?sw("hc2","髪の2色目"):""}${sw("skin","肌の色")}${sw("shirt","服の色")}${sw("pants","ズボンの色")}${pl("eye","目",EYN,c.eye||0)}${pl("acc","装飾品",ACCN,c.acc||0)}${sw("accC","装飾品の色")}</div></div>`};

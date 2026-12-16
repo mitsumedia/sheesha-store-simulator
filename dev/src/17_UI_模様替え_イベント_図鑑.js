@@ -31,7 +31,7 @@ if(b.dataset.fc!==undefined||b.dataset.wc!==undefined){const fl=b.dataset.fc!==u
 if(b.dataset.d){R.tool=R.tool===b.dataset.d?null:b.dataset.d;if(R.tool){const sh=$("#sheet");if(sh)sh.classList.remove("open")}if(G.dnew&&G.dnew.includes(b.dataset.d)){G.dnew=G.dnew.filter(q=>q!==b.dataset.d);save();decBadge()}rdeco()}
 if(b.id==="rm"){mvToggle()}
 if(b.dataset.dxm){R.dxm=b.dataset.dxm;rdex()}if(b.dataset.c!==undefined){R.sel=+b.dataset.c;rdex()}});
-document.addEventListener("input",e=>{const ok=e.target.dataset&&e.target.dataset.ok;if(ok&&R.od){const c=R.od,v=e.target.value;if(ok==="name")c.name=v;else if(ok==="age")c.age=clamp(+v||28,18,80);else if(ok==="sex")c.sex=+v?"女性":"男性";else if(ok==="hs"||ok==="top"||ok==="bot"){const n=+v,m={hs:"h2",top:"t2",bot:"b2"}[ok];if(n>=100)c[m]=n-99;else{c[m]=0;c[ok]=n}}else if(["acc","eye"].includes(ok))c[ok]=+v;else c[ok]=v;prevO();return}
+document.addEventListener("input",e=>{const ok=e.target.dataset&&e.target.dataset.ok;if(ok&&R.od){const c=R.od,v=e.target.value;if(ok==="name")c.name=v;else if(ok==="age")c.age=clamp(+v||28,20,80);else if(ok==="sex")c.sex=+v?"女性":"男性";else if(ok==="hs"||ok==="top"||ok==="bot"){const n=+v,m={hs:"h2",top:"t2",bot:"b2"}[ok];if(n>=100)c[m]=n-99;else{c[m]=0;c[ok]=n}}else if(["acc","eye"].includes(ok))c[ok]=+v;else c[ok]=v;prevO();return}
 const k=e.target.dataset&&e.target.dataset.k;if(k&&R.mk){mkRead(k,e.target);prevC()}});
 document.addEventListener("change",e=>{if(e.target.id==="mkE"){R.mkE=+e.target.value;R.mk=R.mkE>=0?Object.assign({},G.cs[R.mkE],{ap:Object.assign({},G.cs[R.mkE].ap),ls:[...(G.cs[R.mkE].ls||[]),"","",""].slice(0,3)}):mkRand();rmk()}});
 /* ===== カメラ操作：ドラッグ回転・ピンチ/ホイールで拡大縮小・タップで会話/設置 ===== */
