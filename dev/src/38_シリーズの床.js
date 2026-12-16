@@ -7,6 +7,7 @@ const SFL=[
  ["arab","砂と幾何学タイル","s_arab",["#e2c58f","#1e6fa8"]],["otaku","ドット絵のゲーム画面","s_otaku",["#5c94fc","#c84c0c"]],["china","朱と金の雷文タイル","s_china",["#b71c1c","#d4a12a"]],
  ["youkai","夜の神社の石畳","s_youkai",["#2c2a36","#c62828"]],["aqua","水面のゆらぎタイル","s_aqua",["#2f8fd0","#bff0ff"]],["greek","白と青のモザイク","s_greek",["#f5f5f2","#1e5fb4"]],
  ["street","アスファルトと白線","s_street",["#3c3c40","#f2f2f2"]],["mono","白黒のストライプ","s_mono",["#f4f4f4","#161616"]],["pink","ピンクの水玉","s_pink",["#ffb6d5","#ffffff"]],
+ ["america","赤と白のチェック","s_america",["#c62828","#f5f5f0"]],
 ];
 {const _fp=flPat;flPat=function(pt,tx,ty){if(!pt||pt.slice(0,2)!=="s_")return _fp.apply(this,arguments);const r=n=>hsh(tx,ty,n),o=[],A=(p,c)=>o.push([p,c]),ev=(tx+ty)%2,pk=(a,n)=>a[(r(n)*a.length)|0];
  switch(pt){
@@ -29,6 +30,7 @@ const SFL=[
  case"s_street":A(RC(0,0,6,6),"#3c3c40");for(let k=0;k<20;k++)A(CIR(r(k)*6,r(k+30)*6,.06,4),pk(["#4a4a4f","#2f2f33","#55555a"],k));if((((tx%4)+4)%4)===1)A(RC(2.7,0,3.3,6),"#f2f2f2");if((((ty%6)+6)%6)===0&&(((tx%2)+2)%2)===0)A(RC(.4,1,5.6,2.2),"#f2f2f2");break;
  case"s_mono":A(RC(0,0,6,6),"#f4f4f4");for(let i=-6;i<6;i+=2)A(clip6([[i,0],[i+1,0],[i+7,6],[i+6,6]]),"#161616");break;
  case"s_pink":A(RC(0,0,6,6),"#ffb6d5");for(const[x,y]of[[1.5,1.5],[4.5,4.5]])A(CIR(x,y,.6,10),"#ffffff");for(const[x,y]of[[4.5,1.5],[1.5,4.5]])A(CIR(x,y,.3,8),"#ff8fc0");break;
+ case"s_america":A(RC(0,0,6,6),"#f5f5f0");A(RC(0,0,3,3),"#c62828");A(RC(3,3,6,6),"#c62828");if(r(1)<.12){const P=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?.35:.85;P.push([1.5+Math.cos(a)*q,4.5+Math.sin(a)*q])}A(P,"#1a3a7a")}break;
  }return o}}
 SFL.forEach(([sid,n,pt,c])=>FLC.push({n,pt,c,p:20000,u:["s5",sid]}));
 {const _co=clrOpen;clrOpen=function(o){if(o&&o.u&&o.u[0]==="s5"){const S=SERI[o.u[1]];return!!S&&sProg(S)>=5}return _co(o)}}

@@ -22,6 +22,7 @@ const SNEW=[
 ["s_mcards","トランプのタワー","mono2.cards"],["wp_s_mphoto","モノクロ写真の額","w:mphoto"],["s_mglobe","白黒の地球儀","mono2.globe"],["s_mtype","タイプライターの台","mono2.typewriter"],["s_mheel","ハイヒールのオブジェ","mono2.heel"],["s_mcam","映画カメラ","mono2.camera"],["s_mmagic","マジック台","mono2.magic"],["s_mtv","ブラウン管テレビ","mono2.tv"],["s_mscreen","市松模様のついたて","mono2.screen"],["s_margyle","アーガイル柄の円柱","mono2.argyle"],
  ["s_pballoon","ピンクの風船の束","pink.balloons"],["s_proses","ピンクのバラの花束","pink.roses"],["s_pcake","いちごのケーキ","pink.cake"],["s_pphone","ピンクのレトロ電話","pink.phone"],["s_pdonut","ピンクのドーナツのスタンド","pink.donuts"],["wp_s_pmirror","電球つきの丸い鏡","w:pmirror"],["s_pboom","ピンクのラジカセ","pink.boombox"],["s_pteddy","ピンクのクマのぬいぐるみ","pink.teddy"],["s_pball","ピンクのミラーボール","pink.discoball"],["s_picecart","アイスクリームカート","pink.icecart"],
  ["s_vfloppy","フロッピーディスクの山","vapor.floppy"],["s_vrug","紫のグリッドのラグ","vapor.gridrug"],["wp_s_vcass","カセットテープの壁飾り","w:vcass"],["wp_s_vsunset","夕日とグリッドのポスター","w:vsunset"],["s_vpalm","ネオンのヤシの木","vapor.palmT"],["s_vpc","レトロなパソコン","vapor.pc"],["s_vpyramid","ホログラムのピラミッド","vapor.pyramid"],["wp_s_vyume","「夢」のネオン","w:vyume"],["s_vbust","サングラスの胸像","vapor.bust"],["s_vpillar","ピンクのライトの水色の柱","vapor.pillar"],
+ ["s_aburger","ハンバーガーとポテト","america.burger"],["wp_s_aflag","星条旗","w:aflag"],["s_ar66","ルート66の標識","america.r66"],["s_apump","レトロな給油機","america.pump"],["wp_s_aplate","ナンバープレートの壁飾り","w:aplates"],["s_astool","ダイナーの赤いスツール","america.stools"],["s_acowboy","カウボーイハットとブーツ","america.cowboy"],["s_ahoop","バスケットゴール","america.hoop"],["s_amotel","モーテルのネオン看板","america.motel"],["s_acounter","ダイナーのカウンター","america.counter"],
 ];
 /* シリーズ。it＝並び順（1〜10個目）、bo＝ボーナス[id,名前,モデル]、rel＝関連アイテム（お店の壁アイテム・数には入らない） */
 const SER=[
@@ -45,6 +46,7 @@ const SER=[
  {id:"mono",n:"モノクロ",tag:"luxury",it:["s_mcards","wp_s_mphoto","s_mglobe","s_mtype","s_mheel","s_mcam","s_mmagic","s_mtv","s_mscreen","s_margyle"],bo:["sb_mcar","黒いクラシックカー","mono2.car"],rel:[]},
  {id:"pink",n:"ピンク",tag:"party",it:["s_pballoon","s_proses","s_pcake","s_pphone","s_pdonut","wp_s_pmirror","s_pboom","s_pteddy","s_pball","s_picecart"],bo:["sb_pcar","ピンクのオープンカー","pink.opencar"],rel:[]},
  {id:"vapor",n:"ヴェイパーウェイブ",tag:"subculture",it:["s_vfloppy","s_vrug","wp_s_vcass","wp_s_vsunset","s_vpalm","s_vpc","s_vpyramid","wp_s_vyume","s_vbust","s_vpillar"],bo:["sb_vgate","ネオンの夕日のゲート","vapor.gate"],rel:[]},
+ {id:"america",n:"アメリカ",tag:"party",it:["s_aburger","wp_s_aflag","s_ar66","s_apump","wp_s_aplate","s_astool","s_acowboy","s_ahoop","s_amotel","s_acounter"],bo:["sb_liberty","自由の女神の像","america.liberty"],rel:[]},
 ];
 /* 虎虎水煙店シリーズ：全部が特殊な条件で手に入る（お店では買えない）。中身はあとから1つずつ足す */
 const STORA={id:"tora",n:"虎虎水煙店",it:["wp_toraneon","wp_torascroll","wp_torarug","wp_figcase"]};

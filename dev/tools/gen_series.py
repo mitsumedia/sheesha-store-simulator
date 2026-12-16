@@ -39,6 +39,7 @@ MODS = [
     ('mono2', 'mono2_series.js', 'MONO2'),
     ('pink', 'pink_series.js', 'PINK'),
     ('vapor', 'vapor_series.js', 'Object.assign({leaves:palmLeaves},VAPOR,PALMS)'),
+    ('america', 'america_series.js', 'AMERICA'),
 ]
 
 # 壁アイテム（画像にするもの）: キー -> (モジュール, 関数)
@@ -49,6 +50,7 @@ WALLS = {
     'caps': ('street', 'caps'), 'skate': ('street', 'skate'),
     'modart': ('gift', 'modart'), 'shojin': ('gift', 'kake'),
     'mphoto': ('mono', 'photo'), 'pmirror': ('pink', 'bulbmirror'), 'vcass': ('vapor', 'cassette'), 'vsunset': ('vapor', 'sunset'), 'vyume': ('vapor', 'yume'),
+    'aflag': ('america', 'flag'), 'aplates': ('america', 'plates'),
 }
 
 

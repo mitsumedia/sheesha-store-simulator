@@ -43,5 +43,10 @@ const GSER=[
  ["mono","白黒の市松ステンドグラス",a=>{const al=a.night?"ee":"aa";for(let i=0;i<4;i++)for(let j=0;j<12;j++)a.rect(i*1.25,j*1.75,(i+1)*1.25,(j+1)*1.75,((i+j+a.si)%2?"#1a1a1a":"#f4f4f4")+al,"#555",1)}],
  ["pink","水玉とリボン",a=>{a.rect(0,0,5,21,a.night?"rgba(255,130,190,.55)":"rgba(255,170,210,.38)");for(let i=0;i<4;i++)for(let j=0;j<12;j++)a.circ(.6+i*1.25+(j%2)*.6,1+j*1.75,.28,"rgba(255,255,255,.85)");
    const x=2.5,z=17.5,c="#ff2e8a";a.poly([[x,z],[x-1.6,z+1],[x-1.6,z-1]],c,"#c2185b",1);a.poly([[x,z],[x+1.6,z+1],[x+1.6,z-1]],c,"#c2185b",1);a.circ(x,z,.35,"#c2185b");a.poly([[x-.2,z],[x-.9,z-2.6],[x-.4,z-2.4]],c);a.poly([[x+.2,z],[x+.9,z-2.6],[x+.4,z-2.4]],c)}],
+ ["america","ダイナーのネオン窓",a=>{a.rect(0,0,5,21,a.night?"rgba(20,30,70,.8)":"rgba(40,70,130,.35)");a.rect(0,0,5,3,"rgba(198,40,40,.85)");a.rect(0,2.4,5,2.8,"rgba(245,245,240,.9)");
+   a.glow(a.si%2?"#ff4f9a":"#40e0ff",a.night?12:6);const c=a.si%2?"#ff7ab8":"#7af0ff";a.rect(.35,3.4,4.65,20.6,null,c,1.4);
+   if(a.si%3===0){const P=[];for(let i=0;i<10;i++){const t=Math.PI/2+i*Math.PI/5,q=i%2?.6:1.4;P.push([2.5+Math.cos(t)*q,13+Math.sin(t)*q])}a.poly(P,null,"#ffe14f",1.6)}
+   else if(a.si%3===1){a.rect(1.5,10.5,3.3,13.2,null,c,1.6);a.circ(3.65,12,.55,null,c,1.4);for(const x of[1.9,2.4,2.9])a.line(x,13.8,x+.2,15.2,"#ffffff",1)}
+   else{a.line(1,12,3.6,12,"#ffe14f",1.6);a.poly([[3.4,13.1],[4.3,12],[3.4,10.9]],null,"#ffe14f",1.6)}a.noglow()}],
 ];
 GSER.forEach(([sid,n,dr])=>GSTY.push({n,p:600000,u:["sbon",sid],dr}));
